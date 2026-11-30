@@ -12,7 +12,7 @@ test('Region Tools routes to the selected region and retains global destinations
  assert.deepEqual(routes('whiteorchard'),['#whiteorchard-map','#economy-merchants']);
  assert.deepEqual(routes('unbuilt'),[null,null]);
  const tools=source.slice(end,source.indexOf('function consoleView()'));
- assert.match(tools,/name:'Area Map'/);
+ assert.match(tools,/name:'Area Map',art:'navigation-art-v26\/wolf-atlas.webp'/);
  assert.match(tools,/name:'Merchants & Services'/);
  assert.match(tools,/savedTool==='map'\?'maps':savedTool/);
  assert.match(tools,/go\(href,\{mapFromVelen:true\}\)/);
@@ -31,5 +31,5 @@ test('Region Tools reuses the quest deck and approved destination art, with sear
  assert.match(src,/if\(!tools\)\{const jump=window.createPhoenixDeckJump/);
  assert.match(src,/tools.append\(host,search\)/);
  const art=[...read('navigation-art.js').matchAll(/src:'([^']+)'/g)].map(m=>m[1]);
- for(const file of [...art,'visual-art/region-tools/route-maps.svg','gwent-r15/gabor.webp'])assert.ok(fs.existsSync(file),file);
+ for(const file of [...art,'navigation-art-v26/wolf-atlas.webp','gwent-r15/gabor.webp'])assert.ok(fs.existsSync(file),file);
 });
