@@ -157,10 +157,10 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  assert.deepEqual([...new Set(changed)],['app.js', 'character-entry.js', 'character-gear.js', 'character-ui.js', 'character-vault.js', 'character.css', 'console-r16.js', 'deck-jump.js', 'departure.js', 'desk-r11.js', 'diagrams-ui.js', 'exploration-ui.js', 'guide-art-r15.js', 'home-rebuild.css', 'home-ui.js', 'main-console.js', 'map-ui.js', 'medallion.js', 'navigation-art.css', 'navigation-art.js', 'nilf-forged.css', 'progression-ui.js', 'quest-hubs.js', 'search-model.js', 'search-ui.js', 'shared-walkthrough.css', 'shared-walkthrough.js', 'velen-activity-decks.css', 'velen-activity-details.css', 'velen-nilf-map.css', 'velen-nilf-map.js', 'velen-nilf-objectives.js', 'velen-nilf-ui.js', 'velen-quest-cards.js', 'velen-r18.js', 'velen-routing.js'],'only the combined release assets changed');
  const tags=Object.fromEntries(refsOf(here).map(r=>[r.file,r.tag]));
  // Order 017: medallion.js changed after V50 (#33 Main Map fallback card) without a new tag; re-tagged for returning V50 browsers.
- for(const f of ['medallion.js'])assert.equal(tags[f],'o17-retire-1',f);
+ for(const f of ['medallion.js'])assert.equal(tags[f],'wolf-history-1',f);
  // Order 017: the Constellation retirement repair re-tags every script it changed so returning V50 browsers fetch new bytes.
- for(const f of ['desk-r11.js','app.js','main-console.js','search-ui.js','guide-art-r15.js','console-r16.js'])assert.equal(tags[f],'o17-retire-1',f);
- assert.equal(tags['navigation-art.js'],'velen-wolf-routes-1');
+ for(const f of ['desk-r11.js','app.js','main-console.js','guide-art-r15.js','console-r16.js'])assert.equal(tags[f],'o17-retire-1',f);
+ assert.equal(tags['navigation-art.js'],'wolf-eight-1');
  for(const f of ['quest-hubs.js'])assert.equal(tags[f],'illustrated-actions-34',f);
 
  for(const f of ['velen-routing.js'])assert.equal(tags[f],'quest-route-maps-35',f);
@@ -174,10 +174,11 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  assert.equal(tags['velen-activity-decks.css'],'velen-ad-plates-1');
  assert.equal(tags['velen-activity-details.css'],'velen-ad-final-1');
  for(const f of ['nilf-forged.css'])assert.equal(tags[f],'velen-nilf-hub-1',f);
- assert.equal(tags['velen-r18.js'],'velen-tools-routing-1');
+ assert.equal(tags['velen-r18.js'],'region-search-overlay-1');
+ assert.equal(tags['search-ui.js'],'region-search-overlay-1');
  for(const f of ['velen-nilf-map.js','velen-nilf-ui.js'])assert.equal(tags[f],'velen-map-integration-1',f);
  for(const f of ['velen-nilf-map.css'])assert.equal(tags[f],'velen-map-peers-2',f);
- assert.equal(tags['navigation-art.css'],'wolf-menu-resize-21');
+ assert.equal(tags['navigation-art.css'],'wolf-eight-1');
  assert.equal(tags['progression-ui.js'],'v49-phone-fixes-1');
  for(const f of ['search-model.js'])assert.equal(tags[f],'v49-tools-deck-1',f);
  for(const f of ['deck-jump.js'])assert.equal(tags[f],'velen-rail-tools-3',f);
