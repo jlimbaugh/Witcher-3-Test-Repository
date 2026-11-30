@@ -372,16 +372,19 @@ function regionalMap(id,requested){
   paper.append(tools);
   screen.append(paper);
 }
+function regionalToolHref(key,region){
+  if(key==='maps')return region==='velen'?'#velen/map':region==='whiteorchard'?'#whiteorchard-map':null;
+  if(key==='merchants')return region==='velen'?'#velen/merchants':region==='whiteorchard'?'#economy-merchants':null;
+  return null;
+}
 function regionTools(context){
   const tools=el('section','velen-tools-section');
   tools.append(el('h2','','Region Tools'));
   tools.id=context?context.id+'-region-tools':'velen-region-tools';
-  const catalogue={};
-  for(const item of window.PhoenixNavigationArt.entries){
-    catalogue[item.key]={name:item.label,art:item.src,kind:'Regional tool',href:item.href?'index.html'+item.href:null};
-  }
-  catalogue.maps={name:'Velen Map',art:'visual-art/region-tools/route-maps.svg',kind:'Regional tool',href:'#map'};
-  catalogue.merchants={name:'Merchants',art:'gwent-r15/gabor.webp',kind:'Regional tool',href:'#merchants'};
+  const catalogue={
+    maps:{name:'Area Map',art:'visual-art/region-tools/route-maps.svg',kind:'Regional tool'},
+    merchants:{name:'Merchants & Services',art:'gwent-r15/gabor.webp',kind:'Regional tool'}
+  };
   const host=el('div','velen-tools-menu');
   function select(key,remember=true){
     const item=catalogue[key];
@@ -391,44 +394,24 @@ function regionTools(context){
     button.removeAttribute('aria-pressed');
     button.setAttribute('aria-label','Open '+item.name);
     host.replaceChildren(deck);
-    tools.onRegionChange=null;
-    if(item.href){
-      function updateDestination(){
-        const region=context?.region()||'velen';
-        const local=key==='maps'||key==='merchants';
-        const unavailable=local&&region==='unbuilt';
-        button.setAttribute('aria-disabled',String(unavailable));
-        button.setAttribute('aria-label','Open '+item.name+(unavailable?' · Region not built yet':''));
-        let href=item.href.slice('index.html'.length);
-        if(key==='maps')href=region==='velen'?'#velen/map':'#whiteorchard-map';
-        if(key==='merchants')href=region==='velen'?'#velen/merchants':'#economy-merchants';
-        button.onclick=()=>{if(!unavailable&&performance.now()>=swipeClickUntil)navigate(href);};
-      }
-      updateDestination();
-      tools.onRegionChange=updateDestination;
-    }
-    else{
-      const list=el('section','regional-warning-list');
-      list.id=tools.id+'-warnings';list.hidden=true;list.setAttribute('aria-label','Unresolved warnings');
-      button.setAttribute('aria-controls',list.id);button.setAttribute('aria-expanded','false');
+    function updateDestination(){
+      const region=context?.region()||'velen';
+      const href=regionalToolHref(key,region);
+      button.setAttribute('aria-disabled',String(!href));
+      button.setAttribute('aria-label','Open '+item.name+(href?'':' · Region not built yet'));
       button.onclick=()=>{
-        if(performance.now()<swipeClickUntil)return;
-        list.hidden=!list.hidden;button.setAttribute('aria-expanded',String(!list.hidden));
-        if(list.hidden)return;
-        list.replaceChildren();
-        const items=window.PhoenixWarningCenter?.get().items||[];
-        if(!items.length)list.append(el('p','','No unresolved warnings recorded.'));
-        for(const risk of items){
-          const detail=el('button','',risk.name+' · '+risk.status);
-          detail.type='button';detail.onclick=()=>window.PhoenixWarnings.open(risk.id,detail);
-          list.append(detail);
-        }
+        if(!href||performance.now()<swipeClickUntil)return;
+        if(href==='#velen/map')go(href,{mapFromVelen:true});
+        else navigate(href);
       };
-      host.append(list);
     }
-
+    updateDestination();
+    tools.onRegionChange=updateDestination;
   }
-  select((!context||location.hash.split('/')[0]==='#'+context.id)&&Object.hasOwn(catalogue,history.state?.regionalTool)?history.state.regionalTool:'home',false);
+  const savedTool=history.state?.regionalTool;
+  const selectedTool=savedTool==='map'?'maps':savedTool;
+  const restoreSelection=!context||location.hash.split('/')[0]==='#'+context.id;
+  select(restoreSelection&&Object.hasOwn(catalogue,selectedTool)?selectedTool:'maps',false);
   const search=el('form','regional-search-bar');
   search.setAttribute('role','search');
   const input=document.createElement('input');
@@ -438,7 +421,7 @@ function regionTools(context){
   search.append(input,submit);
   search.onsubmit=event=>{
     event.preventDefault();
-    navigate('#guide-search/'+new URLSearchParams({q:input.value.trim()}));
+    window.PhoenixSearch?.open(input,{query:input.value.trim()});
   };
   tools.append(host,search);
   return tools;

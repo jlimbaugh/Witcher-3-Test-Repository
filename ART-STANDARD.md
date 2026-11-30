@@ -83,3 +83,12 @@ Both the [original forged pairs V1–V3](docs/framing-review/README.md#vertical-
 Use a dark hammered-steel face with centered ivory text and compact silver end details. Keep ornament clear of the text and focus indicator. Scale the bezel to the button height and leave enough room for long labels. The forged rim forms the visible silhouette, with a bevel and close contact shadow against the page. Keep the space beyond the rim transparent. Use optional blue and jade inlays sparingly.
 
 All ten standard text-only button variants (B1–B10) are owner-approved. Rotate the variants between pages in the initial template order, then wrap from B10 to B1. Assign one variant to each stable page identity and use it for every standard text-only button on that page, including standard buttons in its panels. Retain the assignment across navigation, reload, filtering, and reordering. Match the dimensions of peer actions in a group. Preserve the assigned style through hover, focus, pressed, and disabled states, and retain the semantic treatments for warnings, confirmations, and destructive actions. See the [approved text-only button designs](docs/framing-review/README.md#standard-text-only-buttons).
+
+## Wolf menu plates approved November 30, 2026
+
+| Plate | Approved composition | Runtime asset |
+| --- | --- | --- |
+| Map | Worn parchment atlas, inked waterways and forest details, silver compass | [wolf-atlas.webp](dist/navigation-art-v26/wolf-atlas.webp) |
+| Warnings | Oxblood wax-sealed dispatch on dark wood with silver opener | [wolf-dispatch.webp](dist/navigation-art-v26/wolf-dispatch.webp) |
+
+Both plates were approved together from the [Phoenix Guide Atlas and Sealed Dispatch mockup](https://chatgpt.com/library?file_id=libfile_2b1d6afbdebc8191826ceb22c1c2e703&account_id=personal). The runtime crops exclude the surrounding frames and the mockup's sample warning count. The guide draws its own silver frame and live warning count and status. Wolf plates use static artwork with no scene effects or current-page decoration. Visible keyboard focus remains available.
