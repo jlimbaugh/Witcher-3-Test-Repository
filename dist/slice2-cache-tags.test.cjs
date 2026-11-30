@@ -167,7 +167,7 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  for(const f of ['character-ui.js', 'departure.js', 'diagrams-ui.js', 'exploration-ui.js', 'progression-ui.js', 'velen-nilf-objectives.js'])assert.equal(tags[f],'v49-phone-fixes-1',f);
  // Order 017: Progress layer rebuilt inside the Main Map filter panel.
  for(const f of ['map-ui.js'])assert.equal(tags[f],'o17-progress-1',f);
- for(const f of ['home-rebuild.css'])assert.equal(tags[f],'velen-console-plates-2',f);
+ for(const f of ['home-rebuild.css'])assert.equal(tags[f],'velen-console-resume-stack-1',f);
  for(const f of ['shared-walkthrough.js'])assert.equal(tags[f],'velen-map-polish-1',f);
  for(const f of ['shared-walkthrough.css'])assert.equal(tags[f],'velen-inn-walk-2',f);
  for(const f of ['home-ui.js'])assert.equal(tags[f],'velen-progress-1',f);
