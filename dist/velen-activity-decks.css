@@ -48,9 +48,10 @@
 .regional-tools-shell .home-selected-actions{grid-template-columns:1fr}
 .regional-warning-list[hidden]{display:none}
 .regional-warning-list button{display:block;min-height:44px;width:100%;margin:.35rem 0}
-.velen-view .console-r16 .velen-tools-section .deck{height:calc(296px * var(--guide-type-scale,1) + 22px)}
+.velen-view .velen-tools-section .deck{height:calc(296px * var(--guide-type-scale,1) + 22px)}
+.velen-view .velen-tools-menu .deck > .quest-card{height:calc(296px * var(--guide-type-scale,1))}
 /* Give the front card the same positioned origin as its side card. */
-.velen-view .console-r16 .velen-tools-menu .deck > .quest-card.selected {
+.velen-view .velen-tools-menu .deck > .quest-card.selected {
   position: absolute;
   inset-inline: auto;
   left: 50%;

@@ -30,6 +30,11 @@ test('Region Tools reuses the quest deck and approved destination art, with sear
  assert.match(src,/carousel\('tools',key,\{catalogue,select,host\}\)/);
  assert.match(src,/if\(!tools\)\{const jump=window.createPhoenixDeckJump/);
  assert.match(src,/tools.append\(host,search\)/);
+ const deckCSS=read('velen-activity-decks.css');
+ assert.match(deckCSS,/\.velen-view \.velen-tools-menu \.deck > \.quest-card\.selected\s*\{[^}]*position:\s*absolute/);
+ const forgedCSS=read('nilf-forged.css');
+ for(const selector of forgedCSS.matchAll(/button:not\(\.sw-wolf,[^)]+\)/g))assert.match(selector[0],/\.quest-card/);
+
  const art=[...read('navigation-art.js').matchAll(/src:'([^']+)'/g)].map(m=>m[1]);
  for(const file of [...art,'navigation-art-v26/wolf-atlas.webp','gwent-r15/gabor.webp'])assert.ok(fs.existsSync(file),file);
 });

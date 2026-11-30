@@ -98,7 +98,7 @@ body:has(#velen-screen > :is([data-velen-nilf="walk"], [data-velen-nilf="map"]))
   --nilf-button-cut: polygon(6px 0, calc(100% - 6px) 0, calc(100% - 6px) 17%, 100% 27%, 100% 73%, calc(100% - 6px) 83%, calc(100% - 6px) 100%, 6px 100%, 6px 83%, 0 73%, 0 27%, 6px 17%);
 }
 
-html body #velen-screen [data-velen-nilf] :is(button:not(.sw-wolf, .sw-check, .art-tile, .art-cta, .rail-control, .visual-rail-arrow), .quest-hub-tools > a, .quest-page-tools > a, .nilf-show-on-map),
+html body #velen-screen [data-velen-nilf] :is(button:not(.sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta, .rail-control, .visual-rail-arrow), .quest-hub-tools > a, .quest-page-tools > a, .nilf-show-on-map),
 html body:has(#velen-screen > [data-velen-nilf]) :is([data-velen-cancel], [data-velen-confirm]) {
   position: relative;
   isolation: isolate;
@@ -122,7 +122,7 @@ html body #velen-screen [data-velen-nilf] :is(.quest-hub-tools > a, .quest-page-
   place-items: center;
 }
 
-html body #velen-screen [data-velen-nilf] :is(button:not(.sw-wolf, .sw-check, .art-tile, .art-cta, .rail-control, .visual-rail-arrow), .quest-hub-tools > a, .quest-page-tools > a, .nilf-show-on-map)::before,
+html body #velen-screen [data-velen-nilf] :is(button:not(.sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta, .rail-control, .visual-rail-arrow), .quest-hub-tools > a, .quest-page-tools > a, .nilf-show-on-map)::before,
 html body:has(#velen-screen > [data-velen-nilf]) :is([data-velen-cancel], [data-velen-confirm])::before {
   position: absolute;
   z-index: -1;
@@ -141,14 +141,14 @@ html body:has(#velen-screen > [data-velen-nilf]) :is([data-velen-cancel], [data-
 /* BTN-01 (v49 LT fixes): visual-system.css sizes the purpose-icon ::before of .phoenix-action[data-button-purpose] at
    27x24 (display:block; flex:none). On forged plates that ::before is the steel plate, so restore its full size.
    The purpose icon is deliberately dropped here: the forged Nilf buttons are text-only (B1/B2). */
-html body #velen-screen [data-velen-nilf] .phoenix-action[data-button-purpose]:not([data-button-purpose=plain], .sw-wolf, .sw-check, .art-tile, .art-cta, .rail-control, .visual-rail-arrow)::before {
+html body #velen-screen [data-velen-nilf] .phoenix-action[data-button-purpose]:not([data-button-purpose=plain], .sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta, .rail-control, .visual-rail-arrow)::before {
   width: auto;
   height: auto;
   margin: 0;
 }
 
 /* Legacy illustrated plates use a separate pseudo-element behind the control. */
-html body #velen-screen [data-velen-nilf] :is(button:not(.sw-wolf, .sw-check, .art-tile, .art-cta), .quest-hub-tools > a, .quest-page-tools > a, .nilf-show-on-map)::after {
+html body #velen-screen [data-velen-nilf] :is(button:not(.sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta), .quest-hub-tools > a, .quest-page-tools > a, .nilf-show-on-map)::after {
   content: none !important;
 }
 
