@@ -24,8 +24,8 @@ class Node{
 function decorate(){let acknowledgements=0;const time=clock(),document={hidden:false,listeners:{},addEventListener:Node.prototype.addEventListener,removeEventListener:Node.prototype.removeEventListener};document.createElement=tag=>new Node(tag,document);document.body=new Node('body',document);const main=new Node('main',document),header=new Node('header',document),prior=new Node('button',document);document.activeElement=prior;const resume={hash:'#velen/quest/nilf/3'};document.querySelector=s=>s==='main'?main:s==='#home .main-resume'?resume:header;const events={},warningData={items:[{id:'poi-4',name:'Crystal skull',status:'Unknown',cutoff:'Before the hunt hand-in',verify:'Check inventory',final:true,art:'art-white-orchard-illustrated/poi-4.webp'}],count:1,final:true},viewport={scrollY:444,lock(){this.locked=true},unlock(){this.locked=false},scrollTo(x,y){this.scrollY=y}};const media={matches:false,addEventListener(){},removeEventListener(){}};const effects=[];const window={PhoenixWarningCenter:{get:()=>warningData},setTimeout:time.set,clearTimeout:time.clear,PhoenixViewport:viewport,matchMedia:()=>media,addEventListener:(k,fn)=>events[k]=fn,removeEventListener:k=>delete events[k],PhoenixNavigationEffects:{create(root,key){const effect={key,playing:false,play(){this.playing=true},stop(){this.playing=false},destroy(){this.stop()}};effects.push(effect);return effect}}};const location={hash:'#quest-lilac/4'};vm.runInNewContext(source,{window,document,location,Promise});const fan=new Node('nav',document),root=new Node('aside',document),historyToggle=new Node('button',document);historyToggle.hidden=true;const callbacks=[];for(let i=0;i<5;i++){const button=new Node('button',document),fn=()=>callbacks.push(i);button.onclick=fn;fan.append(button)}const wolf=new Node('button',document);wolf.className='medallion-core';wolf.setAttribute('aria-label','Read guide warning');root.append(fan,wolf);const api=window.PhoenixNavigationArt.decorate({root,fan,open(){api.open()},close(){api.close()},showHistory(){callbacks.push('history')},acknowledgeWarnings(){acknowledgements++;},historyToggle,getHistory:()=>[{text:'Earlier warning'}],navigate(hash,options){callbacks.push(options?.velen?.mapFromVelen?'returnable '+hash:hash);}});return {get acknowledgements(){return acknowledgements;},api,fan,root,wolf,warningData,warnings:fan.querySelector('.art-navigation-row').children.at(-1).querySelector('button'),cards:fan.querySelector('.art-navigation-row').querySelectorAll('button').filter(button=>button.dataset.navigationKey),document,viewport,main,header,prior,historyToggle,callbacks,time,effects,location,events,window};}
 test('wolf routes Quests and Map within Velen and preserves existing White Orchard callbacks',()=>{
  const x=decorate();
- assert.equal(x.cards.length,8);
- assert.deepEqual(x.cards.map(c=>c.dataset.navigationKey),['home','resume','quests','map','merchants','reference','search','warnings']);
+ assert.equal(x.cards.length,7);
+ assert.deepEqual(x.cards.map(c=>c.dataset.navigationKey),['home','resume','quests','map','reference','search','warnings']);
  x.cards.forEach(card=>{
   assert.equal(card.hidden,false);
   assert.ok(card.querySelector('canvas'));
@@ -47,24 +47,21 @@ test('wolf routes Quests and Map within Velen and preserves existing White Orcha
   x.api.open();
   x.cards[2].onclick();
   assert.equal(x.viewport.locked,false);
-  x.api.open();
-  x.cards[4].onclick();
  }
- assert.deepEqual(x.callbacks,['#whiteorchard-map','#whiteorchard-tree','#velen/quest/nilf/3','returnable #velen/map','#velen','#velen/merchants','returnable #velen/map','#velen','#velen/merchants']);
+ assert.deepEqual(x.callbacks,['#whiteorchard-map','#whiteorchard-tree','#velen/quest/nilf/3','returnable #velen/map','#velen','returnable #velen/map','#velen']);
  x.location.hash='#velen/map/nilf/3';
  x.api.open();
  assert.equal(x.cards[3].getAttribute('aria-current'),'page');
 });
 test('actual menu open/close preserves reader position, focus, and inert state',async()=>{const x=decorate();x.api.open();await Promise.resolve();await Promise.resolve();assert.equal(x.viewport.locked,true);assert.equal(x.main.inert,true);assert.equal(x.header.inert,true);assert.equal(x.document.activeElement,x.cards[0]);x.api.close();assert.equal(x.viewport.scrollY,444);assert.equal(x.viewport.locked,false);assert.equal(x.main.inert,false);assert.equal(x.header.inert,false);assert.equal(x.document.activeElement,x.prior);assert.ok(x.effects.every(e=>!e.playing));});
 test('route correction changes selection; sixth tile opens a takeover and Return restores the source',()=>{const x=decorate();x.api.open();x.location.hash='#whiteorchard-map';x.events['phoenix:route-rendered']();assert.equal(x.cards[3].getAttribute('aria-current'),'page');assert.equal(x.cards[1].getAttribute('aria-current'),null);x.warnings.onclick();assert.equal(x.fan.querySelector('.art-navigation-row').hidden,true);assert.equal(x.fan.querySelector('.art-warning-list').hidden,false);assert.equal(x.fan.querySelector('.art-warning-final-inline').textContent,'FINAL');assert.deepEqual(x.callbacks,[]);x.fan.querySelector('.art-warning-back').onclick();assert.equal(x.viewport.locked,false);assert.equal(x.fan.classList.contains('warnings-takeover'),false);});
-test('two-column keyboard navigation reaches the eighth tile without activating routes',()=>{
+test('two-column keyboard navigation reaches the full-width Warnings tile without activating routes',()=>{
  const x=decorate();x.api.open();
  const press=key=>x.root.listeners.keydown[0]({key,preventDefault(){}});
  assert.equal(x.document.activeElement,x.cards[0]);
  press('ArrowDown');assert.equal(x.document.activeElement,x.cards[2]);
  press('ArrowDown');assert.equal(x.document.activeElement,x.cards[4]);
- press('ArrowDown');assert.equal(x.document.activeElement,x.cards[6]);
- press('ArrowRight');assert.equal(x.document.activeElement,x.warnings);
+ press('ArrowDown');assert.equal(x.document.activeElement,x.warnings);
  assert.deepEqual(x.callbacks,[]);
 });
 test('assets and scripts load before console construction',()=>{const html=fs.readFileSync('index.html','utf8');assert.ok(html.indexOf('navigation-effects.js')<html.indexOf('main-console.js'));assert.ok(html.indexOf('navigation-art.js')<html.indexOf('main-console.js'));assert.ok(html.includes('navigation-art.css'));});
@@ -82,8 +79,8 @@ test('warning list shows final and unresolved counts with a shared-entry illustr
 
 test('Search plate opens the overlay and Warnings shows history after active warnings',()=>{
  const x=decorate();let options;
- x.window.PhoenixSearch={open(trigger,next){assert.equal(trigger,x.cards[6]);options=next;}};
- x.api.open();x.cards[6].onclick();assert.equal(x.viewport.locked,false);
+ x.window.PhoenixSearch={open(trigger,next){assert.equal(trigger,x.cards[5]);options=next;}};
+ x.api.open();x.cards[5].onclick();assert.equal(x.viewport.locked,false);
  options.reopen();assert.equal(x.viewport.locked,true);
  x.warnings.onclick();
  const list=x.fan.querySelector('.art-warning-list'),toggle=list.querySelector('.art-warning-history-toggle');
