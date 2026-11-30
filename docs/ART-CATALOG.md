@@ -21,11 +21,10 @@ The rows below capture existing approvals, the known files and the remaining evi
 
 | Family | Status | Evidence and allowed use | Next evidence needed |
 | --- | --- | --- | --- |
-| Standard text controls B1–B10 | Pending | [Family 01 decision](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/61191be7bc3041622b28f9197bd8214a411e4fbc). One stable variant per page, routine actions and secondary navigation. Nilf walkthrough assignment is B2. | Exact color-free source and export, then iPhone review. The neutral preview frame is temporary. |
+| Standard text controls · Set 01 | Pending production | **Owner passed and locked 01–06 on November 30, 2026.** [Approved review sheet](approved-art/simple-buttons/standard-text-set-01.webp). One stable frame per page for routine actions and secondary navigation. Rotate 01–06 and keep labels live. | Export label-free frames, match peer control dimensions and check a representative Nilf walkthrough on iPhone. |
 | Illustrated action frames | Pending | [Two six-frame families](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/e971bc2b0103c2d254e5c794ea2ffce7bac42f4f). Keep frame, destination art and live label independent. | Trace exact files and component assignments on Nilf and record the tested export. |
 | Parchment disclosure controls | Pending | [Set 02, all six variants](approved-art/parchment-tabs/set-02.webp). Match plus and minus states for expansion and collapse. | [Nilf audit](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/61#issuecomment-7295182878) found CSS-generated states. Compare those states against the approved sheet on iPhone before certifying the runtime form. |
 | Wolf Map and Warnings | Pending canonical integration | [Exact Nilf preview source](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/4afe89c0f3025db9f64eb4fb5a89e935df51df48), route `#velen/quest/nilf/3`, owner iPhone pass November 30. Wide crops `dist/navigation-art-v26/wolf-atlas.webp` and `dist/navigation-art-v26/wolf-dispatch.webp` apply to the wolf plates. | Integrate the approved files through the separate Velen review. Portrait Area Map and Show on Map use need their own evidence. |
-| Simple two-metal button reference | Pending | [Six approved material studies](approved-art/simple-buttons/set-01-two-metal-review.webp). Dark steel faces, silver detail and live ivory labels. [Nilf three-set mockup](approved-art/mockups/nilf-inn-three-set.webp) uses folded-leaf 04. | Record specific uses and the corresponding production export. Color-free B1–B10 remains a separate recovery item. |
 | Quest header frames | Pending | [Six approved standalone frames](approved-art/frames/README.md), with [source sheet](approved-art/frames/quest-header.webp). Keep inset artwork and heading independent. | Map each approved frame to its production path and representative review. |
 | Destination inset scenes | Pending | [Approved inset catalog](approved-art/insets/Phoenix-inset-catalog.csv). Nilf reference pairs silver ivy frame 04 with inn interior 02. | Trace the component assignments, crops and phone-reviewed exports. |
 | Section dividers and heading ornaments | Pending | [Twelve approved designs](framing-review/dividers/README.md), P01–P06 on parchment and D01–D06 on stone. Use the selected motif alone with live heading text. | Map motif IDs to individual production files and capture phone evidence. |
@@ -38,12 +37,18 @@ The rows below capture existing approvals, the known files and the remaining evi
 | Map controls | Pending | [November 22 map family approvals](https://chatgpt.com/library?file_id=libfile_53898d53c0808191bbe4af7ebb2ecdb4&account_id=personal). Location links, legend, Layers, Recenter, Back and Progress checkboxes 1–6. Zoom pairs 1, 2, 4 and 6 only. | Capture exact approved sheets, map variant IDs to the live controls and record iPhone states. |
 | Wolf medallion and selector pointer | Pending | [Production registry](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/docs/art-production-registry-stage1/docs/art/PHOENIX-PRODUCTION-ASSET-REGISTRY.md) records detailed wolf approval. [Art standard](../ART-STANDARD.md) names the shared selector pointer. | Distinguish the floating wolf from the pointer and verify each production binding. |
 
+### Standard text set 01 · approved design
+
+01 interlaced knots · 02 woven collars · 03 open diamonds · 04 split-leaf vines · 05 scrollwork tendrils · 06 stepped steel caps. Dark forged steel faces, brushed silver detail, low profile and a clear center. Keep the sample lettering out of production exports. Preserve both the locked sheet and per-page assignment when exporting. The neutral Nilf implementation remains the temporary review fallback.
+
+The GitHub proof is a WebP review copy of the approved 1536 × 1024 PNG. Source SHA-256: `ed66051370fdc48719bd455376164fc26a072b0a6f904560224e814578d32043`.
+
 ## Replacement and archive
 
 Once the replacement passes its representative iPhone review, switch the active entry and record the superseded reference in the same change. Explicit owner withdrawal takes effect immediately. Reconcile duplicate active instructions to one current rule. For uncertain files, record dependencies and a proposed disposition before requesting cleanup approval.
 
 | Historical reference | Reason | Replacement |
 | --- | --- | --- |
-| [Older color button sheet](framing-review/text-only-buttons.jpg) and raised proofs in [framing review](framing-review/README.md) | The owner specified the color-free rework and rejected the raised treatment. The old colored crop was removed from the Nilf preview candidate. | Color-free exports pending recovery. Preserve the old sheet and proofs as historical evidence. |
+| [Colored B1–B10, raised proofs and prior material sheets](framing-review/README.md#historical-standard-text-only-buttons) | Superseded for standard text-button use by owner-approved Set 01. Keep review images and decisions as history. | [Standard text controls · Set 01](approved-art/simple-buttons/standard-text-set-01.webp), production Pending. |
 
 Approved cleanup clears stale active instructions and unused build files while keeping the old source or version, retirement reason and replacement traceable. See the [LT mission format](LT-MISSION-FORMAT.md).
