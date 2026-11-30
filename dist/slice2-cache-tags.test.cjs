@@ -176,7 +176,7 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  for(const f of ['nilf-forged.css'])assert.equal(tags[f],'nilf-action-alignment-1',f);
  assert.equal(tags['velen-r18.js'],'merchant-reference-links-1');
  assert.equal(tags['main-console.js'],'menu-balance-1');
- assert.equal(tags['search-ui.js'],'region-search-overlay-1');
+ assert.equal(tags['search-ui.js'],'search-return-focus-1');
  for(const f of ['velen-nilf-map.js','velen-nilf-ui.js'])assert.equal(tags[f],'velen-map-integration-1',f);
  for(const f of ['velen-nilf-map.css'])assert.equal(tags[f],'velen-map-peers-2',f);
  assert.equal(tags['navigation-art.css'],'wolf-locked-art-1');
