@@ -22,7 +22,6 @@
   {key:'resume',label:'Resume',src:'navigation-art-v26/action-walkthrough.webp',glow:'#a6bfd9'},
   entries[4],
   {...entries[3],label:'Map',src:'visual-art/region-tools/route-maps.svg'},
-  {key:'merchants',label:'Merchants',src:'gwent-r15/gabor.webp',glow:'#c99c5f'},
   entries[2],
   {key:'search',label:'Search',src:'visual-art/region-tools/search.svg',glow:'#ccd6df'},
   entries[5]
@@ -30,7 +29,7 @@
  function decorate({root,fan,open:openMenu,close,acknowledgeWarnings,navigate,getHistory=()=>[]}){
   const make=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
   const cards=wolfEntries.map(()=>make('button'));
-  const warningButton=cards[7],searchButton=cards[6];
+  const warningButton=cards.at(-1),searchButton=cards.at(-2);
   const media=window.matchMedia('(prefers-reduced-motion: reduce)');
   fan.classList.add('command-layer','art-navigation-layer');fan.setAttribute('aria-label','Guide destinations');
   const wolf=root.querySelector('.medallion-core');
@@ -59,9 +58,6 @@
        break;
       case 'quests':
        navigate?.(inVelen?'#velen':entry.href);
-       break;
-      case 'merchants':
-       navigate?.(inVelen?'#velen/merchants':'#economy-merchants');
        break;
       case 'search':
        window.PhoenixSearch?.open(searchButton,{reopen:()=>openMenu?.()});
