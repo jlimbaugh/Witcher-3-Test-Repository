@@ -21,9 +21,9 @@
   entries[0],
   {key:'resume',label:'Resume',src:'navigation-art-v26/action-walkthrough.webp',glow:'#a6bfd9'},
   entries[4],
-  {...entries[3],label:'Map',src:'velen-route-map-art.svg'},
+  {...entries[3],label:'Map',src:'navigation-art-v26/wolf-atlas.webp'},
   entries[2],
-  entries[5]
+  {...entries[5],src:'navigation-art-v26/wolf-dispatch.webp'}
  ];
  function decorate({root,fan,open:openMenu,close,acknowledgeWarnings,navigate,getHistory=()=>[]}){
   const make=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};

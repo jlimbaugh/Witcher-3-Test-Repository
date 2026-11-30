@@ -89,3 +89,5 @@
 @media(min-height:600px){.art-navigation-row .art-navigation-picture,.art-navigation-row [data-art-key=warnings] .art-navigation-picture{aspect-ratio:2.25/1}}
 
 .phoenix-medallion .art-navigation-layer:not(.is-keyboard-navigation) .art-navigation-button:focus{outline:none!important}
+
+.art-navigation-row :is([data-art-key=map],[data-art-key=warnings]) .art-navigation-picture>img{height:100%;object-fit:cover}
