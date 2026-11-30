@@ -65,9 +65,16 @@
 }
 
 #velen-screen [data-velen-nilf] > :is(.quest-hub-briefing, .page-heading),
-#velen-screen [data-velen-nilf] :is(.quest-hub-group, .sw-selector, .sw-reading, .sw-row, .sw-warning-panel) {
+#velen-screen [data-velen-nilf] :is(.quest-hub-group, .sw-selector, .sw-row, .sw-warning-panel) {
   border: 1px solid var(--nilf-steel-edge);
   box-shadow: var(--nilf-frame-shadow);
+}
+
+/* Keep prose on the parchment and use a single rule to introduce related links. */
+#velen-screen [data-velen-nilf="walk"] .sw-related {
+  margin-block-start: 1.25rem;
+  padding-block-start: .75rem;
+  border-block-start: 1px solid rgb(63 56 45 / 35%);
 }
 
 #velen-screen [data-velen-nilf] :is(.sw-selector, .quest-hub-group) {
