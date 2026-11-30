@@ -1,21 +1,22 @@
 'use strict';
 // LT fixes for the v49 QA findings (PR #25). Author-supplied tests (LT).
 const test=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');
-const model=require('./velen-routing.js');
 const read=f=>fs.readFileSync(f,'utf8');
-// Mirror of velen-r18.js link() href resolution (asserted below to stay in sync with the source).
-const LINK_RULE="a.href=href.startsWith('index.html#')?href.slice(10):href.startsWith('#')?routeModel.sharedHash(href):href;";
-const resolve=href=>href.startsWith('index.html#')?href.slice(10):href.startsWith('#')?model.sharedHash(href):href;
-test('RT-01: Region Tools guide-wide tiles keep their own destinations instead of collapsing to #velen',()=>{
- const r18=read('velen-r18.js');assert.ok(r18.includes(LINK_RULE),'link() resolution rule unchanged');
- const tools=r18.slice(r18.indexOf('function regionTools('),r18.indexOf('function consoleView()'));
- assert.match(tools,/href:item\.href\?'index\.html'\+item\.href:null/,'navigation entries pass through the index.html# prefix');
- const hrefs=[...read('navigation-art.js').matchAll(/href:'(#[^']+)'/g)].map(m=>m[1]);
- // Order 017: retired #progress/#whiteorchard-constellation tiles replaced by the approved Main Map and Quests destinations.
- assert.deepEqual(hrefs,['#home','#regions','#field-reference','#whiteorchard-map','#whiteorchard-tree']);
- for(const h of hrefs){assert.equal(model.sharedHash(h),'#velen','sharedHash alone would rewrite '+h);assert.equal(resolve('index.html'+h),h,h+' keeps its destination');}
- // Velen-local tools still route inside Velen.
- assert.equal(resolve('#map'),'#velen/map');assert.equal(resolve('#merchants'),'#velen/merchants');
+test('Region Tools routes to the selected region and retains global destinations',()=>{
+ const source=read('velen-r18.js');
+ const start=source.indexOf('function regionalToolHref(');
+ const end=source.indexOf('function regionTools(',start);
+ const route=require('node:vm').runInNewContext(source.slice(start,end)+';regionalToolHref');
+ const keys=['quests','maps','merchants','home','reference'];
+ const hrefs=['#whiteorchard-tree','#map','#merchants','#home','#field-reference'];
+ const routes=region=>keys.map((key,i)=>route(key,region,hrefs[i]));
+ assert.deepEqual(routes('velen'),['#velen','#velen/map','#velen/merchants','#home','#field-reference']);
+ assert.deepEqual(routes('whiteorchard'),['#whiteorchard-tree','#whiteorchard-map','#economy-merchants','#home','#field-reference']);
+ assert.deepEqual(routes('unbuilt'),[null,null,null,'#home','#field-reference']);
+ const tools=source.slice(end,source.indexOf('function consoleView()'));
+ assert.match(tools,/if\(item.key==='map'\)continue;/);
+ assert.match(tools,/savedTool==='map'\?'maps':savedTool/);
+ assert.match(tools,/go\(href,\{mapFromVelen:true\}\)/);
 });
 test('NILF-01 / NILF-02 / BTN-01: hub type keeps the v48 scale, hub rails sit on the border, forged plates are full size',()=>{
  const css=read('nilf-forged.css');
