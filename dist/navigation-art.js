@@ -9,7 +9,7 @@
   {key:'quests',label:'Quests',href:'#whiteorchard-tree',src:'navigation-art-v26/action-quest-hub.webp',glow:'#5fc7b4'},
   {key:'warnings',label:'Warnings',src:'navigation-art-v26/warnings.webp',glow:'#9b3547'}
  ];
- function keyForRoute(hash){const root=String(hash||'#home').replace(/^#/,'').split('/')[0];if(root==='home')return 'home';if(root==='whiteorchard-tree')return 'quests';if(root==='whiteorchard-map'||root==='map')return 'map';if(/^(field-reference|economy|character|gear|combat|alchemy|gwent)/.test(root))return 'reference';return 'regions';}
+ function keyForRoute(hash){const root=String(hash||'#home').replace(/^#/,'').split('/')[0];if(root==='home')return 'home';if(root==='whiteorchard-tree')return 'quests';if(root==='velen'&&hash.split('/')[1]==='map')return 'map';if(root==='whiteorchard-map'||root==='map')return 'map';if(/^(field-reference|economy|character|gear|combat|alchemy|gwent)/.test(root))return 'reference';return 'regions';}
  function createSequence(items,{setTimer=window.setTimeout.bind(window),clearTimer=window.clearTimeout.bind(window),reduced=()=>false,onPlaying=()=>{}}={}){
   let opened=false,seen=false,timer=null,generation=0;
   function quiet(){generation++;if(timer!==null)clearTimer(timer);timer=null;items.forEach(item=>item.stop());onPlaying(-1);}
@@ -33,6 +33,17 @@
    button.className='art-navigation-button '+(entry.key==='home'?'ns-scene':entry.key==='regions'?'rg-scene':'');button.type='button';button.setAttribute('aria-label',entry.label);button.dataset.navigationKey=entry.key;
    const picture=make('span',null,'art-navigation-picture'),image=make('img');image.src=entry.src;image.alt='';image.draggable=false;image.decoding='async';const canvas=make('canvas');canvas.setAttribute('aria-hidden','true');picture.append(image,canvas);
    const label=make('span',null,'art-navigation-label');label.textContent=entry.label;
+   if(entry.key==='map'||entry.key==='quests'){
+    const originalClick=button.onclick;
+    button.onclick=event=>{
+     if(!navigate||!/^#velen(?:\/|$)/.test(location.hash))return originalClick?.call(button,event);
+     close();
+     if(entry.key==='map'){
+      const options=keyForRoute(location.hash)==='map'?{}:{velen:{mapFromVelen:true}};
+      navigate('#velen/map',options);
+     }else navigate('#velen');
+    };
+   }
    const marker=make('span','◆','art-navigation-marker');marker.setAttribute('aria-hidden','true');button.replaceChildren(picture,label,marker);
    const hidden=make('span');hidden.hidden=true;const replay=make('button'),quiet=make('button');replay.type=quiet.type='button';replay.dataset.replay='';quiet.dataset.quiet='';hidden.append(replay,quiet,make('span',null,entry.key==='home'?'ns-status':'rg-status'));item.append(button,hidden);row.append(item);return item;
   });
