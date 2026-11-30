@@ -49,12 +49,13 @@
 .regional-warning-list[hidden]{display:none}
 .regional-warning-list button{display:block;min-height:44px;width:100%;margin:.35rem 0}
 .velen-view .console-r16 .velen-tools-section .deck{height:calc(296px * var(--guide-type-scale,1) + 22px)}
-/* Keep the front card centered in normal flow, independently of the translated side cards. */
+/* Give the front card the same positioned origin as its side card. */
 .velen-view .console-r16 .velen-tools-menu .deck > .quest-card.selected {
-  position: relative;
+  position: absolute;
   inset-inline: auto;
-  margin-inline: auto;
-  transform: none;
+  left: 50%;
+  margin-inline: 0;
+  transform: translateX(-50%);
   opacity: 1;
   visibility: visible;
   z-index: 2;
