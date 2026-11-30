@@ -2,17 +2,21 @@
 
 # Phoenix project status
 
-## Current (Order 020, November 24, 2026)
+## Current checkpoint · November 30, 2026
 
-- Public guide: **v50**, application source `e8b818492bbc71450453a69686bf1a7f0d3042ac` (tag `v50-public`).
-- **Public surfaces (two, separate):** (1) **Velen v50 on ChatGPT Sites.** Its publication and deployment provenance is author-supplied in the [V50 release record](RELEASE-VELEN-V50-CANDIDATE.md) (Sites source `bcc83936…`, deployment `appgdep_6affe300…`). The `v50-public` tag identifies the GitHub application source; it does not prove what Sites serves. (2) **GitHub Pages** still serves the older `main` branch (`2ed8b86`), not V50. `canonical/phoenix` does **not** auto-publish to either surface: a Sites release needs a separately authorized Sites push and deployment, and Pages is frozen.
-- Canonical development branch: `canonical/phoenix` = `2dbc0bcf88aa531957212c4ee7d19cfff9ad0e7d` (Order 019). Recovery tags: `v50-public`, `v50-release-record`, `v49-app`, `qa6`, `order017-candidate`, `archive/<branch>`.
-- Phase: doctrine Phase 1 audit delivered (Order 018, issue #37). Recovery tags and the canonical branch were created in Orders 019–020 (issues #38 and #39), pending Cmdr QA. Next: Capt-approved documentation and CI patches, then Velen pattern certification (Phase 2).
-- The Progress filter on the White Orchard map (Order 017) is **provisional**. It is a layer on the regional White Orchard map, not the future whole-game Main Map atlas, which is not built yet (doctrine decisions 4–6).
-- `Missed` stays distinct from `Failed` and `Unavailable`; its detection rules are deferred to the Progress state-design gate.
-- Sections below marked *Historical* are acceptance evidence for their dates and commits, not current instructions. Their private preview links point to superseded private deployments.
+- Verified development checkpoint: `canonical/phoenix` at `50a3005263e9d424c6c1ac479618fea547ff2adc`. Order 021 docs and CI are merged ([#40](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/40)). Activities PR [#47](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/47) merged with the exact iPhone-approved tree. [Post-merge CI](https://github.com/jlimbaugh/Witcher-3-Test-Repository/actions/runs/45554389817) passed 356 tests, zero skips.
+- Public baseline: V50 on ChatGPT Sites per the [release record](RELEASE-VELEN-V50-CANDIDATE.md), with publication provenance supplied by the release author. GitHub tag `v50-public` identifies source `e8b818492bbc71450453a69686bf1a7f0d3042ac`. GitHub Pages remains on older `main` at `2ed8b86` per the release records. Canonical does not auto-publish. Recovery tags remain available.
+- Velen STOP 2 approvals are recorded for the console, Nilf quest hub, walkthrough, Activities & Discoveries, Merchants & Services, and Region Tools. Integrated STOP 3 is open. The approval threads are [#43](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/43), [#44](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/44), [#45](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/45), [#46](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/46), [#48](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/48), and [#49](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/49).
+- The White Orchard regional Progress filter is provisional. The whole-game atlas is future work. Missed stays deferred pending a separate state decision.
+- The [twelve approved divider and heading ornaments](framing-review/dividers/README.md) are the exclusive art reference for that family. Runtime integration and phone review remain pending.
 
-The owner approved the [12 divider and heading ornament designs](framing-review/dividers/README.md) as the exclusive guide-wide set. The approval covers the reference artwork. Runtime integration and iPhone review are pending.
+### Work queue
+
+1. **Checkpoint and navigation decisions.** Record the current build and approvals. Reconcile the older six-card rule with the later owner-approved mockup pairing: Home / Resume, Quests / Map, Merchants / Field Reference, Search / Warnings. Home opens the region picker with Resume near the top; Quests from Velen opens the Velen quest deck. Both menus share Search and Warnings. Warnings shows active items first with history inside. Use compact silver-framed illustrated plates with shared destination artwork. The chat approval concerns the mockup. Use the destination and artwork table for runtime review before modifying shared navigation.
+2. **Velen navigation and controls.** Start with the wolf on the console and Nilf walkthrough, then check the console, hub, walkthrough, Activities, Merchants, Region Tools, map and Search per [#50](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/50). Prioritize wrong-region routes, return state, and objective map context. Follow with the approved button, card and option treatments. Verify each change on a private preview with physical iPhone Safari.
+3. **Integrated Velen STOP 3.** Recheck routing, touch and scroll, accessibility, saved progress and Undo on the exact candidate. Confirm remaining page-pattern acceptance and obtain owner sign-off before treating the template as reusable.
+4. **White Orchard alignment and STOP 4.** Apply the certified Velen patterns to the existing console and walkthroughs while preserving content, saves and Undo. Use a matched private preview for field acceptance.
+5. **Main Map and future regions.** Build the geographical atlas and shared location model, then add optional Progress after its state rules are approved. Reuse the certified template for later regions.
 
 ## Historical acceptance evidence (private preview, before Order 017) · Velen polish
 
