@@ -21,7 +21,7 @@ The rows below capture existing approvals, the known files and the remaining evi
 
 | Family | Status | Evidence and allowed use | Next evidence needed |
 | --- | --- | --- | --- |
-| Standard text controls · Set 01 | Pending production | **Owner passed and locked 01–06 on November 30, 2026.** [Approved review sheet](approved-art/simple-buttons/standard-text-set-01.webp). One stable frame per page for routine actions and secondary navigation. Rotate 01–06 and keep labels live. | Export label-free frames, match peer control dimensions and check a representative Nilf walkthrough on iPhone. |
+| Standard text controls · Set 01 | Pending production | **Owner passed and locked 01–06 on November 30, 2026.** [Approved review sheet](approved-art/simple-buttons/standard-text-set-01.webp). One stable frame per page for routine actions and secondary navigation. Rotate 01–06 and keep labels live. | [Six label-free production candidates](https://github.com/jlimbaugh/Witcher-3-Test-Repository/tree/07e1393863f0eb1c644e07940cf3fce29340d066/dist/visual-art/standard-text/set-01). Nilf walkthrough uses 02 at `#velen/quest/nilf/3`. Representative iPhone pass pending. |
 | Illustrated action frames | Pending | [Two six-frame families](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/e971bc2b0103c2d254e5c794ea2ffce7bac42f4f). Keep frame, destination art and live label independent. | Trace exact files and component assignments on Nilf and record the tested export. |
 | Parchment disclosure controls | Pending | [Set 02, all six variants](approved-art/parchment-tabs/set-02.webp). Match plus and minus states for expansion and collapse. | [Nilf audit](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/61#issuecomment-7295182878) found CSS-generated states. Compare those states against the approved sheet on iPhone before certifying the runtime form. |
 | Wolf Map and Warnings | Pending canonical integration | [Exact Nilf preview source](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/4afe89c0f3025db9f64eb4fb5a89e935df51df48), route `#velen/quest/nilf/3`, owner iPhone pass November 30. Wide crops `dist/navigation-art-v26/wolf-atlas.webp` and `dist/navigation-art-v26/wolf-dispatch.webp` apply to the wolf plates. | Integrate the approved files through the separate Velen review. Portrait Area Map and Show on Map use need their own evidence. |
@@ -39,9 +39,9 @@ The rows below capture existing approvals, the known files and the remaining evi
 
 ### Standard text set 01 · approved design
 
-01 interlaced knots · 02 woven collars · 03 open diamonds · 04 split-leaf vines · 05 scrollwork tendrils · 06 stepped steel caps. Dark forged steel faces, brushed silver detail, low profile and a clear center. Keep the sample lettering out of production exports. Preserve both the locked sheet and per-page assignment when exporting. The neutral Nilf implementation remains the temporary review fallback.
+01 interlaced knots · 02 woven collars · 03 open diamonds · 04 split-leaf vines · 05 scrollwork tendrils · 06 stepped steel caps. Dark forged steel faces, brushed silver detail, low profile and a clear center. Keep the sample lettering out of production exports. Preserve both the locked sheet and per-page assignment when exporting. The six preview exports use end crops and a stretchable text-free center from the approved sheet. Labels remain live.
 
-The GitHub proof is a WebP review copy of the approved 1536 × 1024 PNG. Source SHA-256: `ed66051370fdc48719bd455376164fc26a072b0a6f904560224e814578d32043`.
+The GitHub proof is a WebP review copy of the [approved 1536 × 1024 PNG](https://chatgpt.com/library?file_id=libfile_fcbca2314e6881919b04a60244076b1f&account_id=personal). Source SHA-256: `ed66051370fdc48719bd455376164fc26a072b0a6f904560224e814578d32043`.
 
 ## Replacement and archive
 
