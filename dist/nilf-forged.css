@@ -114,7 +114,7 @@ html body:has(#velen-screen > [data-velen-nilf]) :is([data-velen-cancel], [data-
   text-align: center;
   text-shadow: 0 1px 2px #000;
   text-decoration: none;
-  filter: drop-shadow(0 1px 0 #fff3) drop-shadow(0 4px 2px #090d10c9) drop-shadow(0 7px 5px #090d106b);
+  filter: drop-shadow(0 1px 1px #090d1066);
 }
 
 html body #velen-screen [data-velen-nilf] :is(.quest-hub-tools > a, .quest-page-tools > a, .nilf-show-on-map) {
@@ -326,4 +326,17 @@ html body #velen-screen .velen-region-tools > button.art-tile.art-tile {
   .nilf-hub-actions {
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
   }
+}
+
+
+/* The walkthrough map action uses the same illustration as the Nilf hub. */
+html body #velen-screen [data-velen-nilf="walk"] .sw-walkthrough .nilf-show-on-map {
+  margin-inline-start: 0;
+  padding-inline: 18px;
+}
+html body #velen-screen [data-velen-nilf="walk"] .sw-walkthrough .nilf-show-on-map::before {
+  clip-path: none;
+  border: 2px solid #a5b1b0;
+  border-radius: 4px;
+  background: linear-gradient(#10182080, #101820d9), url(velen-route-map-art.svg) center / cover;
 }
