@@ -164,7 +164,7 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  for(const f of ['quest-hubs.js'])assert.equal(tags[f],'illustrated-actions-34',f);
 
  for(const f of ['velen-routing.js'])assert.equal(tags[f],'quest-route-maps-35',f);
- for(const f of ['character-ui.js', 'departure.js', 'diagrams-ui.js', 'exploration-ui.js', 'progression-ui.js', 'velen-nilf-objectives.js'])assert.equal(tags[f],'v49-phone-fixes-1',f);
+ for(const f of ['character-ui.js', 'departure.js', 'diagrams-ui.js', 'exploration-ui.js', 'velen-nilf-objectives.js'])assert.equal(tags[f],'v49-phone-fixes-1',f);
  // Order 017: Progress layer rebuilt inside the Main Map filter panel.
  for(const f of ['map-ui.js'])assert.equal(tags[f],'o17-progress-1',f);
  for(const f of ['home-rebuild.css'])assert.equal(tags[f],'velen-console-resume-stack-1',f);
@@ -174,13 +174,13 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  assert.equal(tags['velen-activity-decks.css'],'region-tools-center-1');
  assert.equal(tags['velen-activity-details.css'],'velen-ad-final-1');
  for(const f of ['nilf-forged.css'])assert.equal(tags[f],'nilf-action-alignment-1',f);
- assert.equal(tags['velen-r18.js'],'region-tools-atlas-1');
+ assert.equal(tags['velen-r18.js'],'merchant-reference-links-1');
  assert.equal(tags['main-console.js'],'menu-balance-1');
  assert.equal(tags['search-ui.js'],'region-search-overlay-1');
  for(const f of ['velen-nilf-map.js','velen-nilf-ui.js'])assert.equal(tags[f],'velen-map-integration-1',f);
  for(const f of ['velen-nilf-map.css'])assert.equal(tags[f],'velen-map-peers-2',f);
  assert.equal(tags['navigation-art.css'],'wolf-locked-art-1');
- assert.equal(tags['progression-ui.js'],'v49-phone-fixes-1');
+ assert.equal(tags['progression-ui.js'],'merchant-reference-links-1');
  for(const f of ['search-model.js'])assert.equal(tags[f],'v49-tools-deck-1',f);
  for(const f of ['deck-jump.js'])assert.equal(tags[f],'velen-rail-tools-3',f);
  for(const f of ['velen-quest-cards.js'])assert.equal(tags[f],'velen-five-14',f);
