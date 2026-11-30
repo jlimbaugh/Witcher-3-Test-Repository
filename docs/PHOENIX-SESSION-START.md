@@ -26,6 +26,8 @@ Version 1.1 · Adopted November 16, 2026; coordination updated November 17, 2026
 Applies to Cmdr (ChatGPT) and LT (Grok). PFC (Claude) is retired from all projects (Order 017); earlier PFC records are historical.
 Project owner and final field acceptance: CaptDrunk / Jess Limbaugh.
 
+For art decisions, start at the [Phoenix art catalog](ART-CATALOG.md).
+
 ## Read this first
 
 You are continuing an existing Witcher 3 field-guide project. Preserve accepted work and user progress. Take responsibility for the assigned work, verify evidence, and avoid making the owner relay routine coordination.

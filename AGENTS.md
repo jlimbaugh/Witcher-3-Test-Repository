@@ -10,6 +10,8 @@
 Applies to every PHOENIX officer and agent (LT, Cmdr, and any helper; PFC is retired) at the start of every work session.
 Adopted by the owner on 2026-11-16 (operating plan + nine amendments). Summary only; the owner's plan governs.
 
+Start all art work at the [Phoenix art catalog](docs/ART-CATALOG.md).
+
 ## 1. Start of session (in this order)
 1. **Read `docs/PROJECT-STATUS.md` first.** It names the accepted build, the current candidate, open blockers and
    who owns what. If it disagrees with what you were told, stop and ask; do not guess.

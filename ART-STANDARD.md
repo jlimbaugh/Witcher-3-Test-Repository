@@ -9,6 +9,8 @@
 
 Approved by CaptDrunk, November 14, 2026. Supersedes the landscape-dominant A&D art direction. The six approved samples establish the visual baseline: ghoul, bandits, treasure chest, submerged cache, Igni stone and grindstone.
 
+Start at the [Phoenix art catalog](docs/ART-CATALOG.md) for current asset assignments and approval evidence. The older color sheets and raised proofs are historical.
+
 ## Subject selection
 
 Choose the subject that identifies the actual task. Mix creature and human portraits, contextual action, treasure and equipment studies, underwater salvage, services and recognizable landmarks. Do not turn every card into a landscape or repeat the same composition throughout a deck. Regional context belongs in the background when the encounter or object is the subject.
