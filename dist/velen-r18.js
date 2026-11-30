@@ -382,7 +382,7 @@ function regionTools(context){
   tools.append(el('h2','','Region Tools'));
   tools.id=context?context.id+'-region-tools':'velen-region-tools';
   const catalogue={
-    maps:{name:'Area Map',art:'navigation-art-v26/wolf-atlas.webp',kind:'Regional tool'},
+    maps:{name:'Area Map',art:'navigation-art-v26/area-atlas-portrait.webp',kind:'Regional tool'},
     merchants:{name:'Merchants & Services',art:'gwent-r15/gabor.webp',kind:'Regional tool'}
   };
   const host=el('div','velen-tools-menu');

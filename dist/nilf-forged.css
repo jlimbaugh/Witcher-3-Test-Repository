@@ -338,5 +338,27 @@ html body #velen-screen [data-velen-nilf="walk"] .sw-walkthrough .nilf-show-on-m
   clip-path: none;
   border: 2px solid #a5b1b0;
   border-radius: 4px;
-  background: linear-gradient(#10182080, #101820d9), url(velen-route-map-art.svg) center / cover;
+  background: linear-gradient(#10182080, #101820d9), url(navigation-art-v26/wolf-atlas.webp) center / cover;
+}
+
+/* The Nilf walkthrough uses the original B2 collar artwork with live labels. */
+html body #velen-screen [data-velen-nilf="walk"] :is(button:not(.sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta, .rail-control, .visual-rail-arrow), .quest-page-tools > a),
+html body:has(#velen-screen > [data-velen-nilf="walk"]) :is([data-velen-cancel], [data-velen-confirm]) {
+  padding-inline: 23px;
+}
+html body #velen-screen [data-velen-nilf="walk"] :is(button:not(.sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta, .rail-control, .visual-rail-arrow), .quest-page-tools > a)::before,
+html body:has(#velen-screen > [data-velen-nilf="walk"]) :is([data-velen-cancel], [data-velen-confirm])::before {
+  border-style: solid;
+  border-width: 5px 21px;
+  border-image: url(visual-art/nilf-forged/b2-border.webp) 25 114 25 114 stretch;
+  border-radius: 8px;
+  clip-path: inset(0 round 8px);
+  background: #22292b url(r10-metal.svg) padding-box;
+}
+html body #velen-screen [data-velen-nilf="walk"] .regional-search-bar button {
+  padding-inline: 13px;
+  filter: none;
+}
+html body #velen-screen [data-velen-nilf="walk"] .regional-search-bar button::before {
+  border-width: 3px 10px;
 }
