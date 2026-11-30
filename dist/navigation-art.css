@@ -32,7 +32,7 @@
 @media(max-height:500px){.art-navigation-panel{max-height:calc(100dvh - 132px - env(safe-area-inset-bottom,0px));width:min(440px,86vw)}.art-navigation-heading h2{font-size:1.2rem}.art-navigation-heading{margin-bottom:3px}}
 /* Scale the popup width with available height so the original tile proportions fit. */
 .art-navigation-layer:not(.warnings-takeover) .art-navigation-panel{
- width:min(500px,88vw,max(210px,calc((100dvh - 340px - env(safe-area-inset-bottom,0px)) * .85)));
+ width:min(580px,94vw);
  max-height:calc(100dvh - 120px - env(safe-area-inset-bottom,0px));
 }
 @media(prefers-reduced-motion:reduce){.art-navigation-layer *{animation:none!important;transition:none!important}.art-navigation-layer .command-backdrop{backdrop-filter:none}}
@@ -89,5 +89,7 @@
 .art-navigation-row [data-art-key=merchants] img,.art-navigation-row [data-art-key=resume] img{height:100%;object-fit:cover}
 .art-warning-history-toggle,.art-warning-history{padding-inline:12px}
 
-.art-navigation-row [data-art-key=warnings]{grid-column:1/-1}
-.art-navigation-row [data-art-key=warnings] .art-navigation-picture{aspect-ratio:5.5/1}
+
+.art-navigation-row .wolf-search-bar{grid-column:1/-1;width:100%;max-width:none;margin:2px 0 0;box-sizing:border-box}
+.art-navigation-row .wolf-search-bar input{width:100%;font-size:16px}
+@media(min-height:600px){.art-navigation-row .art-navigation-picture,.art-navigation-row [data-art-key=warnings] .art-navigation-picture{aspect-ratio:2.25/1}}
