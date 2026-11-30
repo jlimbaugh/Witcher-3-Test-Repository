@@ -448,7 +448,7 @@ function regionTools(context){
   search.append(input,submit);
   search.onsubmit=event=>{
     event.preventDefault();
-    navigate('#guide-search/'+new URLSearchParams({q:input.value.trim()}));
+    window.PhoenixSearch?.open(input,{query:input.value.trim()});
   };
   tools.append(host,search);
   return tools;
