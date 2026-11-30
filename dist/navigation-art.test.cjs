@@ -28,7 +28,7 @@ test('wolf routes Quests and Map within Velen and preserves existing White Orcha
  assert.deepEqual(x.cards.map(c=>c.dataset.navigationKey),['home','resume','quests','map','reference','warnings']);
  x.cards.forEach(card=>{
   assert.equal(card.hidden,false);
-  assert.ok(card.querySelector('canvas'));
+  assert.equal(card.querySelector('canvas'),null);
   assert.ok(card.querySelector('img'));
  });
  x.api.open();
