@@ -200,6 +200,12 @@
    let selected=selectFor({stage,remembered:remembered(a.key),primary:a.lay.primary,ownerOf:a.lay.ownerOf});
    const sel=a.lay.primary.find(o=>o.id===selected);
    const mem=memory.get(a.key)||{};if(mem.objective!==selected)remember(a.key,selected);
+   if(a.region==='Velen'){
+    const variants=['01','02','03','04','05','06'];
+    const questId=a.sourceId;
+    const slot=Array.from(questId).reduce((hash,character)=>(hash*31+character.charCodeAt(0))>>>0,0)%variants.length;
+    a.section.dataset.standardTextFrame=questId==='nilf'?'02':variants[slot];
+   }
    const root_=make('section','sw-walkthrough');root_.dataset.swKey=a.key;root_.dataset.swSelected=selected;
    // selector
    const selector=make('section','sw-selector');selector.setAttribute('aria-label',a.readOnly?'Walkthrough stages':'Objectives');

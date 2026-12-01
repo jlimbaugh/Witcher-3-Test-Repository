@@ -372,16 +372,19 @@ function regionalMap(id,requested){
   paper.append(tools);
   screen.append(paper);
 }
+function regionalToolHref(key,region){
+  if(key==='maps')return region==='velen'?'#velen/map':region==='whiteorchard'?'#whiteorchard-map':null;
+  if(key==='merchants')return region==='velen'?'#velen/merchants':region==='whiteorchard'?'#economy-merchants':null;
+  return null;
+}
 function regionTools(context){
   const tools=el('section','velen-tools-section');
   tools.append(el('h2','','Region Tools'));
   tools.id=context?context.id+'-region-tools':'velen-region-tools';
-  const catalogue={};
-  for(const item of window.PhoenixNavigationArt.entries){
-    catalogue[item.key]={name:item.label,art:item.src,kind:'Regional tool',href:item.href?'index.html'+item.href:null};
-  }
-  catalogue.maps={name:'Velen Map',art:'visual-art/region-tools/route-maps.svg',kind:'Regional tool',href:'#map'};
-  catalogue.merchants={name:'Merchants',art:'gwent-r15/gabor.webp',kind:'Regional tool',href:'#merchants'};
+  const catalogue={
+    maps:{name:'Area Map',art:'navigation-art-v26/area-atlas-portrait.webp',kind:'Regional tool'},
+    merchants:{name:'Merchants & Services',art:'gwent-r15/gabor.webp',kind:'Regional tool'}
+  };
   const host=el('div','velen-tools-menu');
   function select(key,remember=true){
     const item=catalogue[key];
@@ -391,44 +394,24 @@ function regionTools(context){
     button.removeAttribute('aria-pressed');
     button.setAttribute('aria-label','Open '+item.name);
     host.replaceChildren(deck);
-    tools.onRegionChange=null;
-    if(item.href){
-      function updateDestination(){
-        const region=context?.region()||'velen';
-        const local=key==='maps'||key==='merchants';
-        const unavailable=local&&region==='unbuilt';
-        button.setAttribute('aria-disabled',String(unavailable));
-        button.setAttribute('aria-label','Open '+item.name+(unavailable?' · Region not built yet':''));
-        let href=item.href.slice('index.html'.length);
-        if(key==='maps')href=region==='velen'?'#velen/map':'#whiteorchard-map';
-        if(key==='merchants')href=region==='velen'?'#velen/merchants':'#economy-merchants';
-        button.onclick=()=>{if(!unavailable&&performance.now()>=swipeClickUntil)navigate(href);};
-      }
-      updateDestination();
-      tools.onRegionChange=updateDestination;
-    }
-    else{
-      const list=el('section','regional-warning-list');
-      list.id=tools.id+'-warnings';list.hidden=true;list.setAttribute('aria-label','Unresolved warnings');
-      button.setAttribute('aria-controls',list.id);button.setAttribute('aria-expanded','false');
+    function updateDestination(){
+      const region=context?.region()||'velen';
+      const href=regionalToolHref(key,region);
+      button.setAttribute('aria-disabled',String(!href));
+      button.setAttribute('aria-label','Open '+item.name+(href?'':' · Region not built yet'));
       button.onclick=()=>{
-        if(performance.now()<swipeClickUntil)return;
-        list.hidden=!list.hidden;button.setAttribute('aria-expanded',String(!list.hidden));
-        if(list.hidden)return;
-        list.replaceChildren();
-        const items=window.PhoenixWarningCenter?.get().items||[];
-        if(!items.length)list.append(el('p','','No unresolved warnings recorded.'));
-        for(const risk of items){
-          const detail=el('button','',risk.name+' · '+risk.status);
-          detail.type='button';detail.onclick=()=>window.PhoenixWarnings.open(risk.id,detail);
-          list.append(detail);
-        }
+        if(!href||performance.now()<swipeClickUntil)return;
+        if(href==='#velen/map')go(href,{mapFromVelen:true});
+        else navigate(href);
       };
-      host.append(list);
     }
-
+    updateDestination();
+    tools.onRegionChange=updateDestination;
   }
-  select((!context||location.hash.split('/')[0]==='#'+context.id)&&Object.hasOwn(catalogue,history.state?.regionalTool)?history.state.regionalTool:'home',false);
+  const savedTool=history.state?.regionalTool;
+  const selectedTool=savedTool==='map'?'maps':savedTool;
+  const restoreSelection=!context||location.hash.split('/')[0]==='#'+context.id;
+  select(restoreSelection&&Object.hasOwn(catalogue,selectedTool)?selectedTool:'maps',false);
   const search=el('form','regional-search-bar');
   search.setAttribute('role','search');
   const input=document.createElement('input');
@@ -438,7 +421,7 @@ function regionTools(context){
   search.append(input,submit);
   search.onsubmit=event=>{
     event.preventDefault();
-    navigate('#guide-search/'+new URLSearchParams({q:input.value.trim()}));
+    window.PhoenixSearch?.open(input,{query:input.value.trim()});
   };
   tools.append(host,search);
   return tools;
@@ -577,7 +560,7 @@ function questCard(id, stage){
   screen.append(panel);
 }
 function info(type,id){if(type==='lead'){const l=leads[id];screen.append(header(l.name,'Next lead · Suggested level '+l.level));const n=scroll(l.place);n.append(el('p','',l.text),el('p','warning',isUnlocked()?'This lead is confirmed by your recorded main-quest completion. Its full walkthrough is not built in this pilot.':'This lead follows Hendrik’s notes. If you have already read them, record The Nilfgaardian Connection as complete in its owner hub.'),link('Return to arrival hub','#hub/nilf','button-link'));screen.append(n);return;}
-screen.append(header(type==='merchants'?'Innkeeper & notices':'Collected notices','Inn at the Crossroads'));const n=scroll(type==='merchants'?'Services at this stop':'Keep for later');if(type==='merchants'){n.append(el('p','','The innkeeper provides food, drink and a shop conversation. Check his card stock and Gwent dialogue in game; this pilot does not yet verify the named match reward or its quest-state prerequisites.'),el('p','','Quest connections: The Nilfgaardian Connection; Contract: Missing Brother. Full inventories are not tracked.'),link('Notices and deferred work','#deferred','activity-link'));}else{n.append(el('h3','','Contract: Missing Brother · level 33'),el('p','','The notice can be collected at the inn. Its combat is beyond the arrival recommendation; collecting it does not mark the contract complete.'),el('h3','','Wild at Heart'),el('p','','An inn-board lead for a separate quest cluster. Its full route is not included here; it is not labelled too high-level.'),el('h3','','Lornruk · later exploration'),el('p','','The shoreline Quen Place of Power and fortress encounter need separate guidance. Research describes level-10 drowners and a level-14 wyvern. Do not add the wyvern fight to the arrival route.'));}n.append(link('Return to The Nilfgaardian Connection hub','#hub/nilf','button-link'));screen.append(n);}
+screen.append(header(type==='merchants'?'Innkeeper & notices':'Collected notices','Inn at the Crossroads'));const n=scroll(type==='merchants'?'Services at this stop':'Keep for later');if(type==='merchants'){n.append(el('p','','The innkeeper provides food, drink and a shop conversation. Check his card stock and Gwent dialogue in game; this pilot does not yet verify the named match reward or its quest-state prerequisites.'),link('Locate the inn on the area map','#map/nilf/3','activity-link'),link('Contract: Missing Brother','#lead/missing-brother','activity-link'),link('Notices and deferred work','#deferred','activity-link'));}else{n.append(el('h3','','Contract: Missing Brother · level 33'),el('p','','The notice can be collected at the inn. Its combat is beyond the arrival recommendation; collecting it does not mark the contract complete.'),el('h3','','Wild at Heart'),el('p','','An inn-board lead for a separate quest cluster. Its full route is not included here; it is not labelled too high-level.'),el('h3','','Lornruk · later exploration'),el('p','','The shoreline Quen Place of Power and fortress encounter need separate guidance. Research describes level-10 drowners and a level-14 wyvern. Do not add the wyvern fight to the arrival route.'));}n.append(link('Return to The Nilfgaardian Connection hub','#hub/nilf','button-link'));screen.append(n);}
 function render(options={}){renderedHash=routeModel.sharedHash(location.hash);const serial=++renderSerial,r=route();view.dataset.velenView=r.type; if(r.type==='velen')restoreHomeDeck();detachNilfMap?.();detachNilfMap=null;screen.replaceChildren();if(r.type==='hub'&&quests[r.id]){state.selected=r.id;state.lastHub=r.id;if(r.id==='nilf'&&nilfOwned()){nilfUI.hub(screen);screen.append(nextLeads(),link('Sources','velen-sources.html#nilf','sw-source-link nilf-hub-sources'));}else {hub(r.id);screen.append(link('Sources','velen-sources.html#'+r.id,'sw-source-link'));}}else if(r.type==='quest'&&quests[r.id])walkthrough(r.id,r.stage);else if(['lead','quest'].includes(r.type)&&Object.hasOwn(questCards,r.id))questCard(r.id,r.stage);else if(r.type==='lead'&&leads[r.id])info('lead',r.id);else if(['merchants','deferred'].includes(r.type))info(r.type);else if(r.type==='velen')consoleView();else if(r.type==='map')regionalMap(r.id,r.stage);else{screen.append(header('The trail is unclear','Unknown pilot link'));const n=scroll();n.append(link('Return to Velen','#velen','button-link'));screen.append(n);}if(r.type!=='map'&&!(['lead','quest'].includes(r.type)&&Object.hasOwn(questCards,r.id)))save();if(options.railX!=null&&screen.firstElementChild?.classList.contains('velen-nilf-page'))screen.firstElementChild.dataset.swRestoreRail=String(options.railX);if(nilfUI?.notice() && r.id==='nilf'){
  const notice=el('p','risk-note',nilfUI.notice());notice.setAttribute('role','status');
  screen.querySelector('header')?.after(notice);

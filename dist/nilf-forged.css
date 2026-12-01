@@ -65,9 +65,16 @@
 }
 
 #velen-screen [data-velen-nilf] > :is(.quest-hub-briefing, .page-heading),
-#velen-screen [data-velen-nilf] :is(.quest-hub-group, .sw-selector, .sw-reading, .sw-row, .sw-warning-panel) {
+#velen-screen [data-velen-nilf] :is(.quest-hub-group, .sw-selector, .sw-row, .sw-warning-panel) {
   border: 1px solid var(--nilf-steel-edge);
   box-shadow: var(--nilf-frame-shadow);
+}
+
+/* Keep prose on the parchment and use a single rule to introduce related links. */
+#velen-screen [data-velen-nilf="walk"] .sw-related {
+  margin-block-start: 1.25rem;
+  padding-block-start: .75rem;
+  border-block-start: 1px solid rgb(63 56 45 / 35%);
 }
 
 #velen-screen [data-velen-nilf] :is(.sw-selector, .quest-hub-group) {
@@ -91,7 +98,7 @@ body:has(#velen-screen > :is([data-velen-nilf="walk"], [data-velen-nilf="map"]))
   --nilf-button-cut: polygon(6px 0, calc(100% - 6px) 0, calc(100% - 6px) 17%, 100% 27%, 100% 73%, calc(100% - 6px) 83%, calc(100% - 6px) 100%, 6px 100%, 6px 83%, 0 73%, 0 27%, 6px 17%);
 }
 
-html body #velen-screen [data-velen-nilf] :is(button:not(.sw-wolf, .sw-check, .art-tile, .art-cta, .rail-control, .visual-rail-arrow), .quest-hub-tools > a, .quest-page-tools > a, .nilf-show-on-map),
+html body #velen-screen [data-velen-nilf] :is(button:not(.sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta, .rail-control, .visual-rail-arrow), .quest-hub-tools > a, .quest-page-tools > a, .nilf-show-on-map),
 html body:has(#velen-screen > [data-velen-nilf]) :is([data-velen-cancel], [data-velen-confirm]) {
   position: relative;
   isolation: isolate;
@@ -107,7 +114,7 @@ html body:has(#velen-screen > [data-velen-nilf]) :is([data-velen-cancel], [data-
   text-align: center;
   text-shadow: 0 1px 2px #000;
   text-decoration: none;
-  filter: drop-shadow(0 1px 0 #fff3) drop-shadow(0 4px 2px #090d10c9) drop-shadow(0 7px 5px #090d106b);
+  filter: drop-shadow(0 1px 1px #090d1066);
 }
 
 html body #velen-screen [data-velen-nilf] :is(.quest-hub-tools > a, .quest-page-tools > a, .nilf-show-on-map) {
@@ -115,7 +122,7 @@ html body #velen-screen [data-velen-nilf] :is(.quest-hub-tools > a, .quest-page-
   place-items: center;
 }
 
-html body #velen-screen [data-velen-nilf] :is(button:not(.sw-wolf, .sw-check, .art-tile, .art-cta, .rail-control, .visual-rail-arrow), .quest-hub-tools > a, .quest-page-tools > a, .nilf-show-on-map)::before,
+html body #velen-screen [data-velen-nilf] :is(button:not(.sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta, .rail-control, .visual-rail-arrow), .quest-hub-tools > a, .quest-page-tools > a, .nilf-show-on-map)::before,
 html body:has(#velen-screen > [data-velen-nilf]) :is([data-velen-cancel], [data-velen-confirm])::before {
   position: absolute;
   z-index: -1;
@@ -134,14 +141,14 @@ html body:has(#velen-screen > [data-velen-nilf]) :is([data-velen-cancel], [data-
 /* BTN-01 (v49 LT fixes): visual-system.css sizes the purpose-icon ::before of .phoenix-action[data-button-purpose] at
    27x24 (display:block; flex:none). On forged plates that ::before is the steel plate, so restore its full size.
    The purpose icon is deliberately dropped here: the forged Nilf buttons are text-only (B1/B2). */
-html body #velen-screen [data-velen-nilf] .phoenix-action[data-button-purpose]:not([data-button-purpose=plain], .sw-wolf, .sw-check, .art-tile, .art-cta, .rail-control, .visual-rail-arrow)::before {
+html body #velen-screen [data-velen-nilf] .phoenix-action[data-button-purpose]:not([data-button-purpose=plain], .sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta, .rail-control, .visual-rail-arrow)::before {
   width: auto;
   height: auto;
   margin: 0;
 }
 
 /* Legacy illustrated plates use a separate pseudo-element behind the control. */
-html body #velen-screen [data-velen-nilf] :is(button:not(.sw-wolf, .sw-check, .art-tile, .art-cta), .quest-hub-tools > a, .quest-page-tools > a, .nilf-show-on-map)::after {
+html body #velen-screen [data-velen-nilf] :is(button:not(.sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta), .quest-hub-tools > a, .quest-page-tools > a, .nilf-show-on-map)::after {
   content: none !important;
 }
 
@@ -318,5 +325,45 @@ html body #velen-screen .velen-region-tools > button.art-tile.art-tile {
 @media (min-width: 600px) {
   .nilf-hub-actions {
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
+  }
+}
+
+
+html body #velen-screen [data-velen-nilf="walk"] .regional-search-bar button {
+  padding-inline: 13px;
+  filter: none;
+}
+
+/* Set 01 / 02: preserve the approved collars at both ends and stretch the label-free center. */
+html body #velen-screen [data-velen-nilf="walk"] :is(button:not(.sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta, .rail-control, .visual-rail-arrow), .quest-page-tools > a, .nilf-show-on-map),
+html body:has(#velen-screen > [data-velen-nilf="walk"]) :is([data-velen-cancel], [data-velen-confirm]) {
+  --nilf-text-cap: 23px;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: calc(var(--nilf-text-cap) + 10px) !important;
+  overflow-wrap: anywhere;
+}
+html body #velen-screen [data-velen-nilf="walk"] :is(button:not(.sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta, .rail-control, .visual-rail-arrow), .quest-page-tools > a, .nilf-show-on-map)::before,
+html body:has(#velen-screen > [data-velen-nilf="walk"]) :is([data-velen-cancel], [data-velen-confirm])::before {
+  border-style: solid;
+  border-width: 0 var(--nilf-text-cap);
+  border-image: url(visual-art/standard-text/set-01/02.webp) 0 170 fill stretch;
+  clip-path: inset(0 round 17px);
+  background: none;
+}
+html body #velen-screen [data-velen-nilf="walk"] .regional-search-bar button {
+  --nilf-text-cap: 12px;
+}
+#velen-screen [data-velen-nilf="walk"] .sw-status .sw-next {
+  flex: 0 0 auto;
+}
+#velen-screen [data-velen-nilf="walk"] .sw-walkthrough .nilf-show-on-map {
+  margin-inline-start: 0;
+}
+
+/* Leave the status count its own row on narrow phones so the action can size to its label. */
+@media (max-width: 480px) {
+  #velen-screen [data-velen-nilf="walk"] .sw-status > .sw-position {
+    flex-basis: 100%;
   }
 }

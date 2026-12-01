@@ -1,0 +1,59 @@
+/* Frame 03 fit test. The ends stay proportional while the rails follow the reading panel. */
+#velen-screen [data-velen-nilf="walk"] > .reading-panel {
+  --nilf-rail-center: 6.4%;
+  --nilf-rail-width: clamp(5px, 1.6vw, 12px);
+  --nilf-crest-rise: clamp(35px, 14vw, 112px);
+  --nilf-base-drop: clamp(30px, 13vw, 100px);
+  outline: none;
+  /* Reserve space for the rails and their widest diamond on both sides. */
+  padding-inline: max(24px, 10%) !important;
+  margin-block-start: var(--nilf-crest-rise);
+  margin-block-end: var(--nilf-base-drop);
+}
+
+#velen-screen [data-velen-nilf="walk"] > .reading-panel::before,
+#velen-screen [data-velen-nilf="walk"] > .reading-panel::after {
+  inset-inline: 0;
+  width: auto;
+  height: auto;
+  margin: 0;
+  opacity: 1;
+  transform: none;
+  background-repeat: no-repeat;
+}
+
+#velen-screen [data-velen-nilf="walk"] > .reading-panel::before {
+  --nilf-steel-rail: linear-gradient(90deg, #24262a, #a7a8aa 18%, #4a4a4b 38%, #242529 73%, #9a9a9c 88%, #26272a);
+  inset-block: 0;
+  background-image:
+    url(visual-art/nilf-forged/frame-03/diamond.webp),
+    url(visual-art/nilf-forged/frame-03/diamond.webp),
+    url(visual-art/nilf-forged/frame-03/diamond.webp),
+    url(visual-art/nilf-forged/frame-03/diamond.webp),
+    var(--nilf-steel-rail), var(--nilf-steel-rail);
+  background-position:
+    var(--nilf-rail-center) 22%, var(--nilf-rail-center) 63%,
+    calc(100% - var(--nilf-rail-center)) 37%, calc(100% - var(--nilf-rail-center)) 78%,
+    var(--nilf-rail-center) center, calc(100% - var(--nilf-rail-center)) center;
+  background-size:
+    clamp(16px, 5.4%, 42px) auto, clamp(16px, 5.4%, 42px) auto,
+    clamp(16px, 5.4%, 42px) auto, clamp(16px, 5.4%, 42px) auto,
+    var(--nilf-rail-width) 100%, var(--nilf-rail-width) 100%;
+}
+
+#velen-screen [data-velen-nilf="walk"] > .reading-panel::after {
+  inset-block: calc(-1 * var(--nilf-crest-rise)) calc(-1 * var(--nilf-base-drop));
+  background-image:
+    url(visual-art/nilf-forged/frame-03/crest-and-corners.webp),
+    url(visual-art/nilf-forged/frame-03/base-and-corners.webp);
+  background-size: 100% auto;
+  background-position: center top, center bottom;
+}
+
+/* The shared parchment skin hides its legacy pseudo-elements. Enable the replacement frame on screen. */
+@media screen {
+  #velen-screen [data-velen-nilf="walk"] > .reading-panel::before,
+  #velen-screen [data-velen-nilf="walk"] > .reading-panel::after {
+    display: block !important;
+  }
+}

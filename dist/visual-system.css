@@ -62,3 +62,46 @@ html body .phoenix-action[hidden]{display:none!important}
 .scroll-wolf-cue .wolf-pointer{top:-38px}
 .quest-progress .objective-scroll-cue .objective-wolf-pointer{top:-46px}
 .diagram-browser-scroll .diagram-compass .diagram-compass-pointer.wolf-pointer{top:-53px}
+
+/* Set 01: stable page rotation. Only the unornamented center stretches. */
+.view[id]:nth-child(6n + 1 of .view[id]), #velen[data-velen-view="velen"], [data-standard-text-frame="01"] { --standard-text-frame: url(visual-art/standard-text/set-01/01.webp); }
+.view[id]:nth-child(6n + 2 of .view[id]), #velen[data-velen-view="quest"], [data-standard-text-frame="02"] { --standard-text-frame: url(visual-art/standard-text/set-01/02.webp); }
+.view[id]:nth-child(6n + 3 of .view[id]), #velen[data-velen-view="hub"], [data-standard-text-frame="03"] { --standard-text-frame: url(visual-art/standard-text/set-01/03.webp); }
+.view[id]:nth-child(6n + 4 of .view[id]), #velen[data-velen-view="lead"], [data-standard-text-frame="04"] { --standard-text-frame: url(visual-art/standard-text/set-01/04.webp); }
+.view[id]:nth-child(6n + 5 of .view[id]), #velen[data-velen-view="merchants"], [data-standard-text-frame="05"] { --standard-text-frame: url(visual-art/standard-text/set-01/05.webp); }
+.view[id]:nth-child(6n + 6 of .view[id]), #velen[data-velen-view="deferred"], [data-standard-text-frame="06"] { --standard-text-frame: url(visual-art/standard-text/set-01/06.webp); }
+
+/* Routine text actions share Nilf's label-clearance rule. Cards, disclosures and rail controls have their own art. */
+html body :is(#velen-screen, .view) :is(.nilf-show-on-map, .phoenix-action:is([data-button-purpose="plain"], [data-button-purpose="return"], [data-button-purpose="previous"], [data-button-purpose="next"])):not([aria-pressed], [aria-expanded], [role="tab"], .quest-card, .art-tile, .art-cta, .desk-card, .sw-wolf, .sw-check, .rail-control, .visual-rail-arrow, .deck-jump-rail *, .objective-controls *, .quest-hub-rail-controls *, .orbit-controls *, .main-deck-controls *, .leaflet-control *, .nilf-map-control, .nilf-map-seal, [data-velen-nilf="walk"] *) {
+  position: relative;
+  isolation: isolate;
+  color: #f1f4ee;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding-inline: calc(var(--standard-text-cap, 23px) + 10px) !important;
+  border: 0 !important;
+  border-image: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow-wrap: anywhere;
+}
+html body :is(#velen-screen, .view) :is(.nilf-show-on-map, .phoenix-action:is([data-button-purpose="plain"], [data-button-purpose="return"], [data-button-purpose="previous"], [data-button-purpose="next"])):not([aria-pressed], [aria-expanded], [role="tab"], .quest-card, .art-tile, .art-cta, .desk-card, .sw-wolf, .sw-check, .rail-control, .visual-rail-arrow, .deck-jump-rail *, .objective-controls *, .quest-hub-rail-controls *, .orbit-controls *, .main-deck-controls *, .leaflet-control *, .nilf-map-control, .nilf-map-seal, [data-velen-nilf="walk"] *)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border-style: solid;
+  border-width: 0 var(--standard-text-cap, 23px);
+  border-image: var(--standard-text-frame, url(visual-art/standard-text/set-01/01.webp)) 0 170 fill stretch;
+  background: none;
+  clip-path: inset(0 round 17px);
+  pointer-events: none;
+}
+html body :is(#velen-screen, .view) :is(.regional-search-bar, .guide-search-form) > button.phoenix-action {
+  --standard-text-cap: 12px;
+}
