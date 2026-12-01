@@ -21,7 +21,8 @@ Record the owner decision separately from production readiness. A family is read
 
 | Family or placement | Locked evidence | Application scope |
 | --- | --- | --- |
-| Wolf Map and Warnings | Owner accepted the wide crops in the November 30 Nilf review. [Map export](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2/dist/navigation-art-v26/wolf-atlas.webp) and [Warnings export](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2/dist/navigation-art-v26/wolf-dispatch.webp). | Apply to the wolf plates in the approved wide placement. Area Map portrait and Show on Map need their own placement evidence. |
+| Wolf Map and Warnings | Owner accepted the wide crops in the November 30 Nilf review. [Map export](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2/dist/navigation-art-v26/wolf-atlas.webp) and [Warnings export](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2/dist/navigation-art-v26/wolf-dispatch.webp). | Apply to the wolf plates in the approved wide placement. Portrait Area Map placement has its own verification. See the separate Show on Map entry for the accepted artwork. |
+| Show on Map | The owner confirmed the artwork decision is settled. The [walkthrough pilot](PROJECT-STATUS.md#historical-acceptance-evidence-private-preview-before-order-017--shared-velen-map) records the accepted forged plate in the Selected Objective block and the navigation pass. | Carry the accepted artwork forward. Check rendering and fit on the Nilf hub and Inn walkthrough in integrated iPhone Safari review. |
 | Standard text controls | Color-free Set 01 variants 01–06 are owner-approved. [Variant 02](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2/dist/visual-art/standard-text/set-01/02.webp) is the Nilf walkthrough example recorded in [PR #64](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/64). | One stable frame per page for routine actions and secondary navigation, with live labels. Confirm other representative placements before treating the rollout as complete. |
 | Nilf parchment and ivy frame | Owner locked the [inset frame layout](#nilf-inset-parchment-frame--locked-design) on December 1, 2026. The earlier [`8b6bed6`](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2) pass is evidence for text clearance. | Use the inset layout on the Nilf hub and walkthrough. Runtime implementation and iPhone Safari acceptance are pending. |
 | Search, framing families and disclosures | The lighthouse, revised framing families and disclosure concepts have owner decisions recorded below and in the inventory. | Recover or verify the exact exports and placement before applying them. Track missing evidence per family. |
@@ -51,13 +52,21 @@ Use on the Nilf hub and Inn walkthrough as the representative placements. Keep t
 
 Implementation and physical iPhone Safari fit are pending.
 
+## Integrated Nilf review
+
+The owner approved the six reworked objective-checkbox pairs on December 1. The first suggested placements use 01 or 04. Confirm the selected pair and exact production export during the integrated review. Earlier objective mark sheets document the previous treatment.
+
+The [six reworked warning-stamp pairs](approved-art/warning-marks/warning-stamps.webp) are locked. Individual exports and placement verification remain open. The [twelve divider and heading ornament designs](framing-review/dividers/README.md) are already approved. Their integration and phone review remain open.
+
+The old color-free B1–B10 recovery wording in [issue #63](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/63) is superseded by Set 01 variants 01–06. Use the issue as an audit record and the Set 01 entry above for the current assignment.
+
 ## Current recovery queue
 
 | Family | Status | Evidence and allowed use | Next evidence needed |
 | --- | --- | --- | --- |
-| Illustrated action frames | Pending | [Two six-frame families](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/e971bc2b0103c2d254e5c794ea2ffce7bac42f4f). Keep frame, destination art and live label independent. | Trace exact files and component assignments on Nilf and record the tested export. |
-| Parchment disclosure controls | Pending | [Family 03 decision](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/e290f6096e5c96852854aa5c0934eae06808ee9c). Match plus and minus states for expansion and collapse. | Trace the Nilf export, actual styling and representative review evidence. |
-| Wolf Map and Warnings | Pending canonical integration | [Exact Nilf preview source](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/4afe89c0f3025db9f64eb4fb5a89e935df51df48), route `#velen/quest/nilf/3`, owner iPhone pass November 30. Wide crops `dist/navigation-art-v26/wolf-atlas.webp` and `dist/navigation-art-v26/wolf-dispatch.webp` apply to the wolf plates. | Integrate the approved files through the separate Velen review. Portrait Area Map and Show on Map use need their own evidence. |
+| Illustrated action frames | Both six-variant sets are design locked. Production verification pending. | [Two approved six-frame families](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/e971bc2b0103c2d254e5c794ea2ffce7bac42f4f). Keep frame, destination art and live label independent. | Trace exact files and component assignments and record the tested export. |
+| Parchment disclosure controls | Design locked. Export matching and iPhone review pending. | [Six approved Set 02 plus/minus pairs](approved-art/README.md) and [Family 03 decision](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/e290f6096e5c96852854aa5c0934eae06808ee9c). | Match the runtime rendering to the approved pair and check both states on Nilf. |
+| Wolf Map and Warnings | Pending canonical integration | [Exact Nilf preview source](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/4afe89c0f3025db9f64eb4fb5a89e935df51df48), route `#velen/quest/nilf/3`, owner iPhone pass November 30. Wide crops `dist/navigation-art-v26/wolf-atlas.webp` and `dist/navigation-art-v26/wolf-dispatch.webp` apply to the wolf plates. | Integrate the approved files through the separate Velen review. Verify portrait Area Map placement independently. |
 
 ## Owner decisions recovered from the template inventory
 
