@@ -20,3 +20,5 @@ Computed `font-size` in px, `#velen/hub/nilf`:
 **Phone-width read, top to bottom (Cmdr QA start action 3):** `evidence/nilf-{v48,before,after}-hub-read-390-01…04.jpg` (sequential viewport captures of `#velen/hub/nilf` at 390×844, sections closed as a reader first sees them). Per-view top captures: `evidence/nilf-{v48,before,after}-hub-top-{375,390,430,852,932,desktop}.jpg`. No clipping or horizontal overflow seen in the after captures.
 
 Result: **PASS** at all six views (after equals v48 exactly). Owner visual acceptance and physical Safari: **OPEN**.
+
+The [first after hub reading capture](evidence/nilf-after-hub-read-390-01.jpg) also represents the byte-identical after hub top capture at 390 px.

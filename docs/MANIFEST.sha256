@@ -784,9 +784,9 @@ cad646828384dc09339556565a5da4f9fac9d4e56541f96e3af6cc442b041d15  docs/framing-r
 1f4d2702e8024f263068c19829d84125f1d5386c096ae802aa780a20db2c3472  docs/framing-review/warning-wolf/default.webp
 2210fca78fc5679fe9a0995101c0216098a36f89f8108819d63c21c8dac8b0dc  docs/legacy-inherited-26a2dc9b.txt
 6a101a8e932615bde5f409f59e79fb0a4bdba8a580b2da0baabd3534ba8de559  docs/qa/v49/lt-fixes/BTN-01.md
-fa52de3d88492fadc0269f8f287189a6b9cfdabcdb562ae760f97069943a3f2d  docs/qa/v49/lt-fixes/NILF-01.md
+044f2c8ec707682134094ad106aa3e22ffa1502308c4c6f7b2d3f79ec9bc4979  docs/qa/v49/lt-fixes/NILF-01.md
 628f19801f1e1e5538870169d966fb241b73f0e5c89d4a20db8108f8ac8a13ab  docs/qa/v49/lt-fixes/NILF-02.md
-e38fa3ce8dcd4c7fe4363717799d5709b28062a227d6f1453f07a6af20db1f5c  docs/qa/v49/lt-fixes/RT-01.md
+445317b3fe5bd16b64eb66a8b8ffc9717c54bed75b0fc50d35279a2aab005b1e  docs/qa/v49/lt-fixes/RT-01.md
 648affbde1eb49eace19add6e71f3ee473c512cec045d47a4b41dc473263625a  docs/qa/v49/lt-fixes/TILES-ART.md
 e46fa6abf95af2e174fdc1dc67c7ceac85e60f1eddf2b58ba6c1399e4569c5ee  docs/qa/v49/lt-fixes/evidence/btn01-after-hub-prevnext-375.jpg
 ce0c1e62c9d455ffe957fdcec0ea99d2a3979261a992e1dba910db6bb402e43d  docs/qa/v49/lt-fixes/evidence/btn01-after-hub-prevnext-390.jpg
@@ -835,7 +835,6 @@ aafba51953906408dbd61cc22f1b823f1415dcf05ffe913e27c9b204212978f7  docs/qa/v49/lt
 c337c49e0de61468b1fb670c9acbc9c5fd734908f46788dec6b392be424dfd0d  docs/qa/v49/lt-fixes/evidence/nilf-after-hub-tools-932.jpg
 1a6b95cce57fa180e8c5e338a77e45ccbeaf77599a847ebc44b92059932b4a0f  docs/qa/v49/lt-fixes/evidence/nilf-after-hub-tools-desktop.jpg
 7301ac113d6e0df770e3b880be0c4c9db9e866bc6b135a98a2c75c1b0401b74d  docs/qa/v49/lt-fixes/evidence/nilf-after-hub-top-375.jpg
-ade9691f41cbd379496be0943a7473a40a199b3d9dc2bb1e207d5f50c184ceb7  docs/qa/v49/lt-fixes/evidence/nilf-after-hub-top-390.jpg
 14e633bff3329c8d8be8e0c61de281485cb098b003521a7690729a60d8c48d90  docs/qa/v49/lt-fixes/evidence/nilf-after-hub-top-430.jpg
 7016cf8b56f90c86f157f2c8067022be22f20f333c756e7c340e998e79a45f09  docs/qa/v49/lt-fixes/evidence/nilf-after-hub-top-852.jpg
 3a974b282cf547ff6259fa32bbb221806b0286a4fefb6c52dc6201b60a530f87  docs/qa/v49/lt-fixes/evidence/nilf-after-hub-top-932.jpg
@@ -881,15 +880,12 @@ d3ef282e3df06f021109a5a2c1741eea1b92c0230df93deead33f19df54edb3e  docs/qa/v49/lt
 7ddc5526bbf621d35aca1d833310995fd697de2a59ebbbb13a8c523485f8feb3  docs/qa/v49/lt-fixes/evidence/rt01-before-console-932.jpg
 5b51855c2ae86983e420fa1b2da33b57cc5c54ace8f40bf13a13b83d763488d5  docs/qa/v49/lt-fixes/evidence/rt01-before-console-desktop.jpg
 6ff474d3cd00f792f60fa243cc8ad75a3363d96de984bebcecb96454aeb5a287  docs/qa/v49/lt-fixes/evidence/rt01-before-console-dest-constellation-390.jpg
-6ff474d3cd00f792f60fa243cc8ad75a3363d96de984bebcecb96454aeb5a287  docs/qa/v49/lt-fixes/evidence/rt01-before-console-dest-home-390.jpg
 a27f418926280672b6b36bde0e0b23ebe7535475ae8c10f47d8879ac862dbd83  docs/qa/v49/lt-fixes/evidence/rt01-before-walkthrough-375.jpg
 8965ebb7b9d9981172e51ccd07933df4f8c918fa43961b9c977625719aa8f74b  docs/qa/v49/lt-fixes/evidence/rt01-before-walkthrough-390.jpg
 9eb09cf7575f0ed851e90c7ac7d8ac4e5c718a88da8d6d939b84d89f06f10ec3  docs/qa/v49/lt-fixes/evidence/rt01-before-walkthrough-430.jpg
 04f5cc606d09b861fd78b2328f773071e068482de2fbbddb06f211cc84e60125  docs/qa/v49/lt-fixes/evidence/rt01-before-walkthrough-852.jpg
 13586f38fe9a25d293dffdcbb38857ea6c5b03989f05313563813048d2655e00  docs/qa/v49/lt-fixes/evidence/rt01-before-walkthrough-932.jpg
 ed5e14df927f1dcb19613691a571364c6c82bce7a750ae653b4e968703a5a6d0  docs/qa/v49/lt-fixes/evidence/rt01-before-walkthrough-desktop.jpg
-6ff474d3cd00f792f60fa243cc8ad75a3363d96de984bebcecb96454aeb5a287  docs/qa/v49/lt-fixes/evidence/rt01-before-walkthrough-dest-constellation-390.jpg
-6ff474d3cd00f792f60fa243cc8ad75a3363d96de984bebcecb96454aeb5a287  docs/qa/v49/lt-fixes/evidence/rt01-before-walkthrough-dest-home-390.jpg
 958c206b31cf5f2618713c0ee09ee25c7b006ca28f497ea46486cf8bb06a9aa3  docs/qa/v49/lt-fixes/evidence/rt01.json
 a860d14956f2160672ff7d106d8a7b006497086a2046004f8764e8aa3f0d29c8  docs/qa/v49/lt-fixes/evidence/scripts/h.cjs
 d06ad3df4f27716e19b8dbe0e312eb1f103108a5910259af2f438ebd55eba297  docs/qa/v49/lt-fixes/evidence/scripts/nilf.cjs
