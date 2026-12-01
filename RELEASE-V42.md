@@ -9,4 +9,4 @@ Arrival: brief title/category glow on entering this quest, skipped for pop/histo
 
 Checks:200/200 full node suite; syntax/diff checks. Tests cover original instruction/paragraph preservation, source immutability, omitted empty categories, cue gating and preference sanitization. Rendered Chromium at390px and320px: essentials/support layout, step1 Route details state versus step2 closed default and restoration on return, saved Route details after reload, native Combat preparation control, shared departure warning overlay open/close. Existing warning notification popups remained unacknowledged during inspection. No physical Safari acceptance claimed. Slider/readability mode/VoiceOver stay parked.
 
-LT live QA: see LT-QA-V42.txt. Keep this pilot frozen for LT review and owner Safari acceptance before spreading to other quests. Rollback to v41 above.
+LT live QA: see [LT-QA-V42.txt](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/74a0caec0a06bc1164899874f28d3a8cf90269f7/LT-QA-V42.txt). Keep this pilot frozen for LT review and owner Safari acceptance before spreading to other quests. Rollback to v41 above.

@@ -1,6 +1,6 @@
 # AGENTS.md — PHOENIX session-start standard
 
-> **CAPT-APPROVED CANONICAL DOCTRINE (2026-11-23):** Read [Canonical Template and Repository Doctrine](docs/CANONICAL-TEMPLATE-DOCTRINE.md) before planning any regional template, map, Progress, art asset, branch or cleanup work. Its 21 adopted decisions supersede conflicting older design instructions. Velen is the master; White Orchard aligns after Velen lock; full geographical Main Map and its optional Progress layer come later. Order 017/PR #35 remains a development candidate; no cleanup, merge or publication is authorized by this note.
+Start on `canonical/phoenix` for development. Follow [Project Status](docs/PROJECT-STATUS.md) for the active candidate and next gate.
 
 
 **Required guide-wide art standard.** All owner-approved Phoenix assets are required across all pages, regions, templates and overlays wherever their asset family applies. Use the approved defaults or variants for the surface and control, and follow the recorded placement, scale and rotation rules. Reuse the approved artwork for the same destination across menus. New or replacement designs require owner approval before use.
@@ -10,14 +10,15 @@
 Applies to every PHOENIX officer and agent (LT, Cmdr, and any helper; PFC is retired) at the start of every work session.
 Adopted by the owner on 2026-11-16 (operating plan + nine amendments). Summary only; the owner's plan governs.
 
+Start all art work at the [Phoenix art catalog](docs/ART-CATALOG.md).
+
 ## 1. Start of session (in this order)
-1. **Read `docs/PROJECT-STATUS.md` first.** It names the accepted build, the current candidate, open blockers and
-   who owns what. If it disagrees with what you were told, stop and ask; do not guess.
-   Read [canonical doctrine](docs/CANONICAL-TEMPLATE-DOCTRINE.md), [session calibration](docs/SESSION-CALIBRATION.md), and the applicable [page template](docs/PAGE-TEMPLATE-INDEX.md) before drafting the work checklist. Treat older conflicting template/map instructions as historical, while retaining their useful acceptance details.
-2. **Verify repository access** for what you need (read, and write if you are the author). Record the repository,
-   branch and full commit SHA you are working from. If access or an execution environment is missing, say so and stop
-   that step; do not route around authentication.
-3. Verify inputs by hash before using them (package sha256, `docs/*.sha256` manifests).
+1. Read [Project Status](docs/PROJECT-STATUS.md), then [Canonical Template Doctrine](docs/CANONICAL-TEMPLATE-DOCTRINE.md) and [Session Calibration](docs/SESSION-CALIBRATION.md).
+2. Read the applicable [page template](docs/PAGE-TEMPLATE-INDEX.md) and [art catalog](docs/ART-CATALOG.md) entries before changing a surface.
+3. Verify the live GitHub branch head, access needed for the task, and the exact candidate or baseline. Check input hashes where supplied. If governing decisions conflict or access is missing, stop the affected step and report it.
+4. From a local canonical checkout, run `python3 tools/check-startup.py` (Python 3.9+). Review failures before relying on the handoff.
+5. Record the scope, expected result, exact build, and required QA or owner acceptance before starting.
+
 
 ## 2. Roles
 

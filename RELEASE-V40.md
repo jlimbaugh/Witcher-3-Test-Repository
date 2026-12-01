@@ -8,4 +8,4 @@ Layout: illustrated card heights grow with the scale; quest category plaques flo
 
 Checks: 196/196 node tests; JS syntax and diff checks. Chromium rendered checks at 390x844, 320x844 and 844x390. Tested maximum 150%, reset to100%, intermediate125%, a font change, and150% persistence after reload across Home/quest/Velen. At320px the document width remained320px; 150% walkthrough buttons measured equal60px content height with no internal overflow. Large diagram jump and return restored railX14741. Search opened and returned results at150%. No physical Safari acceptance claimed. Readability mode and VoiceOver remain parked.
 
-LT live QA brief is in LT-QA-V40.txt. This is a testing publication and remains subject to LT findings plus owner Safari acceptance. Rollback: v39 baseline above.
+LT live QA brief is in [LT-QA-V40.txt](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/74a0caec0a06bc1164899874f28d3a8cf90269f7/LT-QA-V40.txt). This is a testing publication and remains subject to LT findings plus owner Safari acceptance. Rollback: v39 baseline above.

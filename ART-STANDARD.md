@@ -9,6 +9,8 @@
 
 Approved by CaptDrunk, November 14, 2026. Supersedes the landscape-dominant A&D art direction. The six approved samples establish the visual baseline: ghoul, bandits, treasure chest, submerged cache, Igni stone and grindstone.
 
+Start at the [Phoenix art catalog](docs/ART-CATALOG.md) for current asset assignments and approval evidence. The older color sheets and raised proofs are historical.
+
 ## Subject selection
 
 Choose the subject that identifies the actual task. Mix creature and human portraits, contextual action, treasure and equipment studies, underwater salvage, services and recognizable landmarks. Do not turn every card into a landscape or repeat the same composition throughout a deck. Regional context belongs in the background when the encounter or object is the subject.
@@ -39,11 +41,11 @@ Named diagram entries require distinct illustrations of the named equipment or c
 
 
 ### Reading surfaces — approved 14 November 2026
-Use the established White Orchard curled parchment (`curled-vellum-r16.webp`) as the default body material for text-reading pages, with dark ink and restrained ink dividers. Quest hubs place their briefing on a scroll and nearby illustrated decks below on the regional backdrop. Walkthroughs use one reading scroll; step navigation follows step text. Keep existing approved deck artwork and silver frames; do not reinterpret cards as parchment sketches. Maps, Constellation, illustrated cards, and navigation chrome are purposeful material exceptions.
+Use the established White Orchard curled parchment (`curled-vellum-r16.webp`) as the default body material for text-reading pages, with dark ink and restrained ink dividers. Quest hubs place their briefing on a scroll and nearby illustrated decks below on the regional backdrop. Walkthroughs use one reading scroll; step navigation follows step text. Keep existing approved deck artwork and silver frames; do not reinterpret cards as parchment sketches. Maps, illustrated cards, and navigation chrome are purposeful material exceptions.
 
 
 ### Shared parchment controls — approved site-wide
-`parchment-controls.css` is the canonical shared control treatment. Apply outlined parchment tabs with slate/silver embossed plus/minus markers to disclosures on paper surfaces; use framed stamp-box checkboxes and bordered paper selectors. Covers quest hubs and walkthroughs, the Main Map Progress layer, diagram and exploration records, merchant/reference disclosures, map paper controls and parchment confirmation dialogs. Scope by material rather than route, so future paper sections inherit it automatically. Keep native controls, keyboard focus, disabled states and confirmation behavior. Dark chrome, the wolf overlay, illustrated card decks and Constellation controls retain their existing treatments. Reserve warning red for risks.
+`parchment-controls.css` is the canonical shared control treatment. Apply outlined parchment tabs with slate/silver embossed plus/minus markers to disclosures on paper surfaces; use framed stamp-box checkboxes and bordered paper selectors. Covers quest hubs and walkthroughs, the Main Map Progress layer, diagram and exploration records, merchant/reference disclosures, map paper controls and parchment confirmation dialogs. Scope by material rather than route, so future paper sections inherit it automatically. Keep native controls, keyboard focus, disabled states and confirmation behavior. Dark chrome, the wolf overlay, and illustrated card decks retain their existing treatments. Reserve warning red for risks.
 
 ## Primary quest and map actions
 
