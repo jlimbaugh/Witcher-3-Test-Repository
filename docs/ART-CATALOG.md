@@ -43,6 +43,12 @@ The rows below capture existing approvals, the known files and the remaining evi
 
 The GitHub proof is a WebP review copy of the [approved 1536 × 1024 PNG](https://chatgpt.com/library?file_id=libfile_fcbca2314e6881919b04a60244076b1f&account_id=personal). Source SHA-256: `ed66051370fdc48719bd455376164fc26a072b0a6f904560224e814578d32043`.
 
+### Standard text set 01 · locked label clearance
+
+[Owner-approved sizing comparison](https://chatgpt.com/library?file_id=libfile_7fbec9690d7881919c4a8c5d37468cae&account_id=personal). Apply this construction to variants 01–06. Reserve a clear rectangular area for the entire live label and any arrow. Set the button width from the label, inner padding and end caps. Keep metalwork outside that area. Compact controls use narrower caps of the same variant. Let crowded rows wrap before shrinking or clipping a label. Keep the 44 CSS px minimum touch height and the one-variant-per-page assignment.
+
+Walkthrough **Show on Map** is an inline standard text action and inherits the page variant. Region Tools Area Map and the wolf Map keep their illustrated destination plates. [Nilf variant 02 implementation](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/03d0334a93a3e4558e853dbd6087c9b52a1bc336) is the first representative sizing check. Runtime status remains Pending until the owner passes it on iPhone.
+
 ## Replacement and archive
 
 Once the replacement passes its representative iPhone review, switch the active entry and record the superseded reference in the same change. Explicit owner withdrawal takes effect immediately. Reconcile duplicate active instructions to one current rule. For uncertain files, record dependencies and a proposed disposition before requesting cleanup approval.
