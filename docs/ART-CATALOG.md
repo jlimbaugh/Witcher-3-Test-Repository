@@ -23,10 +23,21 @@ Record the owner decision separately from production readiness. A family is read
 | --- | --- | --- |
 | Wolf Map and Warnings | Owner accepted the wide crops in the November 30 Nilf review. [Map export](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2/dist/navigation-art-v26/wolf-atlas.webp) and [Warnings export](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2/dist/navigation-art-v26/wolf-dispatch.webp). | Apply to the wolf plates in the approved wide placement. Area Map portrait and Show on Map need their own placement evidence. |
 | Standard text controls | Color-free Set 01 variants 01–06 are owner-approved. [Variant 02](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2/dist/visual-art/standard-text/set-01/02.webp) is the Nilf walkthrough example recorded in [PR #64](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/64). | One stable frame per page for routine actions and secondary navigation, with live labels. Confirm other representative placements before treating the rollout as complete. |
-| Nilf walkthrough frame | Owner confirmed clearance on [build `8b6bed6`](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2). [Frame stylesheet](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2/dist/nilf-frame-03.css). | Carry forward the measured reading inset in this walkthrough. The pass covers spacing. Frame family selection and assignment across other surfaces remain open. |
+| Nilf parchment and ivy frame | Owner locked the [inset frame layout](#nilf-inset-parchment-frame--locked-design) on December 1, 2026. The earlier [`8b6bed6`](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2) pass is evidence for text clearance. | Use the inset layout on the Nilf hub and walkthrough. Runtime implementation and iPhone Safari acceptance are pending. |
 | Search, framing families and disclosures | The lighthouse, revised framing families and disclosure concepts have owner decisions recorded below and in the inventory. | Recover or verify the exact exports and placement before applying them. Track missing evidence per family. |
 
 Use this order for each family: pin the approved source and variant, verify the production export, document its use and rotation or crop, apply it on a representative Velen surface, then record the owner result against its exact build. Record replacements and retire obsolete active guidance in the same change.
+
+## Nilf inset parchment frame — locked design
+
+**Owner approval:** December 1, 2026. [Approved phone-width mockup](https://chatgpt.com/library?file_id=libfile_d02e5d116f6c8191937fd0dc26dd45b6&account_id=personal). Reference image SHA-256: `5f7aecbe806c34f88208f74a5ca97a2202d0058047bfc3957cb6e765b58a563e`. The mockup governs placement and proportions. Use the existing parchment, ivy frame pieces, type and controls in production.
+
+- Use one continuous, opaque sheet of worn parchment. The metal crown, rails and footer form an inset frame around the reading column. Parchment remains visible through all open areas in the metalwork.
+- Keep the top and bottom curls fully visible beyond the crown and footer. Maintain a narrow strip of worn paper outside both rails for the full panel height. Reserve clearance inside the metal for labels, buttons and prose.
+- Add the extra parchment width outside the established content column. Preserve the existing content width, button sizing, live labels and disclosure behavior. Keep the title header separate above the sheet.
+- Apply first to `#velen/hub/nilf` and `#velen/quest/nilf/3`. The exhibit uses the ivy family. Other framing variants and broader assignments retain their own review scope.
+- The exterior frame, charcoal backing and compact exterior fit were private QA iterations. The last compact exterior source was `2b74b73ecc4e3cb7d902cb1175f9ba626b850961`. The inset design supersedes those layouts. Implementation and device acceptance remain open.
+- On physical iPhone Safari, check both routes in portrait and landscape. Verify the complete curls, worn margins, continuous parchment behind the frame, label and control clearance, and expansion of the longest disclosure.
 
 ## Current recovery queue
 
