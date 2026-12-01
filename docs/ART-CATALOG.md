@@ -43,6 +43,14 @@ Use this order for each family: pin the approved source and variant, verify the 
 
 The owner locked Option 3 from the December 1, 2026 Nilf comparison. Use compact title-case old-style serif headings on the quest hub and walkthrough. Keep Body Text #2, the approved note treatment and the existing Set 01 button labels. Retire the alternative heading treatments from template use. The [typography standard](../ART-STANDARD.md#quest-hub-and-walkthrough-typography) records the implementation and iPhone review checks.
 
+## Quest Progress summary — locked design
+
+**Owner approval:** December 1, 2026. **Variant 02, the ink progress line, is the sole approved treatment.** [Comparison sheet, row 02](https://chatgpt.com/library?file_id=libfile_9561c0e716a48191a64320c1ab71b866&account_id=personal). Rows 01 and 03–06 are historical review alternatives.
+
+Use on the Nilf hub and Inn walkthrough as the representative placements. Keep the heading and live completed-objective count on the first row, the thin ink line immediately below, and the next objective below the line when one is available. Derive the fill from completed objectives divided by the total when the total is positive. Keep the count readable on its own. The line is informational. Existing disclosure behavior and objective checkboxes retain their roles. The review-sheet count is sample data.
+
+Implementation and physical iPhone Safari fit are pending.
+
 ## Current recovery queue
 
 | Family | Status | Evidence and allowed use | Next evidence needed |
