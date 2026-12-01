@@ -2,12 +2,26 @@
 
 # Phoenix project status
 
-## Current (Order 020, November 24, 2026)
+## Current work · December 1, 2026
+
+| Item | Status |
+| --- | --- |
+| Canonical development | [`canonical/phoenix`](https://github.com/jlimbaugh/Witcher-3-Test-Repository/tree/canonical/phoenix). Resolve the live head at startup. The file audit closed at [`0a94f04`](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/0a94f04), with 1,034 tracked files and a net reduction of 74. |
+| Published build and rollback | ChatGPT Sites serves V50 per the [release record](RELEASE-VELEN-V50-CANDIDATE.md). [`v50-public`](https://github.com/jlimbaugh/Witcher-3-Test-Repository/tree/v50-public) identifies its tagged application source and rollback reference. GitHub Pages is a separate, frozen surface served from `main` at `2ed8b86`. |
+| Velen master candidate | [Draft PR #59](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/59), head `adf99e082d355ffd5e76d106f24ead93397734ff`. The owner passed the integrated iPhone review on `d006863` and requested a polish period. The draft head and final lock still require their own evidence. |
+| Parallel review | [Draft PR #64](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/64) inventories established art approvals. [Draft PR #66](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/66) is the Nilf framing review and has a separate owner Safari gate. |
+| Cleanup | GitHub showed 52 remote branches after 10 unused branch refs were removed. Keep branches used by open PRs and preserve recovery and release references. Retire other files or refs only against a verified disposition and owner approval. |
+
+**Next owner decision:** accept the polished Velen master on its exact reviewed build after regression, accessibility and physical iPhone Safari checks. Then align White Orchard to the locked template. Build the geographical Main Map and its optional Progress layer after regional alignment. Keep quest-level tracking and saves intact. Constellation and the standalone Progress destination are retired.
+
+Use [AGENTS.md](../AGENTS.md) for startup, [canonical doctrine](CANONICAL-TEMPLATE-DOCTRINE.md) for governing decisions, [session calibration](SESSION-CALIBRATION.md) for evidence, and the [page template index](PAGE-TEMPLATE-INDEX.md) and [art catalog](ART-CATALOG.md) for surface-specific work.
+
+## Historical · Order 020 baseline, November 24, 2026
 
 - Public guide: **v50**, application source `e8b818492bbc71450453a69686bf1a7f0d3042ac` (tag `v50-public`).
 - **Public surfaces (two, separate):** (1) **Velen v50 on ChatGPT Sites.** Its publication and deployment provenance is author-supplied in the [V50 release record](RELEASE-VELEN-V50-CANDIDATE.md) (Sites source `bcc83936…`, deployment `appgdep_6affe300…`). The `v50-public` tag identifies the GitHub application source; it does not prove what Sites serves. (2) **GitHub Pages** still serves the older `main` branch (`2ed8b86`), not V50. `canonical/phoenix` does **not** auto-publish to either surface: a Sites release needs a separately authorized Sites push and deployment, and Pages is frozen.
 - The checked-in `.openai/hosting.json` identifies the public Velen Sites project and declares `dist/` as its static root. The private Nilf QA preview uses a separate Sites project.
-- Canonical development branch: `canonical/phoenix` = `2dbc0bcf88aa531957212c4ee7d19cfff9ad0e7d` (Order 019). Recovery tags: `v50-public`, `v50-release-record`, `v49-app`, `qa6`, `order017-candidate`, `archive/<branch>`.
+- Canonical development branch at Order 019: `canonical/phoenix` = `2dbc0bcf88aa531957212c4ee7d19cfff9ad0e7d` (Order 019). Recovery tags: `v50-public`, `v50-release-record`, `v49-app`, `qa6`, `order017-candidate`, `archive/<branch>`.
 - Phase: doctrine Phase 1 audit delivered (Order 018, issue #37). Recovery tags and the canonical branch were created in Orders 019–020 (issues #38 and #39), pending Cmdr QA. Next: Capt-approved documentation and CI patches, then Velen pattern certification (Phase 2).
 - The Progress filter on the White Orchard map (Order 017) is **provisional**. It is a layer on the regional White Orchard map, not the future whole-game Main Map atlas, which is not built yet (doctrine decisions 4–6).
 - `Missed` stays distinct from `Failed` and `Unavailable`; its detection rules are deferred to the Progress state-design gate.
@@ -66,7 +80,7 @@ Current Regional Tools interaction: swipe or tap a side card to browse, then tap
 The owner approved two complete page templates on November 19, 2026, using QA build `1690b41`. Use the Velen region console for region pages and The Nilfgaardian Connection walkthrough for quest walkthroughs. Carry forward each page’s section order, card layout, spacing, framing, controls, navigation and interactions, including the shared Regional Tools deck. Supply the appropriate regional and quest content, artwork, destinations and objectives. Outstanding QA findings stay open.
 
 
-**Current QA priority** is Safari on iPhone. Check portrait, landscape, touch and saved progress. Other browsers are secondary. Xbox is for in-game verification and art references only. [Velen fixes and item-by-item evidence](qa/v49/phone/README.md).
+**QA priority at that checkpoint** is Safari on iPhone. Check portrait, landscape, touch and saved progress. Other browsers are secondary. Xbox is for in-game verification and art references only. [Velen fixes and item-by-item evidence](qa/v49/phone/README.md).
 
 The owner approved the Velen walkthrough Regional Tools deck. PR #26 now shares it on Home, Regions, regional consoles and walkthroughs. Home and Regions follow the selected region for local tools. Physical iPhone Safari acceptance remains open.
 

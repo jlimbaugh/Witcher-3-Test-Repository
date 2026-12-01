@@ -24,6 +24,10 @@ At session start, open this catalog and the applicable family entry. When a live
 | Parchment disclosure controls | Pending | [Family 03 decision](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/e290f6096e5c96852854aa5c0934eae06808ee9c). Match plus and minus states for expansion and collapse. | Trace the Nilf export, actual styling and representative review evidence. |
 | Wolf Map and Warnings | Pending canonical integration | [Exact Nilf preview source](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/4afe89c0f3025db9f64eb4fb5a89e935df51df48), route `#velen/quest/nilf/3`, owner iPhone pass November 30. Wide crops `dist/navigation-art-v26/wolf-atlas.webp` and `dist/navigation-art-v26/wolf-dispatch.webp` apply to the wolf plates. | Integrate the approved files through the separate Velen review. Portrait Area Map and Show on Map use need their own evidence. |
 
+## Catalog reconciliation
+
+The [master template inventory](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/docs/master-template-inventory/docs/MASTER-TEMPLATE-INVENTORY.md) retains owner decisions for B1–B10 text-button rotation, two-metal finish, and the lighthouse Search artwork. The [expanded catalog review](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/64) is pending. Record the exact approved reference, production export and Safari evidence before closing the relevant recovery entry. The lighthouse selection is an artwork approval with production capture and integration still to verify.
+
 ## Replacement and archive
 
 Once the replacement passes its representative iPhone review, switch the active entry and record the superseded reference in the same change. Explicit owner withdrawal takes effect immediately. Reconcile duplicate active instructions to one current rule. For uncertain files, record dependencies and a proposed disposition before requesting cleanup approval.

@@ -2,7 +2,7 @@
 
 > **Authoritative copy:** this file on `canonical/phoenix`. The older copy on the protected branch `docs/phoenix-art-master-catalog` (tag `archive/docs/phoenix-art-master-catalog`) is historical and lacks later batch approvals.
 
-> **CAPT-APPROVED CANONICAL DOCTRINE (2026-11-23):** Read [Canonical Template and Repository Doctrine](CANONICAL-TEMPLATE-DOCTRINE.md) before planning any regional template, map, Progress, art asset, branch or cleanup work. Its 21 adopted decisions supersede conflicting older design instructions. Velen is the master; White Orchard aligns after Velen lock; full geographical Main Map and its optional Progress layer come later. Order 017/PR #35 remains a development candidate; no cleanup, merge or publication is authorized by this note.
+Use [Project Status](PROJECT-STATUS.md) for current work and [Canonical Template Doctrine](CANONICAL-TEMPLATE-DOCTRINE.md) for governing decisions. This file records how to verify work and preserves earlier acceptance evidence.
 
 
 **Locked default for simple buttons.** Use the [six approved two-metal designs](approved-art/simple-buttons/set-01-two-metal-review.webp) as the guide-wide material reference. Use brushed blue-gray steel for faces and structural rails, polished silver for raised ornament, and centered ivory labels. Keep the two metals visually distinct at phone size. The [original dark sheet](approved-art/simple-buttons/set-01-review.webp) sets the darkest permitted treatment. Review placement on the Nilf Inn test page after the three asset sets are assembled.
@@ -142,7 +142,7 @@ Use the existing task PR or issue for working notes. Keep screenshots, test scri
 
 Example: **LT49-RT-01** — five Region Tools tiles led to Velen. The [original report](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/af5213244960a91f239554ecb5549ab5f8ca8a60/docs/qa/v49/lt/SUMMARY.md) holds the reproduction and evidence. The [implementation assignment](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/25#issuecomment-7014957770) names the two entry points to retest. Append candidate results to the fix PR under that same ID.
 
-When work moves to a new PR or a release goes live, update the current-work links in [Project Status](PROJECT-STATUS.md) and the [repository front page](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/main/README.md). A preview, a published build, and physical-device acceptance each get their own evidence.
+When work moves to a new PR or a release goes live, update [Project Status](PROJECT-STATUS.md) with the review link, exact tested SHA and next gate. Changes to the published entry point require owner authorization. A preview, a published build, and physical-device acceptance each get their own evidence.
 
 ## Future build questions · round 1
 
