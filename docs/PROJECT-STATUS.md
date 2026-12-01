@@ -8,11 +8,11 @@
 | --- | --- |
 | Canonical development | [`canonical/phoenix`](https://github.com/jlimbaugh/Witcher-3-Test-Repository/tree/canonical/phoenix). Resolve the live head at startup. The file audit closed at [`0a94f04`](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/0a94f04), with 1,034 tracked files and a net reduction of 74. |
 | Published build and rollback | ChatGPT Sites serves V50 per the [release record](RELEASE-VELEN-V50-CANDIDATE.md). [`v50-public`](https://github.com/jlimbaugh/Witcher-3-Test-Repository/tree/v50-public) identifies its tagged application source and rollback reference. GitHub Pages is a separate, frozen surface served from `main` at `2ed8b86`. |
-| Active candidate | [Draft PR #59](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/59), head `adf99e082d355ffd5e76d106f24ead93397734ff`. The owner passed the integrated iPhone review on `d006863` and requested a polish period. The draft head and final lock still require their own evidence. |
+| Active candidate | [Draft PR #59](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/59), head `8b6bed62421ae5dc113ed9bc3ab694658f13c1a2`. The owner confirmed the Nilf spacing fix. The build remains a reference for the art application pass. |
 | Parallel review | [Draft PR #64](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/64) inventories established art approvals. [Draft PR #66](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/66) is the Nilf framing review and has a separate owner Safari gate. |
 | Cleanup | GitHub showed 52 remote branches after 10 unused branch refs were removed. Keep branches used by open PRs and preserve recovery and release references. Retire other files or refs only against a verified disposition and owner approval. |
 
-**Next owner decision:** accept the polished Velen master on its exact reviewed build after regression, accessibility and physical iPhone Safari checks. Then align White Orchard to the locked template. Build the geographical Main Map and its optional Progress layer after regional alignment. Keep quest-level tracking and saves intact. Constellation and the standalone Progress destination are retired.
+**Next owner decision:** confirm the art asset and documentation baseline for application. Resolve missing exports and placement evidence in the [art catalog](ART-CATALOG.md), then apply the verified families to the Velen template and review its representative pages on iPhone. Lock Velen after that integrated review. White Orchard alignment follows, then the geographical Main Map and its optional Progress layer.
 
 Use [AGENTS.md](../AGENTS.md) for startup, [canonical doctrine](CANONICAL-TEMPLATE-DOCTRINE.md) for governing decisions, [session calibration](SESSION-CALIBRATION.md) for evidence, and the [page template index](PAGE-TEMPLATE-INDEX.md) and [art catalog](ART-CATALOG.md) for surface-specific work.
 
@@ -20,9 +20,9 @@ Use [AGENTS.md](../AGENTS.md) for startup, [canonical doctrine](CANONICAL-TEMPLA
 
 Update this section and the **Active candidate** row when review moves to a different PR or SHA. Record the build the owner actually tested and list the checks still pending on the current candidate.
 
-- **Last owner-tested build** — `d006863`, integrated Velen iPhone pass.
-- **Pending on the active head** — regression, accessibility and owner iPhone Safari acceptance for the polished candidate.
-- **Next decision** — Capt accepts the exact reviewed Velen master build before White Orchard alignment.
+- **Last owner-tested build** — `8b6bed6`, Nilf walkthrough spacing pass. The earlier integrated iPhone pass remains tied to `d006863`.
+- **Pending** — lock exact approved art and application documentation, recover outstanding exports, apply the verified families and review the resulting Velen template.
+- **Next decision** — approve the art baseline and placement rules before guide-wide application.
 
 ## Historical · Order 020 baseline, November 24, 2026
 

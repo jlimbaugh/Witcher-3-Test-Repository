@@ -15,6 +15,19 @@ Each entry records the source and variant, production path, allowed component an
 
 At session start, open this catalog and the applicable family entry. When a live build, historical sheet, or newer explicit approval conflicts with the catalog, hold the affected art change and reconcile the evidence. Continue independent work within scope.
 
+## Velen art lock and application gate
+
+Record the owner decision separately from production readiness. A family is ready to apply to the master template when its exact approved variant and export are pinned, its component and placement rules are documented, and the representative implementation has passed owner iPhone review. Capture unresolved families in the recovery queue. Use the [page template index](PAGE-TEMPLATE-INDEX.md) to assign each export to its applicable surfaces.
+
+| Family or placement | Locked evidence | Application scope |
+| --- | --- | --- |
+| Wolf Map and Warnings | Owner accepted the wide crops in the November 30 Nilf review. [Map export](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2/dist/navigation-art-v26/wolf-atlas.webp) and [Warnings export](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2/dist/navigation-art-v26/wolf-dispatch.webp). | Apply to the wolf plates in the approved wide placement. Area Map portrait and Show on Map need their own placement evidence. |
+| Standard text controls | Color-free Set 01 variants 01–06 are owner-approved. [Variant 02](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2/dist/visual-art/standard-text/set-01/02.webp) is the Nilf walkthrough example recorded in [PR #64](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/64). | One stable frame per page for routine actions and secondary navigation, with live labels. Confirm other representative placements before treating the rollout as complete. |
+| Nilf walkthrough frame | Owner confirmed clearance on [build `8b6bed6`](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2). [Frame stylesheet](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/8b6bed62421ae5dc113ed9bc3ab694658f13c1a2/dist/nilf-frame-03.css). | Carry forward the measured reading inset in this walkthrough. The pass covers spacing. Frame family selection and assignment across other surfaces remain open. |
+| Search, framing families and disclosures | The lighthouse, revised framing families and disclosure concepts have owner decisions recorded below and in the inventory. | Recover or verify the exact exports and placement before applying them. Track missing evidence per family. |
+
+Use this order for each family: pin the approved source and variant, verify the production export, document its use and rotation or crop, apply it on a representative Velen surface, then record the owner result against its exact build. Record replacements and retire obsolete active guidance in the same change.
+
 ## Current recovery queue
 
 | Family | Status | Evidence and allowed use | Next evidence needed |
