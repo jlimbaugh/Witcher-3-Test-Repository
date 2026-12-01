@@ -23,7 +23,7 @@ Use [session calibration](SESSION-CALIBRATION.md#template-decision-lookup) for t
 
 ## Shared page contract
 
-- Apply one [standard text-only button design](../ART-STANDARD.md#standard-text-only-buttons) to every standard button on a page. Rotate B1–B10 between pages and keep the assignment stable on return or reload.
+- Apply one [standard text-only button design](../ART-STANDARD.md#standard-text-only-buttons) to every standard button on a page. Rotate approved Set 01 variants 01–06 between pages and keep the assignment stable on return or reload.
 
 - Reuse the region shell, typography, scroll treatment, steel and silver controls, and the existing white-space rhythm. Follow saved font, appearance and reduced-motion preferences. Desktop changes must not remove mobile touch targets.
 - Preserve Home, Regions, and wolf navigation where the shell provides them. Give the page one clear title and predictable return actions. A deep link, direct entry, reload, or Back/Forward must resolve the same logical owner and stage. Preserve returning scroll and focus where the existing flow supports them.

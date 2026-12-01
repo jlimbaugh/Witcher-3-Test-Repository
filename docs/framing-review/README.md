@@ -74,7 +74,9 @@ The owner approved all three original forged pairs for use on November 19, 2026.
 
 The approved rail rotation is V1 → V4 → V5 → V2 → V6 → V7 → V3 → V8 → V9, then back to V1. The side-rail pair stays with its box. The bottom flourish has its own rotation.
 
-## Standard text-only buttons
+## Historical standard text-only buttons
+
+These original colored B1–B10 sheets and the raised batch proofs below are retained as historical evidence. The active design approval is [Standard text Set 01](../ART-CATALOG.md#standard-text-set-01--approved-design).
 
 ![Six forged text-only button styles](text-only-buttons.jpg)
 
