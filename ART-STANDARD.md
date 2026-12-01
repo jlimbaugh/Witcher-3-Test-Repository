@@ -47,6 +47,12 @@ Use the established White Orchard curled parchment (`curled-vellum-r16.webp`) as
 ### Shared parchment controls — approved site-wide
 `parchment-controls.css` is the canonical shared control treatment. Apply outlined parchment tabs with slate/silver embossed plus/minus markers to disclosures on paper surfaces; use framed stamp-box checkboxes and bordered paper selectors. Covers quest hubs and walkthroughs, the Main Map Progress layer, diagram and exploration records, merchant/reference disclosures, map paper controls and parchment confirmation dialogs. Scope by material rather than route, so future paper sections inherit it automatically. Keep native controls, keyboard focus, disabled states and confirmation behavior. Dark chrome, the wolf overlay, and illustrated card decks retain their existing treatments. Reserve warning red for risks.
 
+## Quest hub and walkthrough typography
+
+Use the owner-locked Option 3 treatment for quest and walkthrough headings. Use a compact, upright old-style serif in title case, with open letterforms and natural line breaks for long quest titles. Keep walkthrough step titles distinct from objectives and metadata. Retain approved Body Text #2 and the existing note treatment. Use the compact live labels defined for Set 01 text buttons.
+
+Option 3 is the only approved heading treatment from the December 1 comparison. The guide implementation still needs visual review on the Nilf hub and Inn walkthrough in physical iPhone Safari. Check title wrapping, heading hierarchy, and clearance for long button labels with the inset parchment frame.
+
 ## Primary quest and map actions
 
 The White Orchard selected-quest action in the accepted Lilac and Gooseberries screenshot is the template. Use the shared `home-action-tile` class and the rules in `dist/home-rebuild.css`. Fill the button with art, put the dark overlay behind the centered ivory label, and draw the silver frame with `silver-frame-r15.svg`. Stack action groups on phones. Give a lone Resume action the full content width.

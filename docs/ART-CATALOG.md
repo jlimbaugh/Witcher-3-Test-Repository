@@ -39,6 +39,10 @@ Use this order for each family: pin the approved source and variant, verify the 
 - The exterior frame, charcoal backing and compact exterior fit were private QA iterations. The last compact exterior source was `2b74b73ecc4e3cb7d902cb1175f9ba626b850961`. The inset design supersedes those layouts. Implementation and device acceptance remain open.
 - On physical iPhone Safari, check both routes in portrait and landscape. Verify the complete curls, worn margins, continuous parchment behind the frame, label and control clearance, and expansion of the longest disclosure.
 
+## Quest and walkthrough typography — locked design
+
+The owner locked Option 3 from the December 1, 2026 Nilf comparison. Use compact title-case old-style serif headings on the quest hub and walkthrough. Keep Body Text #2, the approved note treatment and the existing Set 01 button labels. Retire the alternative heading treatments from template use. The [typography standard](../ART-STANDARD.md#quest-hub-and-walkthrough-typography) records the implementation and iPhone review checks.
+
 ## Current recovery queue
 
 | Family | Status | Evidence and allowed use | Next evidence needed |
