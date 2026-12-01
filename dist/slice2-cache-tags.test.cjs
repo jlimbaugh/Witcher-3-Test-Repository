@@ -168,7 +168,7 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  // Order 017: Progress layer rebuilt inside the Main Map filter panel.
  for(const f of ['map-ui.js'])assert.equal(tags[f],'o17-progress-1',f);
  for(const f of ['home-rebuild.css'])assert.equal(tags[f],'velen-console-resume-stack-1',f);
- for(const f of ['shared-walkthrough.js'])assert.equal(tags[f],'velen-map-polish-1',f);
+ for(const f of ['shared-walkthrough.js'])assert.equal(tags[f],'quest-frame-rotation-1',f);
  for(const f of ['shared-walkthrough.css'])assert.equal(tags[f],'velen-inn-walk-2',f);
  for(const f of ['home-ui.js'])assert.equal(tags[f],'velen-progress-1',f);
  assert.equal(tags['velen-activity-decks.css'],'region-tools-shared-center-1');
@@ -179,7 +179,7 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  assert.equal(tags['search-ui.js'],'search-return-focus-1');
  for(const f of ['velen-nilf-map.js','velen-nilf-ui.js'])assert.equal(tags[f],'velen-map-integration-1',f);
  for(const f of ['velen-nilf-map.css'])assert.equal(tags[f],'velen-map-peers-2',f);
- assert.equal(tags['visual-system.css'],'standard-text-rollout-1');
+ assert.equal(tags['visual-system.css'],'standard-text-rollout-2');
  assert.equal(tags['navigation-art.css'],'wolf-locked-art-1');
  assert.equal(tags['progression-ui.js'],'merchant-reference-links-1');
  for(const f of ['search-model.js'])assert.equal(tags[f],'v49-tools-deck-1',f);
