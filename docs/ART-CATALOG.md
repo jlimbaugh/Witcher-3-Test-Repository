@@ -19,14 +19,24 @@ At session start, open this catalog and the applicable family entry. When a live
 
 | Family | Status | Evidence and allowed use | Next evidence needed |
 | --- | --- | --- | --- |
-| Standard text controls B1–B10 | Pending | [Family 01 decision](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/61191be7bc3041622b28f9197bd8214a411e4fbc). One stable variant per page, routine actions and secondary navigation. Nilf walkthrough assignment is B2. | Exact color-free source and export, then iPhone review. The neutral preview frame is temporary. |
+| Standard text controls · historical B1–B10 | Superseded for future standard text-button use | [Family 01 decision](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/61191be7bc3041622b28f9197bd8214a411e4fbc). One stable variant per page, routine actions and secondary navigation. Nilf walkthrough assignment is B2. | See the November 30 Set 01 decision below for the replacement and remaining evidence. |
 | Illustrated action frames | Pending | [Two six-frame families](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/e971bc2b0103c2d254e5c794ea2ffce7bac42f4f). Keep frame, destination art and live label independent. | Trace exact files and component assignments on Nilf and record the tested export. |
 | Parchment disclosure controls | Pending | [Family 03 decision](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/e290f6096e5c96852854aa5c0934eae06808ee9c). Match plus and minus states for expansion and collapse. | Trace the Nilf export, actual styling and representative review evidence. |
 | Wolf Map and Warnings | Pending canonical integration | [Exact Nilf preview source](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/4afe89c0f3025db9f64eb4fb5a89e935df51df48), route `#velen/quest/nilf/3`, owner iPhone pass November 30. Wide crops `dist/navigation-art-v26/wolf-atlas.webp` and `dist/navigation-art-v26/wolf-dispatch.webp` apply to the wolf plates. | Integrate the approved files through the separate Velen review. Portrait Area Map and Show on Map use need their own evidence. |
 
-## Catalog reconciliation
+## Owner decisions recovered from the template inventory
 
-The [master template inventory](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/docs/master-template-inventory/docs/MASTER-TEMPLATE-INVENTORY.md) retains owner decisions for B1–B10 text-button rotation, two-metal finish, and the lighthouse Search artwork. The [expanded catalog review](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/64) is pending. Record the exact approved reference, production export and Safari evidence before closing the relevant recovery entry. The lighthouse selection is an artwork approval with production capture and integration still to verify.
+The [exact inventory revision](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/a411d501e2e3390ddcab8526bff12efc35a167f7/docs/MASTER-TEMPLATE-INVENTORY.md) preserves the source decisions and generation IDs. [Draft PR #64](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/64) contains the broader catalog review and later November 30 text-button evidence. These decisions guide future work. Production exports, canonical integration and representative iPhone evidence remain pending where indicated.
+
+| Family | Decision to carry forward |
+| --- | --- |
+| Standard text controls | Keep one stable frame per page for routine actions and secondary navigation, with live labels. The later November 30 owner lock in PR #64 selects color-free Set 01 variants 01–06. Treat the earlier colored B1–B10 sheets as historical. |
+| Shared Search | Lighthouse option 2 is the approved permanent shared identity. The earlier Search lens is superseded for future destination art. Capture the exact lighthouse export and verify both menu placements. |
+| Main Map controls | The inventory records a later lock on six matched Zoom pairs after the original 1, 2, 4 and 6 selection. Recover that exact sheet before implementation. Use one consistent steel and silver theme for Back, Layers and Recenter. Opening context governs Recenter, and Progress toggles layer visibility. |
+| Bottom flourishes and side rails | Revised flourishes 01–12 supersede A–J for future implementation. Revised rail pairs 01–12 supersede V1–V9 for future implementation. Retain original references for provenance. Use independent stable assignments and steel and silver on both reading surfaces. |
+| Quest headers, illustrated buttons and corners | Keep the original six header frames and add approved 07–12 after export recovery. The two approved six-frame illustrated button sets replace the rejected ornate primary-action frame for future work. Keep art and live labels independent. Recover the six revised walkthrough corners before production use. |
+| Main Map markers, location cards and compass | The owner approved six revised designs for each family. Use one selected-marker surround and one compass treatment in the Main Map. Unselected markers retain their original symbols. Card names, metadata and close controls remain independent of the frame. |
+| Main Map route lines and legend | Keep the six route meanings across all three surfaces and the existing eighteen legend treatments. Use route meaning to choose the line treatment and verify geometry and zoom legibility. Keep legend labels live and select a consistent treatment during implementation. |
 
 ## Replacement and archive
 
@@ -34,6 +44,6 @@ Once the replacement passes its representative iPhone review, switch the active 
 
 | Historical reference | Reason | Replacement |
 | --- | --- | --- |
-| [Older color button sheet](framing-review/text-only-buttons.jpg) and raised proofs in [framing review](framing-review/README.md) | The owner specified the color-free rework and rejected the raised treatment. The old colored crop was removed from the Nilf preview candidate. | Color-free exports pending recovery. Preserve the old sheet and proofs as historical evidence. |
+| [Older color button sheet](framing-review/text-only-buttons.jpg) and raised proofs in [framing review](framing-review/README.md) | The owner specified the color-free rework and rejected the raised treatment. The old colored crop was removed from the Nilf preview candidate. | Color-free Set 01 is owner-locked in PR #64. Canonical integration remains pending. Preserve the old sheet and proofs as historical evidence. |
 
 Approved cleanup clears stale active instructions and unused build files while keeping the old source or version, retirement reason and replacement traceable. See the [LT mission format](LT-MISSION-FORMAT.md).
