@@ -329,39 +329,34 @@ html body #velen-screen .velen-region-tools > button.art-tile.art-tile {
 }
 
 
-/* The walkthrough map action uses the same illustration as the Nilf hub. */
-html body #velen-screen [data-velen-nilf="walk"] .sw-walkthrough .nilf-show-on-map {
-  margin-inline-start: 0;
-  padding-inline: 18px;
-}
-html body #velen-screen [data-velen-nilf="walk"] .sw-walkthrough .nilf-show-on-map::before {
-  clip-path: none;
-  border: 2px solid #a5b1b0;
-  border-radius: 4px;
-  background: linear-gradient(#10182080, #101820d9), url(navigation-art-v26/wolf-atlas.webp) center / cover;
-}
-
 html body #velen-screen [data-velen-nilf="walk"] .regional-search-bar button {
   padding-inline: 13px;
   filter: none;
 }
 
 /* Set 01 / 02: preserve the approved collars at both ends and stretch the label-free center. */
-html body #velen-screen [data-velen-nilf="walk"] :is(button:not(.sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta, .rail-control, .visual-rail-arrow), .quest-page-tools > a),
+html body #velen-screen [data-velen-nilf="walk"] :is(button:not(.sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta, .rail-control, .visual-rail-arrow), .quest-page-tools > a, .nilf-show-on-map),
 html body:has(#velen-screen > [data-velen-nilf="walk"]) :is([data-velen-cancel], [data-velen-confirm]) {
-  padding-inline: 27px;
+  --nilf-text-cap: 23px;
+  min-width: 0;
+  max-width: 100%;
+  padding-inline: calc(var(--nilf-text-cap) + 8px);
+  overflow-wrap: anywhere;
 }
-html body #velen-screen [data-velen-nilf="walk"] :is(button:not(.sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta, .rail-control, .visual-rail-arrow), .quest-page-tools > a)::before,
+html body #velen-screen [data-velen-nilf="walk"] :is(button:not(.sw-wolf, .sw-check, .art-tile, .quest-card, .art-cta, .rail-control, .visual-rail-arrow), .quest-page-tools > a, .nilf-show-on-map)::before,
 html body:has(#velen-screen > [data-velen-nilf="walk"]) :is([data-velen-cancel], [data-velen-confirm])::before {
   border-style: solid;
-  border-width: 0 29px;
+  border-width: 0 var(--nilf-text-cap);
   border-image: url(visual-art/standard-text/set-01/02.webp) 0 170 fill stretch;
   clip-path: inset(0 round 17px);
   background: none;
 }
 html body #velen-screen [data-velen-nilf="walk"] .regional-search-bar button {
-  padding-inline: 17px;
+  --nilf-text-cap: 12px;
 }
-html body #velen-screen [data-velen-nilf="walk"] .regional-search-bar button::before {
-  border-inline-width: 16px;
+#velen-screen [data-velen-nilf="walk"] .sw-status .sw-next {
+  flex: 0 0 auto;
+}
+#velen-screen [data-velen-nilf="walk"] .sw-walkthrough .nilf-show-on-map {
+  margin-inline-start: 0;
 }
