@@ -157,7 +157,7 @@ test('O17 PR #30 Velen styling survives integration byte-for-byte with its tags'
   const pins={'home-rebuild.css':['velen-console-resume-stack-1','affae67e4a515a1aa69303aa5442c0a12a0b5648b49eb3e348be3d5cf10cbea2']};
   const html=read('index.html');
   for(const [f,[tag,sum]] of Object.entries(pins)){assert.equal(sha(f),sum,f);assert.ok(html.includes(f+'?v='+tag),f+' tag');}
-  for(const [f,tag] of [['nilf-forged.css','nilf-text-label-clearance-1'],['shared-walkthrough.css','velen-inn-walk-2'],['velen-activity-decks.css','region-tools-shared-center-1'],['velen-nilf-map.css','velen-map-peers-2']])assert.ok(html.includes(f+'?v='+tag),f);
+  for(const [f,tag] of [['nilf-forged.css','nilf-text-label-clearance-2'],['shared-walkthrough.css','velen-inn-walk-2'],['velen-activity-decks.css','region-tools-shared-center-1'],['velen-nilf-map.css','velen-map-peers-2']])assert.ok(html.includes(f+'?v='+tag),f);
   assert.match(read('velen-nilf-map.css'),/#velen-screen \.nilf-area-map button\.nilf-map-control/,'Velen map controls stay 44px peers');
   for(const f of ['velen-r18.js','velen-nilf-map.js','velen-nilf-ui.js','velen-routing.js'])assert.ok(html.includes(f+'?v='),f+' still loaded');
 });

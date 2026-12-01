@@ -173,7 +173,7 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  for(const f of ['home-ui.js'])assert.equal(tags[f],'velen-progress-1',f);
  assert.equal(tags['velen-activity-decks.css'],'region-tools-shared-center-1');
  assert.equal(tags['velen-activity-details.css'],'velen-ad-final-1');
- for(const f of ['nilf-forged.css'])assert.equal(tags[f],'nilf-text-label-clearance-1',f);
+ for(const f of ['nilf-forged.css'])assert.equal(tags[f],'nilf-text-label-clearance-2',f);
  assert.equal(tags['velen-r18.js'],'area-atlas-portrait-1');
  assert.equal(tags['main-console.js'],'menu-balance-1');
  assert.equal(tags['search-ui.js'],'search-return-focus-1');
