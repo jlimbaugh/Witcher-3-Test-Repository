@@ -5,6 +5,8 @@
   --nilf-crest-rise: clamp(35px, 14vw, 112px);
   --nilf-base-drop: clamp(30px, 13vw, 100px);
   outline: none;
+  /* Reserve space for the rails and their widest diamond on both sides. */
+  padding-inline: max(24px, 10%) !important;
   margin-block-start: var(--nilf-crest-rise);
   margin-block-end: var(--nilf-base-drop);
 }
