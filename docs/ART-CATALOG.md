@@ -43,7 +43,6 @@ Use this order for each family: pin the approved source and variant, verify the 
 
 | Family | Status | Evidence and allowed use | Next evidence needed |
 | --- | --- | --- | --- |
-| Standard text controls · historical B1–B10 | Superseded for future standard text-button use | [Family 01 decision](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/61191be7bc3041622b28f9197bd8214a411e4fbc). One stable variant per page, routine actions and secondary navigation. Nilf walkthrough assignment is B2. | See the November 30 Set 01 decision below for the replacement and remaining evidence. |
 | Illustrated action frames | Pending | [Two six-frame families](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/e971bc2b0103c2d254e5c794ea2ffce7bac42f4f). Keep frame, destination art and live label independent. | Trace exact files and component assignments on Nilf and record the tested export. |
 | Parchment disclosure controls | Pending | [Family 03 decision](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/e290f6096e5c96852854aa5c0934eae06808ee9c). Match plus and minus states for expansion and collapse. | Trace the Nilf export, actual styling and representative review evidence. |
 | Wolf Map and Warnings | Pending canonical integration | [Exact Nilf preview source](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/4afe89c0f3025db9f64eb4fb5a89e935df51df48), route `#velen/quest/nilf/3`, owner iPhone pass November 30. Wide crops `dist/navigation-art-v26/wolf-atlas.webp` and `dist/navigation-art-v26/wolf-dispatch.webp` apply to the wolf plates. | Integrate the approved files through the separate Velen review. Portrait Area Map and Show on Map use need their own evidence. |
@@ -54,7 +53,7 @@ The [exact inventory revision](https://github.com/jlimbaugh/Witcher-3-Test-Repos
 
 | Family | Decision to carry forward |
 | --- | --- |
-| Standard text controls | Keep one stable frame per page for routine actions and secondary navigation, with live labels. The later November 30 owner lock in PR #64 selects color-free Set 01 variants 01–06. Treat the earlier colored B1–B10 sheets as historical. |
+| Standard text controls | Keep one stable frame per page for routine actions and secondary navigation, with live labels. The later November 30 owner lock in PR #64 selects color-free Set 01 variants 01–06. The owner retired the colored B1–B10 sheets on December 1, 2026. |
 | Shared Search | Lighthouse option 2 is the approved permanent shared identity. The earlier Search lens is superseded for future destination art. Capture the exact lighthouse export and verify both menu placements. |
 | Main Map controls | The inventory records a later lock on six matched Zoom pairs after the original 1, 2, 4 and 6 selection. Recover that exact sheet before implementation. Use one consistent steel and silver theme for Back, Layers and Recenter. Opening context governs Recenter, and Progress toggles layer visibility. |
 | Bottom flourishes and side rails | Revised flourishes 01–12 supersede A–J for future implementation. Revised rail pairs 01–12 supersede V1–V9 for future implementation. Retain original references for provenance. Use independent stable assignments and steel and silver on both reading surfaces. |
@@ -68,6 +67,6 @@ Once the replacement passes its representative iPhone review, switch the active 
 
 | Historical reference | Reason | Replacement |
 | --- | --- | --- |
-| [Older color button sheet](framing-review/text-only-buttons.jpg) and raised proofs in [framing review](framing-review/README.md) | The owner specified the color-free rework and rejected the raised treatment. The old colored crop was removed from the Nilf preview candidate. | Color-free Set 01 is owner-locked in PR #64. Canonical integration remains pending. Preserve the old sheet and proofs as historical evidence. |
+| [Older color sheets](https://github.com/jlimbaugh/Witcher-3-Test-Repository/blob/a88c35744d1e530f1fa33cbf8697b24a88321c54/docs/framing-review/text-only-buttons.jpg) and raised proofs in [framing review](framing-review/README.md) | The owner specified the color-free rework and rejected the raised treatment. The old colored crop was removed from the Nilf preview candidate. | Color-free Set 01 is owner-locked in PR #64. Canonical integration remains pending. The retired B1–B10 sheets are available in Git history. The raised proofs remain historical evidence. |
 
 Approved cleanup clears stale active instructions and unused build files while keeping the old source or version, retirement reason and replacement traceable. See the [LT mission format](LT-MISSION-FORMAT.md).

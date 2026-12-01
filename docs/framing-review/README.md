@@ -76,20 +76,7 @@ The approved rail rotation is V1 → V4 → V5 → V2 → V6 → V7 → V3 → V
 
 ## Standard text-only buttons
 
-![Six forged text-only button styles](text-only-buttons.jpg)
-
-B1–B6 explore a knot, wrapped collar, inlaid diamond, ivy leaf, tendril, and stepped steel cap. The same sample label makes it easier to compare readability and ornament size. All ten variants are approved. Rotate B1–B10 across pages. Every standard text-only button on a page uses that page’s assigned variant.
-
-### Four additional button variants
-
-![Text-only button variants B7 through B10](text-only-buttons-b7-b10.jpg)
-
-| Variant | End detail |
-| --- | --- |
-| B7 | Crossed steel splints |
-| B8 | Fluted fan caps |
-| B9 | Beveled shields with blue enamel rivets |
-| B10 | Folded chevrons with jade channels |
+Color-free Set 01 is the approved family. See the [art standard](../../ART-STANDARD.md#standard-text-only-buttons) for the current rotation.
 
 ## The Nilfgaardian Connection box framing pilot
 
@@ -159,7 +146,7 @@ Owner approved these parchment reading proofs for the vertical framing pass. The
 - [Ciri’s Story: Fleeing the Bog and An Invitation from Keira Metz](velen-vertical-batch-02/reading-04.jpg)
 - [A Towerful of Mice and A Favor for a Friend](velen-vertical-batch-02/reading-05.jpg)
 
-## Velen text-only buttons, batch 2
+## Velen text-only buttons, batch 2 · historical proofs
 
 The revised proofs place the forged rim at the outer edge of the button, with transparent space outside the metal silhouette, stronger bevel highlights, and a close contact shadow for depth. The same ten quests retain their parchment briefings, first-stage walkthrough text, and approved vertical framing. Each page shows two equally sized sample controls in its assigned B style. The hub and walkthrough count as separate pages. The rotation wraps to B1 after B10 and remains fixed to page identity.
 
