@@ -2,6 +2,10 @@
 
 # Phoenix project status
 
+## Nilf panel framing review candidate
+
+The [framing specification](framing-review/PANEL-FRAMING-SPEC.md) records the paired rail and bottom ornament proof for the Nilf hub and walkthrough. Physical iPhone acceptance remains open.
+
 ## Current (Order 020, November 24, 2026)
 
 - Public guide: **v50**, application source `e8b818492bbc71450453a69686bf1a7f0d3042ac` (tag `v50-public`).

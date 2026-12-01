@@ -19,6 +19,7 @@ At session start, open this catalog and the applicable family entry. When a live
 
 | Family | Status | Evidence and allowed use | Next evidence needed |
 | --- | --- | --- | --- |
+| Outer panel framing | Pending | [Nilf framing specification and first proof](framing-review/PANEL-FRAMING-SPEC.md). Revised lower flourish 01 with rail pair 01 on the hub and reading panel. | Physical iPhone review of placement and clearance before template lock. |
 | Standard text controls B1–B10 | Pending | [Family 01 decision](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/61191be7bc3041622b28f9197bd8214a411e4fbc). One stable variant per page, routine actions and secondary navigation. Nilf walkthrough assignment is B2. | Exact color-free source and export, then iPhone review. The neutral preview frame is temporary. |
 | Illustrated action frames | Pending | [Two six-frame families](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/e971bc2b0103c2d254e5c794ea2ffce7bac42f4f). Keep frame, destination art and live label independent. | Trace exact files and component assignments on Nilf and record the tested export. |
 | Parchment disclosure controls | Pending | [Family 03 decision](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/e290f6096e5c96852854aa5c0934eae06808ee9c). Match plus and minus states for expansion and collapse. | Trace the Nilf export, actual styling and representative review evidence. |
