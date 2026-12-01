@@ -16,7 +16,8 @@ Start all art work at the [Phoenix art catalog](docs/ART-CATALOG.md).
 1. Read [Project Status](docs/PROJECT-STATUS.md), then [Canonical Template Doctrine](docs/CANONICAL-TEMPLATE-DOCTRINE.md) and [Session Calibration](docs/SESSION-CALIBRATION.md).
 2. Read the applicable [page template](docs/PAGE-TEMPLATE-INDEX.md) and [art catalog](docs/ART-CATALOG.md) entries before changing a surface.
 3. Verify the live GitHub branch head, access needed for the task, and the exact candidate or baseline. Check input hashes where supplied. If governing decisions conflict or access is missing, stop the affected step and report it.
-4. Record the scope, expected result, exact build, and required QA or owner acceptance before starting.
+4. From a local canonical checkout, run `python3 tools/check-startup.py` (Python 3.9+). Review failures before relying on the handoff.
+5. Record the scope, expected result, exact build, and required QA or owner acceptance before starting.
 
 
 ## 2. Roles
