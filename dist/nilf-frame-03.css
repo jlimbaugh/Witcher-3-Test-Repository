@@ -47,3 +47,11 @@
   background-size: 100% auto;
   background-position: center top, center bottom;
 }
+
+/* The shared parchment skin hides its legacy pseudo-elements. Enable the replacement frame on screen. */
+@media screen {
+  #velen-screen [data-velen-nilf="walk"] > .reading-panel::before,
+  #velen-screen [data-velen-nilf="walk"] > .reading-panel::after {
+    display: block !important;
+  }
+}
