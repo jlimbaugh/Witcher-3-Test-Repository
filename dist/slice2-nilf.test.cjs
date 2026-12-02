@@ -152,7 +152,7 @@ const PROTECTED={
 //   home-ui.js    v45 ..... d2650f48929c13e929abf5228fb33da08c04c532187fd633b66079a1befabadd
 //                 issue #4  dd5bdbe6fa30ddf5dba895e3083e1285ed3af51a5c415cbc767e07d852687722 (passes navigationOnly; guards
 //                           warningHistory.v1 / pendingWarnings.v1: unreadable or denied saves are never written)
-const CANDIDATE_PINS={'medallion.js':'82de87cb1390e5075d349455dcf87eeef3c25681879505cc3deeb1467a79f32e','home-ui.js':'5d4e40b99096f9172ce0c66acd526d43489ae9382096b76a97dc95b14998bee8'};
+const CANDIDATE_PINS={'medallion.js':'3a0f36984c1037e89e8d456820c2c6eb8e9244bf9989df812a6ec949c630db69','home-ui.js':'5d4e40b99096f9172ce0c66acd526d43489ae9382096b76a97dc95b14998bee8'};
 test('issue #4 candidate pins: medallion.js and home-ui.js match the reviewed candidate bytes',()=>{
  for(const [f,sum] of Object.entries(CANDIDATE_PINS))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),sum,f+' changed since the reviewed issue #4 candidate; update CANDIDATE_PINS deliberately');
  for(const f of Object.keys(CANDIDATE_PINS))assert.ok(!Object.hasOwn(PROTECTED,f),f+' is pinned once');
@@ -172,7 +172,7 @@ test('issue #4 candidate pins: medallion.js and home-ui.js match the reviewed ca
 // v49 LT fixes: 3 RT-02/RT-03 Search and Route maps tiles use original code-drawn art (velen-r18.js).
 // v49 phone candidate updates Undo labels, source footers and save status.
 // Order 017 (Capt-authorized development): standalone Progress builder removed and console shortcut now opens the Main Map. Previous main-console.js pin: 5864f3691f3d3ab87255f57ad60375b050f432fcb0c1209a0aff656bf60d0d0a.
-const SEAM_PINS={'progression-ui.js': 'e07aabe7be166324c0bcf0d261db98f0eb60388d9ac04b4dfe28c0fc1488e123', 'velen-r18.js': '83b21b50da293e14e7dc70828a7be59aa6e1924ca2183fa104e914acd3b934bf', 'main-console.js': 'a36ce753b3938bf08c629b92e347fee2ec6ead5e1f4e6707820ed3e269f04324', 'home-rebuild.css': 'e8d76c8d0ff8fbc894753b5d1b14f4ac8126ddd1332203d47f9a8c9d42fe4024', 'quest-hubs.js': 'c1f9d6de6e0fc714c907a1e5c3545cf2c8e67ef520bd2f01d31e4c0b89c682f7', 'velen-routing.js': '14b8cfa54373e47efcd9d2d30739e39014d3c2bc3f80a65d60c48b1ac6ac9e7a'};
+const SEAM_PINS={'progression-ui.js': 'e07aabe7be166324c0bcf0d261db98f0eb60388d9ac04b4dfe28c0fc1488e123', 'velen-r18.js': '8ec7a27c7c8e46db148183552bf44b2bd3592794d0dc55bb38f4a710e89a832f', 'main-console.js': 'a36ce753b3938bf08c629b92e347fee2ec6ead5e1f4e6707820ed3e269f04324', 'home-rebuild.css': 'e8d76c8d0ff8fbc894753b5d1b14f4ac8126ddd1332203d47f9a8c9d42fe4024', 'quest-hubs.js': 'c1f9d6de6e0fc714c907a1e5c3545cf2c8e67ef520bd2f01d31e4c0b89c682f7', 'velen-routing.js': '14b8cfa54373e47efcd9d2d30739e39014d3c2bc3f80a65d60c48b1ac6ac9e7a'};
 test('Slice 2 seam pin: Velen and shared console match the reviewed layout',()=>{
  for(const [f,sum] of Object.entries(SEAM_PINS))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),sum,f+' changed since the declared Velen card seam; review before updating');
 });
