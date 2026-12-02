@@ -28,3 +28,12 @@ The [reference stylesheet](approved-art/frames/nilf-v105/nilf-integrated.css) an
 3. Check the source hashes against this manifest, then check the corresponding bytes and cache key inside the deployment archive. Record its commit, saved version and deployment result. Visual review starts on the actual deployed candidate.
 4. Review a representative Velen hub and walkthrough on physical iPhone Safari. Open both routes from the top and check the illustrated quest title, the parchment curl clearance, both end pieces, all four joins, palette and legibility. Confirm the normal walkthrough, map and disclosure controls still behave as documented. Record the routes, build and owner decision. Desktop rendering and width checks are supporting evidence.
 5. Carry the accepted template to applicable Velen pages in reviewed batches. Use the page template index to distinguish which surfaces get a frame. White Orchard follows the Velen template lock. On a regression, identify the exact failed route and asset or layout difference, and use the last accepted saved reference as the rollback point.
+
+## Public release
+
+Owner authorized replacing the public Sites release with v105 on December 1, 2026, America/Chicago. The public project's own version counter assigned revision 51. The deployed application `dist/` is byte-for-byte identical to the accepted private v105 Git tree above. The two sites retain distinct hosting identities.
+
+- [Public Velen entry](https://phoenix-wo-qa-1c91b66.krwpfbtbn8.chatgpt.site/#velen).
+- Public source `2ecc6068e83240e8b3829e3311390a4526775fd5`. Saved version `appgprj_6af75db3b8bc819182017faf96cfe082~appgver_ee8db6efde2c8191bfda25e02871c1cb`. Deployment `appgdep_6b0f9a82891c8191b2f7f9dcf2e82c7d` succeeded.
+- Public rollback is saved v50 `appgprj_6af75db3b8bc819182017faf96cfe082~appgver_592f15df3d5c8191a748ad125199a85a`, source `bcc83936e7a830ccc4ca87c71c1ab14314a18546`. Use the saved public version to restore the same URL.
+- The live public entry HTML and versioned frame stylesheet matched the release bytes. Routing and save compatibility checks passed. One historical Order 017 check expects the earlier `nilf-forged.css` cache tag. The approved v105 build contains the later tag. Same-origin iPhone Safari upgrade with an existing save has not been tested for this release.
