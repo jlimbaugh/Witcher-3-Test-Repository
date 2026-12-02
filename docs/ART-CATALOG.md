@@ -31,6 +31,8 @@ Use this order for each family: pin the approved source and variant, verify the 
 
 ## Nilf inset parchment frame — locked design
 
+The owner locked [vertical rail variant 06](NILF-V93-STANDARD.md#locked-vertical-rail-update--private-v97) for the two Nilf pages. Private v97 carries the charcoal steel and traveling silver scrollwork with the v93 geometry and polished crown and footer.
+
 **Owner approval:** December 1, 2026. [Approved phone-width mockup](https://chatgpt.com/library?file_id=libfile_d02e5d116f6c8191937fd0dc26dd45b6&account_id=personal). Reference image SHA-256: `5f7aecbe806c34f88208f74a5ca97a2202d0058047bfc3957cb6e765b58a563e`. The mockup establishes the inset layout. [Private v93](NILF-V93-STANDARD.md) is the owner-locked reference for runtime proportions, color and control placement.
 
 - Use one continuous, opaque sheet of worn parchment. The metal crown, rails and footer form an inset frame around the reading column. Parchment remains visible through all open areas in the metalwork.

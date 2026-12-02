@@ -16,6 +16,15 @@ Owner accepted v93 as the new standard on December 1, 2026, America/Chicago. Use
 
 The URLs point to the current private deployment. The saved version and source revision identify the exact accepted build. Restore the saved v93 version for rollback.
 
+## Locked vertical rail update · private v97
+
+The owner approved applying variant 06 on December 1, 2026, America/Chicago. Use the matched [left rail](approved-art/frames/scrollwork-06-left.webp) and [right rail](approved-art/frames/scrollwork-06-right.webp). The interlaced silver crosses and open scrolls run along charcoal steel. Repeat the cropped rail art vertically at the existing rail width. The crown and footer retain the polished finish introduced in v95. This update supersedes the v93 vertical artwork and finish only.
+
+- **Private v97 source:** `71e5a79fcf53423eced13ae930c93a73db823860`. Static tree `37f4005ce0b3e9b887db79a770d89cd6d4913144`.
+- **Deployment:** `appgdep_6b0f71d5626881919777f5980331b35c`. Saved version `appgprj_6afe9106a70c8191918f1ccc984ad984~appgver_b700d7efc85081918191fcd1543a2696`.
+- **Runtime files:** `dist/visual-art/nilf-ivy/scrollwork-06-left.webp` and `scrollwork-06-right.webp`. Stylesheet `dist/nilf-integrated.css` SHA-256 `7f98a0ba6bdae63817caba3a6c71b403edfaeb35246b42007e80ef63d6139559`.
+- **Review:** [Nilf hub](https://phoenix-nilf-framing-qa.krwpfbtbn8.chatgpt.site/?build=v97#velen/hub/nilf) · [Inn walkthrough](https://phoenix-nilf-framing-qa.krwpfbtbn8.chatgpt.site/?build=v97#velen/quest/nilf/3). Artwork approved and deployment confirmed. Physical Safari fit is pending.
+
 ## Visual and interaction contract
 
 | Component | Accepted treatment |
