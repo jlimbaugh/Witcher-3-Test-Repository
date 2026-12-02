@@ -160,7 +160,7 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  for(const f of ['medallion.js'])assert.equal(tags[f],'o17-retire-1',f);
  // Order 017: the Constellation retirement repair re-tags every script it changed so returning V50 browsers fetch new bytes.
  for(const f of ['desk-r11.js','app.js','main-console.js','search-ui.js','guide-art-r15.js','console-r16.js'])assert.equal(tags[f],'o17-retire-1',f);
- assert.equal(tags['navigation-art.js'],'o17-nav-1');
+ assert.equal(tags['navigation-art.js'],'velen-wolf-routes-1');
  for(const f of ['quest-hubs.js'])assert.equal(tags[f],'illustrated-actions-34',f);
 
  for(const f of ['velen-routing.js'])assert.equal(tags[f],'quest-route-maps-35',f);
@@ -174,7 +174,7 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  assert.equal(tags['velen-activity-decks.css'],'velen-ad-plates-1');
  assert.equal(tags['velen-activity-details.css'],'velen-ad-final-1');
  for(const f of ['nilf-forged.css'])assert.equal(tags[f],'velen-nilf-hub-1',f);
- assert.equal(tags['velen-r18.js'],'velen-ad-final-1');
+ assert.equal(tags['velen-r18.js'],'velen-tools-routing-1');
  for(const f of ['velen-nilf-map.js','velen-nilf-ui.js'])assert.equal(tags[f],'velen-map-integration-1',f);
  for(const f of ['velen-nilf-map.css'])assert.equal(tags[f],'velen-map-peers-2',f);
  assert.equal(tags['navigation-art.css'],'wolf-menu-resize-21');
