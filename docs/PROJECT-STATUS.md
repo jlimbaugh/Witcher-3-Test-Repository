@@ -9,11 +9,11 @@
 | Canonical development | [`canonical/phoenix`](https://github.com/jlimbaugh/Witcher-3-Test-Repository/tree/canonical/phoenix). Resolve the live head at startup. The file audit closed at [`0a94f04`](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/0a94f04), with 1,034 tracked files and a net reduction of 74. |
 | Published build and rollback | ChatGPT Sites serves V50 per the [release record](RELEASE-VELEN-V50-CANDIDATE.md). [`v50-public`](https://github.com/jlimbaugh/Witcher-3-Test-Repository/tree/v50-public) identifies its tagged application source and rollback reference. GitHub Pages is a separate, frozen surface served from `main` at `2ed8b86`. |
 | Active candidate | [Draft PR #59](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/59), head `8b6bed62421ae5dc113ed9bc3ab694658f13c1a2`. The owner confirmed the Nilf spacing fix. The build remains a reference for the art application pass. |
-| Owner-locked Nilf standard | [Private Sites v93](NILF-V93-STANDARD.md) is the accepted reference for the Nilf hub and Inn walkthrough. The record pins its deployment, source revision, visual rules and interactions. |
+| Owner-locked Nilf standard | [Nilf Set 06 v105](NILF-V105-STANDARD.md) is the accepted private reference and rollback for the Nilf hub and walkthrough. Guide-wide application is a subsequent rollout. |
 | Parallel review | [Draft PR #64](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/64) inventories established art approvals. [Draft PR #66](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/66) is the Nilf framing review and has a separate owner Safari gate. |
 | Cleanup | GitHub showed 52 remote branches after 10 unused branch refs were removed. Keep branches used by open PRs and preserve recovery and release references. Retire other files or refs only against a verified disposition and owner approval. |
 
-**Velen integration:** carry forward the [owner-locked Nilf v93 standard](NILF-V93-STANDARD.md). Review the representative Velen pages on iPhone before the Velen-wide lock. White Orchard alignment follows, then the geographical Main Map and its optional Progress layer.
+**Velen integration:** carry forward the [Nilf Set 06 v105](NILF-V105-STANDARD.md). Review the representative Velen pages on iPhone before the Velen-wide lock. White Orchard alignment follows, then the geographical Main Map and its optional Progress layer.
 
 Use [AGENTS.md](../AGENTS.md) for startup, [canonical doctrine](CANONICAL-TEMPLATE-DOCTRINE.md) for governing decisions, [session calibration](SESSION-CALIBRATION.md) for evidence, and the [page template index](PAGE-TEMPLATE-INDEX.md) and [art catalog](ART-CATALOG.md) for surface-specific work.
 
@@ -21,7 +21,7 @@ Use [AGENTS.md](../AGENTS.md) for startup, [canonical doctrine](CANONICAL-TEMPLA
 
 Update this section and the **Active candidate** row when review moves to a different PR or SHA. Record the build the owner actually tested and list the checks still pending on the current candidate.
 
-- **Nilf standard** — owner locked private v93. The prior PR #59 spacing pass remains tied to `8b6bed6`, and the earlier integrated iPhone pass to `d006863`.
+- **Nilf standard** — owner locked private v93 at that checkpoint. See the current v105 standard above. The prior PR #59 spacing pass remains tied to `8b6bed6`, and the earlier integrated iPhone pass to `d006863`.
 - **Pending** — carry the locked treatment into the Velen master candidate and review its representative pages.
 
 ## Historical · Order 020 baseline, November 24, 2026

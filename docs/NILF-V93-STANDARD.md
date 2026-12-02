@@ -1,5 +1,7 @@
 # Nilf hub and walkthrough standard · private v93
 
+> Historical baseline. [Nilf Set 06 v105](NILF-V105-STANDARD.md) supersedes the framing and palette implementation recorded here. Earlier builds and decisions are retained for provenance.
+
 Owner accepted v93 as the new standard on December 1, 2026, America/Chicago. Use the two Nilf routes as the reference for future implementation. Velen-wide adoption and public release have their own checkpoints.
 
 ## Build identity

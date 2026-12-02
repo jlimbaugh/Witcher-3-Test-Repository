@@ -1,5 +1,7 @@
 # Operation Phoenix — universal session start
 
+**Current framing lock.** [Nilf Set 06 v105](NILF-V105-STANDARD.md) is the approved Nilf hub and walkthrough reference. At startup, resolve the saved Sites version and source commit, then verify the checked-in exports. Apply the shared frame through the appropriate template and verify both page types on iPhone before expanding the batch.
+
 > **CAPT-APPROVED CANONICAL DOCTRINE (2026-11-23):** Read [Canonical Template and Repository Doctrine](CANONICAL-TEMPLATE-DOCTRINE.md) before planning any regional template, map, Progress, art asset, branch or cleanup work. Its 21 adopted decisions supersede conflicting older design instructions. Velen is the master; White Orchard aligns after Velen lock; full geographical Main Map and its optional Progress layer come later. Order 017/PR #35 remains a development candidate; no cleanup, merge or publication is authorized by this note.
 
 

@@ -1,5 +1,7 @@
 # Phoenix session calibration
 
+**Frame review baseline.** Compare the current iPhone Safari result to [Nilf Set 06 v105](NILF-V105-STANDARD.md). Check the illustrated quest header at entry, the visible parchment outside the frame, both end pieces and all four rail joins. Record the source SHA, saved build and tested route. A screenshot or a query-string build label alone cannot establish which build is live.
+
 > **Authoritative copy:** this file on `canonical/phoenix`. The older copy on the protected branch `docs/phoenix-art-master-catalog` (tag `archive/docs/phoenix-art-master-catalog`) is historical and lacks later batch approvals.
 
 Use [Project Status](PROJECT-STATUS.md) for current work and [Canonical Template Doctrine](CANONICAL-TEMPLATE-DOCTRINE.md) for governing decisions. This file records how to verify work and preserves earlier acceptance evidence.

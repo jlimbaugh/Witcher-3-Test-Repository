@@ -55,3 +55,7 @@ Production merges, deployment, publication, rollback and destructive cleanup eac
 
 ## Session-start requirement
 Every Cmdr/LT session follows the startup order in [AGENTS.md](../AGENTS.md), reads this doctrine immediately after Project Status, reconciles any conflicts by marking older text superseded, and states the applicable template and release gates before working. Carry forward adopted decisions and record any later owner-approved changes here.
+
+## Reproducing approved assets guide-wide
+
+Use the [Nilf Set 06 v105](NILF-V105-STANDARD.md) workflow for shared frame adoption. Match the exact approved exports, palette and layout first, then adapt the template selector to the destination surface. Use Velen representative hub and walkthrough pages first, review on iPhone Safari, then apply in reviewed batches. Carry approved rules to White Orchard after Velen template lock. Keep genuine regional content, routes and approved controls. Record the build identity, placement and approval scope at each gate.

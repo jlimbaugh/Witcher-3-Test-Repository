@@ -1,5 +1,7 @@
 # AGENTS.md — PHOENIX session-start standard
 
+**Locked framing baseline.** Read [Nilf Set 06 v105](docs/NILF-V105-STANDARD.md) before applying parchment frames. Verify the exact exports and CSS against the manifest. Use the representative iPhone Safari review and batch rollout rules in the standard.
+
 Start on `canonical/phoenix` for development. Follow [Project Status](docs/PROJECT-STATUS.md) for the active candidate and next gate.
 
 

@@ -20,6 +20,13 @@ STARTUP_FILES = (
     "docs/SESSION-CALIBRATION.md",
     "docs/PAGE-TEMPLATE-INDEX.md",
     "docs/ART-CATALOG.md",
+    "docs/PHOENIX-SESSION-START.md",
+    "docs/NILF-V105-STANDARD.md",
+    "docs/approved-art/frames/nilf-v105/nilf-integrated.css",
+    "docs/approved-art/frames/nilf-v105/visual-art/nilf-ivy/set-06-crown.webp",
+    "docs/approved-art/frames/nilf-v105/visual-art/nilf-ivy/set-06-footer.webp",
+    "docs/approved-art/frames/nilf-v105/visual-art/nilf-ivy/set-06-scrollwork-06-left.webp",
+    "docs/approved-art/frames/nilf-v105/visual-art/nilf-ivy/set-06-scrollwork-06-right.webp",
     "tools/check-startup.py",
 )
 
