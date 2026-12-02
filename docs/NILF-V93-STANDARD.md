@@ -16,6 +16,16 @@ Owner accepted v93 as the new standard on December 1, 2026, America/Chicago. Use
 
 The URLs point to the current private deployment. The saved version and source revision identify the exact accepted build. Restore the saved v93 version for rollback.
 
+## Approved original frame palette · private v101 test
+
+The owner approved the blue-gray steel and polished silver palette for the six original matched frame designs. Preserve the original geometry and ornament as the shape reference. The two approved color studies are identified by SHA-256: 01–03 `99299f3ccd6446429a490ea73332bc00210cbcb87ec5b38e5a0ba493ff0ea290`; 04–06 `6786015740117825acd8d533093bd0b1fc387d3800501994ab501d96842a83ba`.
+
+Private v101 applies only original Set 06, Ivy and Cold Steel, on the v100 baseline. Use the existing `crown.webp`, `footer.webp`, `rail.webp` and `rail-right.webp` in `dist/visual-art/nilf-ivy/`. The runtime restores the original Set 06 leaf-and-loop side rails for this test, uses the darker steel base and restrained cool silver reflections, and retains v100 placement and parchment cutout. The separate v97 scrollwork-06 study remains a historical decision.
+
+- Sites source `6e169233add1b4a910bed14843df8a58207739f8`. Static tree `f72b239b45c8fd3e1eb64536032b87f860120077`.
+- Private deployment `appgdep_6b0f7ba94a148191830e169615281ce8`. Saved version `appgprj_6afe9106a70c8191918f1ccc984ad984~appgver_31912125af548191b9170de83cf64426`.
+- [Nilf hub](https://phoenix-nilf-framing-qa.krwpfbtbn8.chatgpt.site/?build=v101#velen/hub/nilf) · [Inn walkthrough](https://phoenix-nilf-framing-qa.krwpfbtbn8.chatgpt.site/?build=v101#velen/quest/nilf/3). Palette approved. Deployment confirmed. Physical iPhone Safari acceptance pending.
+
 ## Locked vertical rail update · private v97
 
 The owner approved applying variant 06 on December 1, 2026, America/Chicago. Use the matched [left rail](approved-art/frames/scrollwork-06-left.webp) and [right rail](approved-art/frames/scrollwork-06-right.webp). The interlaced silver crosses and open scrolls run along charcoal steel. Repeat the cropped rail art vertically at the existing rail width. The crown and footer retain the polished finish introduced in v95. This update supersedes the v93 vertical artwork and finish only.
