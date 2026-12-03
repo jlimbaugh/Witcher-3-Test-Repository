@@ -1,5 +1,9 @@
 # AGENTS.md — PHOENIX session-start standard
 
+## Standing order for fixes and QA
+
+Capt owns reproduction, batched fixes, regression checks, and delivery of one runnable candidate to LT. LT owns independent testing and records results on GitHub. Carry forward accepted checks unless the affected behavior changes. Use isolated saves for progress-changing tests. When device coverage is unavailable, record the gap and keep working on the rest of the batch. Reserve the owner’s time for a material product decision, an explicit approval gate, or an action only the owner can perform. Routine testing and coordination stay with Capt and LT.
+
 **Locked framing baseline.** Read [Nilf Set 06 v105](docs/NILF-V105-STANDARD.md) before applying parchment frames. Verify the exact exports and CSS against the manifest. Use the representative iPhone Safari review and batch rollout rules in the standard.
 
 Private Sites v127 (source `aa90cafc66a395065f8c6f865343813fa5370f27`) is the target for [visual review #72](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/72) and [architecture review #73](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/73). Templates await the twelve-page comparison and owner disposition. Quest batches are paused indefinitely until the owner explicitly resumes them.
