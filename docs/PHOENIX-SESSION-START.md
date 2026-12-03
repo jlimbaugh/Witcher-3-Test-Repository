@@ -1,8 +1,10 @@
 # Operation Phoenix — universal session start
 
+Private Sites v127 (source `aa90cafc66a395065f8c6f865343813fa5370f27`) is the target for [visual review #72](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/72) and [architecture review #73](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/73). Templates await the twelve-page comparison and owner disposition. Quest batches are paused indefinitely until the owner explicitly resumes them.
+
 **Current framing lock.** [Nilf Set 06 v105](NILF-V105-STANDARD.md) is the approved Nilf hub and walkthrough reference. At startup, resolve the saved Sites version and source commit, then verify the checked-in exports. Apply the shared frame through the appropriate template and verify both page types on iPhone before expanding the batch.
 
-> **CAPT-APPROVED CANONICAL DOCTRINE (2026-11-23):** Read [Canonical Template and Repository Doctrine](CANONICAL-TEMPLATE-DOCTRINE.md) before planning any regional template, map, Progress, art asset, branch or cleanup work. Its 21 adopted decisions supersede conflicting older design instructions. Velen is the master; White Orchard aligns after Velen lock; full geographical Main Map and its optional Progress layer come later. Order 017/PR #35 remains a development candidate; no cleanup, merge or publication is authorized by this note.
+> **CAPT-APPROVED CANONICAL DOCTRINE (2026-11-23):** Read [Canonical Template and Repository Doctrine](CANONICAL-TEMPLATE-DOCTRINE.md) before planning any regional template, map, Progress, art asset, branch or cleanup work. Its 21 adopted decisions supersede conflicting older design instructions. Velen is the master; White Orchard aligns after Velen lock; full geographical Main Map and its optional Progress layer come later. PR #35 was the candidate at the time of this doctrine decision.
 
 
 **Required guide-wide art standard.** All owner-approved Phoenix assets are required across all pages, regions, templates and overlays wherever their asset family applies. Use the approved defaults or variants for the surface and control, and follow the recorded placement, scale and rotation rules. Reuse the approved artwork for the same destination across menus. New or replacement designs require owner approval before use.
@@ -55,10 +57,10 @@ Do not call an old URL “latest,” assume a ZIP matches GitHub, infer runtime 
 ## 2. Source of truth and access
 
 **Canonical source and release gates (Orders 018–020).**
-- Canonical development branch: `canonical/phoenix` (created from PR #35 `19c4d3d`, fast-forwarded to PR #36 `2dbc0bc`). New work targets it through pull requests. Do not base work on `main` or `feature/progress-star-chart`.
+- Canonical development branch: `canonical/phoenix` (created from PR #35 `19c4d3d`, fast-forwarded to PR #36 `2dbc0bc`). Resolve the live head at startup. New work targets it through pull requests. Do not base work on `main` or `feature/progress-star-chart`.
 - Recovery tags: `v50-public` (V50 application source; deployment provenance is author-supplied), `v50-release-record`, `v49-app` (V49 GitHub application; the V49 Sites rollback source `02daa30…` is an external record), `qa6`, `order017-candidate`, and `archive/<branch>` checkpoints for unique branch work. Never move or overwrite a tag.
 - `main` and public GitHub Pages are frozen pending a separate publication decision. Character/Inventory work stays parked outside certification.
-- **Public surfaces (two, separate):** (1) **Velen v50 on ChatGPT Sites.** Its publication and deployment provenance is author-supplied in the [V50 release record](RELEASE-VELEN-V50-CANDIDATE.md) (Sites source `bcc83936…`, deployment `appgdep_6affe300…`). The `v50-public` tag identifies the GitHub application source; it does not prove what Sites serves. (2) **GitHub Pages** still serves the older `main` branch (`2ed8b86`), not V50. `canonical/phoenix` does **not** auto-publish to either surface: a Sites release needs a separately authorized Sites push and deployment, and Pages is frozen.
+- Public Sites serves [v105](NILF-V105-STANDARD.md#public-release), with v50 as rollback. GitHub Pages serves the separate frozen `main` release at `2ed8b86`. Canonical development requires separate release authorization.
 - A change reaches the public site only after: Capt-approved patch → CI on `canonical/phoenix` → Cmdr independent QA → Capt physical Safari on a private preview → Capt release authorization (§9).
 
 GitHub is the intended shared source of truth after verified source recovery. Each officer uses their own authorized connection; never share account credentials.

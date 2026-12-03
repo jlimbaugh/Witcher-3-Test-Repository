@@ -71,12 +71,12 @@ def local_checks():
                     problems.append(f"Broken startup link in {source.relative_to(ROOT)}: {link}")
 
     candidates = re.findall(
-        rf"^\| Active candidate \| \[[^\]]+\]\(https://github\.com/{re.escape(REPO)}/pull/(\d+)\), head `([0-9a-f]{{40}})`\.",
+        rf"^\| Polish reference \| \[[^\]]+\]\(https://github\.com/{re.escape(REPO)}/pull/(\d+)\), head `([0-9a-f]{{40}})`\.",
         status,
         re.MULTILINE,
     )
     if len(candidates) != 1:
-        problems.append("Project Status needs one Active candidate row with a PR and full head SHA.")
+        problems.append("Project Status needs one Polish reference row with a PR and full head SHA.")
     return problems, candidates[0] if len(candidates) == 1 else None
 
 
@@ -102,7 +102,7 @@ def main():
         for problem in problems:
             print(problem, file=sys.stderr)
         return 1
-    print("Startup links and checksums match, and the active GitHub PR is open at the recorded head.")
+    print("Startup links and checksums match, and the polish reference PR is open at the recorded head.")
     return 0
 
 

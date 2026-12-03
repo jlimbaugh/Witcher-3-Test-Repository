@@ -1,15 +1,16 @@
-> **CAPT-APPROVED CANONICAL DOCTRINE (2026-11-23):** Read [Canonical Template and Repository Doctrine](CANONICAL-TEMPLATE-DOCTRINE.md) before planning any regional template, map, Progress, art asset, branch or cleanup work. Its 21 adopted decisions supersede conflicting older design instructions. Velen is the master; White Orchard aligns after Velen lock; full geographical Main Map and its optional Progress layer come later. Order 017/PR #35 remains a development candidate; no cleanup, merge or publication is authorized by this note.
+> **CAPT-APPROVED CANONICAL DOCTRINE (2026-11-23):** Read [Canonical Template and Repository Doctrine](CANONICAL-TEMPLATE-DOCTRINE.md) before planning any regional template, map, Progress, art asset, branch or cleanup work. Its 21 adopted decisions supersede conflicting older design instructions. Velen is the master; White Orchard aligns after Velen lock; full geographical Main Map and its optional Progress layer come later. PR #35 was the candidate at the time of this doctrine decision.
 
 # Phoenix project status
 
-## Current work · December 1, 2026
+## Current work · December 2, 2026
 
 | Item | Status |
 | --- | --- |
 | Canonical development | [`canonical/phoenix`](https://github.com/jlimbaugh/Witcher-3-Test-Repository/tree/canonical/phoenix). Resolve the live head at startup. The file audit closed at [`0a94f04`](https://github.com/jlimbaugh/Witcher-3-Test-Repository/commit/0a94f04), with 1,034 tracked files and a net reduction of 74. |
 | Published build and rollback | The [public Sites guide](https://phoenix-wo-qa-1c91b66.krwpfbtbn8.chatgpt.site/#velen) serves the approved v105 application as public project revision 51. See the [v105 release record](NILF-V105-STANDARD.md#public-release). The previous public v50 remains the rollback. GitHub Pages continues to serve from `main` at `2ed8b86`. |
-| Active candidate | [Draft PR #59](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/59), head `8b6bed62421ae5dc113ed9bc3ab694658f13c1a2`. The owner confirmed the Nilf spacing fix. The build remains a reference for the art application pass. |
-| Owner-locked Nilf standard | [Nilf Set 06 v105](NILF-V105-STANDARD.md) is the accepted private reference and rollback for the Nilf hub and walkthrough. Guide-wide application is a subsequent rollout. |
+| Audit target | Private Sites v127 (source `aa90cafc66a395065f8c6f865343813fa5370f27`) is the target for [visual review #72](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/72) and [architecture review #73](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/73). Templates await the twelve-page comparison and owner disposition. Quest batches are paused indefinitely until the owner explicitly resumes them. |
+| Polish reference | [Draft PR #59](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/59), head `8b6bed62421ae5dc113ed9bc3ab694658f13c1a2`. The owner confirmed the Nilf spacing fix. The build remains a reference for the art application pass. |
+| Owner-locked Nilf standard | [Nilf Set 06 v105](NILF-V105-STANDARD.md) is the accepted private reference and rollback for the Nilf hub and walkthrough. Batch rollout is paused. |
 | Parallel review | [Draft PR #64](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/64) inventories established art approvals. [Draft PR #66](https://github.com/jlimbaugh/Witcher-3-Test-Repository/pull/66) is the Nilf framing review and has a separate owner Safari gate. |
 | Cleanup | GitHub showed 52 remote branches after 10 unused branch refs were removed. Keep branches used by open PRs and preserve recovery and release references. Retire other files or refs only against a verified disposition and owner approval. |
 
@@ -19,10 +20,10 @@ Use [AGENTS.md](../AGENTS.md) for startup, [canonical doctrine](CANONICAL-TEMPLA
 
 ### Session handoff
 
-Update this section and the **Active candidate** row when review moves to a different PR or SHA. Record the build the owner actually tested and list the checks still pending on the current candidate.
+Update this section and the **Audit target** row when review moves to a different PR or SHA. Record the build the owner actually tested and list the checks still pending on the current candidate.
 
 - **Nilf standard** — owner locked private v93 at that checkpoint. See the current v105 standard above. The prior PR #59 spacing pass remains tied to `8b6bed6`, and the earlier integrated iPhone pass to `d006863`.
-- **Pending** — carry the locked treatment into the Velen master candidate and review its representative pages.
+- **Pending** — review the six hubs and six walkthroughs on v127 before template disposition.
 
 ## Historical · Order 020 baseline, November 24, 2026
 
