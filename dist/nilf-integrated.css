@@ -353,3 +353,28 @@ html body #velen #velen-screen :is(.nilf-show-on-map, .nilf-hub-map):focus-visib
     padding-bottom: 0;
   }
 }
+
+/* Carry the active walkthrough's approved steelwork through its tools deck. */
+#velen-screen :is([data-velen-nilf="walk"], [data-velen-template="walk"]) > .velen-tools-section {
+  isolation: isolate;
+  border: 0;
+  padding: 0 12px;
+  background:
+    var(--quest-frame-rail-left, url("visual-art/nilf-ivy/set-06-scrollwork-06-left.webp")) left center / 10px auto repeat-y,
+    var(--quest-frame-rail-right, url("visual-art/nilf-ivy/set-06-scrollwork-06-right.webp")) right center / 10px auto repeat-y,
+    linear-gradient(#182124eb, #121b1ee8);
+  box-shadow: none;
+}
+#velen-screen :is([data-velen-nilf="walk"], [data-velen-template="walk"]) > .velen-tools-section::before,
+#velen-screen :is([data-velen-nilf="walk"], [data-velen-template="walk"]) > .velen-tools-section::after {
+  position: relative;
+  display: block;
+  inset: auto;
+  margin-inline: -12px;
+  aspect-ratio: 4 / 1;
+  transform: none;
+  background: var(--quest-frame-crown, url("visual-art/nilf-ivy/set-06-crown.webp")) center / contain no-repeat;
+}
+#velen-screen :is([data-velen-nilf="walk"], [data-velen-template="walk"]) > .velen-tools-section::after {
+  background-image: var(--quest-frame-foot, url("visual-art/nilf-ivy/set-06-footer.webp"));
+}
