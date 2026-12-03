@@ -140,7 +140,7 @@ count.setAttribute('aria-live','polite');
 footer.append(count);
 box.append(deck);
 if(isActivity)box.append(footer);
-if(!tools&&ids.length>1){const jump=window.createPhoenixDeckJump(ids.map(id=>deckQuests[id].name),idx,index=>select(ids[index],true,true),{selectOnSettle:true});
+if(category==='quests'&&ids.length>1){const jump=window.createPhoenixDeckJump(ids.map(id=>deckQuests[id].name),idx,index=>select(ids[index],true,true),{selectOnSettle:true});
 box.append(jump.frame);}
 if(!isActivity)box.append(footer);
 deck.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();select(e.key==='Home'?ids[0]:e.key==='End'?ids[ids.length-1]:ids[(idx+(e.key==='ArrowLeft'?ids.length-1:1))%ids.length]);(tools?.host?.isConnected?tools.host:screen).querySelector('[data-velen-deck='+category+'] .quest-card.selected')?.focus({preventScroll:true});}};

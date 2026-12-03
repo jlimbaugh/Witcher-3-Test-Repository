@@ -74,3 +74,10 @@
 }
 #velen .velen-activity-fan .quest-card > strong { font-size: .95rem; }
 #velen .velen-activity-fan .quest-card:focus-visible { outline: 3px solid #dfcfa8; outline-offset: -3px; }
+
+/* Bring the category plaques and the activity portrait into one compact stack. */
+#velen .velen-activities > h2 { margin-bottom: .4rem; }
+#velen .velen-activities .desk-carousel { padding-top: 0; }
+#velen .velen-activity-category-compact .scroll-wolf-cue { margin-bottom: 5px; }
+#velen .velen-activities .velen-activity-content { margin-top: 0; }
+#velen .velen-activity-content .scroll-wolf-cue { margin-top: 41px; }
