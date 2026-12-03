@@ -2,7 +2,9 @@
 
 **Locked framing baseline.** Read [Nilf Set 06 v105](docs/NILF-V105-STANDARD.md) before applying parchment frames. Verify the exact exports and CSS against the manifest. Use the representative iPhone Safari review and batch rollout rules in the standard.
 
-Start on `canonical/phoenix` for development. Follow [Project Status](docs/PROJECT-STATUS.md) for the active candidate and next gate.
+Private Sites v127 (source `aa90cafc66a395065f8c6f865343813fa5370f27`) is the target for [visual review #72](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/72) and [architecture review #73](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/73). Templates await the twelve-page comparison and owner disposition. Quest batches are paused indefinitely until the owner explicitly resumes them.
+
+Start on `canonical/phoenix` for development. Follow [Project Status](docs/PROJECT-STATUS.md) for the current audit target and next gate.
 
 
 **Required guide-wide art standard.** All owner-approved Phoenix assets are required across all pages, regions, templates and overlays wherever their asset family applies. Use the approved defaults or variants for the surface and control, and follow the recorded placement, scale and rotation rules. Reuse the approved artwork for the same destination across menus. New or replacement designs require owner approval before use.
