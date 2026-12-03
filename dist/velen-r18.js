@@ -167,11 +167,20 @@ function trackedQuestProgress(id,card){
   if(!tracker.editable)return {status:'unavailable',notice:tracker.notice};
   const required=card.objectiveIds.filter(key=>!card.optionalObjectives?.includes(key));
   const done=required.filter(key=>tracker.record.marks.includes(key)).length,total=required.length;
-  return {done,total,status:total&&done===total?'complete':done?'active':'open'};
+  const nextKey=required.find(key=>!tracker.record.marks.includes(key));
+  const nextStage=nextKey ? card.objectiveIds.indexOf(nextKey)+1 : null;
+  return {done,total,nextStage,status:total&&done===total?'complete':tracker.record.marks.length?'active':'open'};
 }
-function appendHubProgress(panel,id){
+function appendHubProgress(panel,id,hubRow){
   if(!hubProgressQuests.has(id)&&!questAssetPackages.has(id))return;
-  const row=trackedQuestProgress(id,questCards[id]);
+  const row=hubRow||trackedQuestProgress(id,questCards[id]);
+  if(hubRow&&!row.notice){
+    const line=el('p','velen-hub-progress','Quest progress · '+row.done+' of '+row.total+' completed');
+    if(row.nextStage)line.append(el('br'),document.createTextNode('Next: '+questCards[id].stages[row.nextStage-1].title));
+    else line.append(el('br'),document.createTextNode('Quest complete'));
+    panel.append(line);
+    return;
+  }
   panel.append(el('p','velen-hub-progress',row.notice||'Quest progress · '+row.done+' of '+row.total));
 }
 function regionalProgress(){
@@ -216,7 +225,7 @@ function selectedPanel(id){
   actions.setAttribute('aria-label','Selected card actions');
   actions.append(
     questAction('Open walkthrough','#quest/'+id+'/'+(tracked?state.stage[id]:readingStage(id))),
-    questAction(tracked?'Open quest hub':'Open quest card',(tracked?'#hub/':'#lead/')+id,'navigation-art-v26/action-quest-hub.webp')
+    questAction(tracked||questAssetPackages.has(id)?'Open quest hub':'Open quest card',(tracked?'#hub/':'#lead/')+id,'navigation-art-v26/action-quest-hub.webp')
   );
   actions.append(questMapAction(id));
   selected.append(actions);
@@ -494,6 +503,14 @@ function hub(id){const q=quests[id];screen.append(header(q.name,q.kind+' · Perm
 if(id==='nilf'){n.append(el('h3','','Side quests & encounters'));for(const other of ['pyres','mercy'])n.append(link((state.complete[other]?'✓ ':'○ ')+quests[other].name+' · open owner hub','#hub/'+other,'activity-link'));n.append(el('h3','','Services & notices'),link('Innkeeper · supplies and Gwent information','#merchants','activity-link'),link('Collected notices & deferred exploration','#deferred','activity-link'));}else n.append(link('Return to arrival quest hub','#hub/nilf','activity-link'));screen.append(n);if(id==='nilf')screen.append(nextLeads());}
 function choice(key,n){const label=el('label','choice-label',key==='inn'?'Record your inn outcome (optional)':'Record your decision (optional)'),select=el('select');select.setAttribute('aria-label',key==='inn'?'Recorded inn outcome':'Recorded John Verdun decision');select.append(new Option('Not recorded',''));const values=key==='inn'?[['peace','Settled peacefully'],['fight','Fought the soldiers']]:[['freed','Released John'],['left','Left him tied']];for(const [v,t]of values)select.append(new Option(t,v));select.value=state.choices[key]||'';select.onchange=()=>{if(!select.value){state.undo={complete:{...state.complete},choices:{...state.choices}};delete state.choices[key];}else apply(state,{kind:'choice',key,value:select.value});save();};label.append(select);n.append(label);}
 const readingBookmarks=new Map();
+function hasReadingBookmark(id){
+  if(readingBookmarks.has(id))return true;
+  try{
+    const saved=localStorage.getItem(readingKey+'.'+id);
+    if(saved!==null)return Number.isInteger(Number(saved))&&Number(saved)>=1&&Number(saved)<=questCards[id].stages.length;
+    return JSON.parse(localStorage.getItem(readingKey))?.id===id;
+  }catch{return false;}
+}
 function readingStage(id){
   let stage=readingBookmarks.get(id);
   if(stage===undefined){
@@ -601,17 +618,23 @@ function questCard(id, stage){
   if(!framed)appendHubProgress(panel,id);
   const actions=el('nav','home-selected-actions');
   actions.setAttribute('aria-label','Quest actions');
-  const step=readingStage(id);
+  let step=readingStage(id);
   if(framed){
+    const progress=trackedQuestProgress(id,card);
+    const started=progress.status==='active'||hasReadingBookmark(id);
+    let label='Start walkthrough';
+    if(progress.status==='unavailable')label='Open walkthrough';
+    else if(progress.status==='complete')label='Review walkthrough';
+    else if(started){label='Continue walkthrough';step=progress.nextStage;}
     actions.classList.add('nilf-hub-actions');
-    const resume=questAction('Open walkthrough','#quest/'+id+'/'+step);
+    const resume=questAction(label,'#quest/'+id+'/'+step);
     resume.querySelector('span').append(el('small','','Step '+step+' · '+card.stages[step-1].title));
     const cards=questAction('Quest cards','#velen','navigation-art-v26/action-quest-hub.webp');
     actions.append(resume,cards,questMapAction(id));
     const details=el('details','quest-preparation');
     details.append(el('summary','','Preparation & quest details'),start,el('h3','','When the quest is complete'),el('p','',card.completion));
     panel.append(actions);
-    appendHubProgress(panel,id);
+    appendHubProgress(panel,id,progress);
     panel.append(details);
     const root=el('div','quest-hub-panel velen-nilf-hub');
     applyQuestAssetPackage(root,id,'hub');
@@ -636,7 +659,7 @@ function render(options={}){renderedHash=routeModel.sharedHash(location.hash);co
    ['Region Tools',()=>page.querySelector('#velen-region-tools')]
  ]));
 }const heading=screen.querySelector('h1');if(heading)heading.id='velen-heading';window.PhoenixVisuals?.enhance();window.PhoenixSwipeBoxes?.enhance();requestAnimationFrame(()=>{if(view.hidden||serial!==renderSerial)return;if(options.y!==undefined)viewport().scrollTo(0,options.y);if(options.focus===true&&heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}});}
-document.addEventListener('click',e=>{const a=e.target.closest('#velen a[href^="#velen"]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(a.matches('.nilf-show-on-map,.nilf-map-seal,.nilf-map-label'))return;e.preventDefault();e.stopPropagation();const href=a.getAttribute('href'),target=routeModel.parse(href),r=route();let extra={};if(target.type==='map'&&r.type!=='map')extra.mapFromVelen=true;if(r.type==='hub'&&target.type==='quest'){extra.hubReturn={id:r.id,y:viewport().scrollY,ui:r.id==='nilf'&&nilfOwned()?nilfUI.capture():undefined};}else if(r.type==='quest'&&target.type==='quest')extra.hubReturn=history.state?.velen?.hubReturn;if(a.dataset.returnHub){const origin=history.state?.velen?.hubReturn;go('#hub/'+(origin?.id||r.id),{restoreY:origin?.y||0,restoreUI:origin?.ui});return;}go(href,extra);},true);
+document.addEventListener('click',e=>{const a=e.target.closest('#velen a[href^="#velen"]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(a.matches('.nilf-show-on-map,.nilf-map-seal,.nilf-map-label'))return;e.preventDefault();e.stopPropagation();const href=a.getAttribute('href'),target=routeModel.parse(href),r=route();let extra={};if(target.type==='map'&&r.type!=='map')extra.mapFromVelen=true;if(r.type==='hub'&&target.type==='quest'){extra.hubReturn={id:r.id,y:viewport().scrollY,ui:r.id==='nilf'&&nilfOwned()?nilfUI.capture():undefined};}else if(r.type==='quest'&&target.type==='quest')extra.hubReturn=history.state?.velen?.hubReturn;if(a.dataset.returnHub){const origin=history.state?.velen?.hubReturn;go('#hub/'+(origin?.id||r.id),{restoreY:origin?.y||0,restoreUI:origin?.ui});return;}if(a.dataset.nextObjective)extra.nextObjective=a.dataset.nextObjective;go(href,extra);},true);
 dialog.addEventListener('close',()=>{if(dialog.returnValue==='confirm'&&pending){apply(state,pending);save();render({focus:false,y:viewport().scrollY});status.textContent=legacyUnreadable?legacyGuardText:'Progress updated. Undo is available in the owner hub.';/* QA3 save guard */requestAnimationFrame(()=>screen.querySelector('.completion input')?.focus({preventScroll:true}));}pending=null;});
 addEventListener('phoenix:route-rendered',event=>{if(event.detail.root!=='velen')return;const focus=routeModel.shouldFocus(event.detail.mode,inputMode);if(renderedHash===routeModel.sharedHash(location.hash)){const current=route();if(current.type==='quest'&&quests[current.id])rememberReading(current.id);if(focus){const heading=screen.querySelector('h1');heading.tabIndex=-1;heading.focus({preventScroll:true});}return;}render({focus});});render({focus:false});return {view, mountRegionalTools, regionalProgress, nilfState: () => nilfUI?.state()};
 };

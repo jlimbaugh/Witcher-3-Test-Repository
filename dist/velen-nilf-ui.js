@@ -215,6 +215,14 @@ window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionT
           '</select><details><summary>Consequences · Spoilers</summary><p>' + esc(c.outcome) + '</p></details>';
         dialog.querySelector('[data-review-choices]').append(wrapper);
         select = wrapper.querySelector('select');
+        const choiceStage = data.objectiveIndex[pending.id]?.stage || readingStage();
+        const warning = data.choiceWarning(choiceStage,q.stages) || q.stages.find(stage => stage.choice === key && stage.warning)?.warning;
+        if (warning) {
+          const note = make('p', 'risk-note', warning);
+          note.id = select.id + '-warning';
+          select.before(note);
+          select.setAttribute('aria-describedby', note.id);
+        }
         select.onchange = () => {
           options.choices[key] = select.value;
           preview();
@@ -303,7 +311,7 @@ window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionT
       const text = savedUnconfirmed ? 'Saved complete — objectives unconfirmed' : confirmed ? 'Confirmed complete' : 'Quest complete';
       readout.append(make('span', 'nilf-progress-status', text));
     } else if (status !== 'failed' && !s.complete) {
-      const next = objectives[nextIndex(p)];
+      const next = engine.required(Q,p).find(o => p.objectives[o.id] !== 'done');
       if (next && p.objectives[next.id] !== 'done' && !engine.closed(next, p)) {
         readout.append(make('span', 'nilf-ink-progress-next', 'Next: ' + next.label));
       }
@@ -408,10 +416,16 @@ window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionT
     jump.setAttribute('aria-label', 'Jump to objective for ' + q.name);
     jumpLabel.append(jump);
     const fill = (query = '') => {
-      jump.replaceChildren();
+      const term = query.trim().toLowerCase();
+      const matches = objectives.filter(o => (o.label + ' ' + o.chapter).toLowerCase().includes(term));
+      const prompt = make('option', '', matches.length ? 'Choose an objective…' : 'No matching objectives');
+      prompt.value = '';
+      prompt.disabled = true;
+      jump.replaceChildren(prompt);
+      jump.disabled = matches.length === 0;
       let chapter = '',
         group;
-      for (const o of objectives.filter((o) => (o.label + ' ' + o.chapter).toLowerCase().includes(query.toLowerCase()))) {
+      for (const o of matches) {
         if (chapter !== o.chapter) {
           chapter = o.chapter;
           group = make('optgroup');
@@ -422,6 +436,7 @@ window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionT
         option.value = o.id;
         group.append(option);
       }
+      jump.value = '';
     };
     fill();
     input.oninput = () => fill(input.value);
@@ -578,7 +593,10 @@ window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionT
   // ---- hub ----------------------------------------------------------------------------------------------
   function hub(screen) {
     const s = state(),
-      stage = readingStage(),
+      status = engine.status(Q,s.progress),
+      next = engine.required(Q,s.progress).find(o => s.progress.objectives[o.id] !== 'done'),
+      started = status === 'active' || hasReading(),
+      stage = started && status !== 'complete' && next ? next.stage : readingStage(),
       root = make('div', 'velen-nilf-hub quest-hub-panel');
     root.dataset.velenNilf = 'hub';
     const header = make('header', 'quest-hub-briefing');
@@ -587,14 +605,15 @@ window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionT
       risk = make('p', 'quest-hub-risk');
     risk.hidden = true;
     const resume = link('', '#quest/nilf/' + stage, 'home-action-tile');
-    const label = make('span', '', hasReading() ? 'Continue walkthrough' : 'Start walkthrough');
+    if (next && status !== 'complete') resume.dataset.nextObjective = next.id;
+    const label = make('span', '', status === 'complete' ? 'Review walkthrough' : started ? 'Continue walkthrough' : 'Start walkthrough');
     label.append(make('small', '', 'Step ' + stage + ' · ' + q.stages[stage - 1].title));
     resume.append(picture('navigation-art-v26/action-walkthrough.webp'), label);
     const tools = make('nav', 'home-selected-actions nilf-hub-actions');
     tools.setAttribute('aria-label', q.name + ' hub tools');
     const cards = link('', '#velen', 'home-action-tile');
     cards.append(picture('navigation-art-v26/action-quest-hub.webp'), make('span', '', 'Quest cards'));
-    const map = link('Show on Map', '#map/nilf/' + stage, 'home-action-tile nilf-hub-map');
+    const map = link('Show on Map', '#map/nilf/' + readingStage(), 'home-action-tile nilf-hub-map');
     tools.append(resume, cards, map);
     const prepHost = make('div', 'quest-hub-preparation'),
       progressHost = make('div', 'quest-hub-progress'),

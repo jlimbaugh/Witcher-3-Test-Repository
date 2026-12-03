@@ -38,6 +38,7 @@
       stages: [
         {
           title: 'Approach Crow’s Perch',
+          warnBeforeActions: true,
           place: 'Castle Village',
           warning: 'The inn encounter determines how you enter Crow’s Perch. Follow the route your game presents.',
           actions: [
@@ -146,7 +147,7 @@
     'wandering-in-the-dark': {
       objectiveIds:['regroup-with-keira', 'trace-signs', 'survive-white-frost', 'clear-exit'],
       art:'art-velen/wandering-in-the-dark.webp',
-      name:'Wandering in the Dark', kind:'Main quest', place:'Elven ruins',
+      name:'Wandering in the Dark', level:6, kind:'Main quest', place:'Elven ruins',
       briefing:'Explore the elven mage’s ruins with Keira and follow the Wild Hunt.',
       start:'At the end of Hunting a Witch, travel with Keira or meet her at the ruins.',
       completion:'Hear the mage’s final message and clear the illusory exit with the Eye of Nehaleni.',
@@ -161,28 +162,28 @@
     'magic-lamp': {
       objectiveIds:['read-inscription', 'open-door', 'leave-with-keira'],
       art:'art-velen/magic-lamp.webp',
-      name:'Magic Lamp', kind:'Side quest', place:'Elven ruins',
+      name:'Magic Lamp', level:6, kind:'Side quest', place:'Elven ruins',
       briefing:'Help Keira find the lamp promised to her by the elven mage.',
       start:'Agree to help when Keira asks at the end of Wandering in the Dark.',
       completion:'Follow Keira out of the ruins after she retrieves the lamp.',
       sources:['https://www.gamebanshee.com/thewitcher3/walkthrough/magiclamp.php'],
       stages:[
         {title:'Read the statue riddle',place:'Statue chamber',actions:['Follow Keira to the locked door and examine its inscription.','Use the instruments and dogs to distinguish the four statues.']},
-        {title:'Open the door',place:'Statue chamber',actions:['Face the statues and number them from left to right.','Light them in this order: third, second, fourth, first.'],warning:'A wrong lighting order summons a wraith.'},
+        {title:'Open the door',warnBeforeActions:true,place:'Statue chamber',actions:['Face the statues and number them from left to right.','Light them in this order: third, second, fourth, first.'],warning:'A wrong lighting order summons a wraith.'},
         {title:'Recover the lamp and leave',place:'Sepulcher and ruins exit',actions:['Follow Keira through the door so she can collect the lamp.','Read the Sage’s Notes nearby if you want the explanation, then leave the ruins with Keira.']}
       ]
     },
     'ladies-of-the-wood': {
       objectiveIds:['follow-treats', 'restore-johnnys-voice', 'hear-request', 'return-with-outcome'],
       art:'art-velen/ladies-of-the-wood.webp',
-      name:'Ladies of the Wood', kind:'Main quest', place:'Crookback Bog',
+      name:'Ladies of the Wood', level:6, kind:'Main quest', place:'Crookback Bog',
       briefing:'Follow Ciri’s trail to the orphans and learn what the Crones know.',
       start:'Read the book Keira gives you during Wandering in the Dark.',
       completion:'Resolve the Hillock, return to the ealdorman, and hear the Crones’ account.',
       sources:['https://www.gamebanshee.com/thewitcher3/walkthrough/ladiesofthewood.php'],
       stages:[
         {title:'Follow the Trail of Treats',place:'Crookback Bog shrine',actions:['Use Witcher Senses to follow the treats from the shrine to the orphan village.','Ask about Johnny. Offer the children food or find them in hide-and-seek to distract Gran, then speak with Travik.']},
-        {title:'Help Johnny recover his voice',place:'Johnny’s burrow and the raven’s nest',actions:['Clear the bog creatures and follow the footprints to Johnny’s burrow.','Follow Johnny, climb to the nest, and take the sealed bottle and raven feather.','Return the bottle to Johnny and escort him back to Gran.'],note:'Keep the raven feather for the Hillock if you choose that route.'},
+        {title:'Help Johnny recover his voice',place:'Johnny’s burrow and the raven’s nest',actions:['Clear the bog creatures and follow the footprints to Johnny’s burrow.','Follow Johnny, climb to the nest, and take the sealed bottle and raven feather.','Return the bottle to Johnny and escort him back to Gran.'],warnBeforeActions:true,warning:'Keep the raven feather for the Hillock if you choose that route.'},
         {title:'Hear the Crones’ request',place:'Orphan village and Downwarren',actions:['Follow Gran to the tapestry and hear the Crones’ offer.','Show the dagger to Downwarren’s ealdorman, then investigate the Whispering Hillock.'],links:[['The Whispering Hillock','whispering-hillock']]},
         {title:'Return with the outcome',place:'Downwarren and the orphan village',actions:['Return to Downwarren after resolving the Hillock and speak with the ealdorman.','Take the payment he gives you to the Crones and listen to their account of Ciri.']}
       ]

@@ -36,6 +36,11 @@ const objectives=rows.map(([key,label,chapter,stage,requires,extra={}])=>({id:Q+
 const quests={[Q]:{region:'velen',level:5,source:SOURCE,objectives}};
 const objectiveIndex=Object.fromEntries(objectives.map(o=>[o.id,o]));
 const choices={inn:{label:'What happened at the Inn at the Crossroads?',options:[['peace','Settled peacefully with the baron’s men'],['fight','Fought the baron’s men'],['direct','Went straight to Heatherton — no inn conversation']],outcome:'Fighting the baron’s men adds the journal objective “Defeat the baron’s men.” The Baron remembers it later at Crow’s Perch. Going straight to Heatherton skips the inn conversation: “Ask about…”, “Defeat…” and “Finish talking…” are closed, not completed, and no inn outcome is recorded. The journal status of “Go to the Inn at the Crossroads.” is unconfirmed on that route, so it is neither required nor marked. None of these blocks the main story.',source:SOURCE,routeSource:ROUTE_SOURCE,routeArchive:ROUTE_ARCHIVE,routeValue:'direct'}};
-const api={quest:Q,source:SOURCE,routeSource:ROUTE_SOURCE,routeArchive:ROUTE_ARCHIVE,routeCrossCheck:ROUTE_CROSSCHECK,quests,objectiveIndex,choices,milestones:{},riskQuests:[],regions:{velen:{entry:null}}};
+function choiceWarning(stage, stages){
+ if(Number(stage)===3)return stages[2].warning;
+ if(Number(stage)===4)return 'Going straight to Heatherton skips the inn conversation with the Baron’s men.';
+ return '';
+}
+const api={choiceWarning,quest:Q,source:SOURCE,routeSource:ROUTE_SOURCE,routeArchive:ROUTE_ARCHIVE,routeCrossCheck:ROUTE_CROSSCHECK,quests,objectiveIndex,choices,milestones:{},riskQuests:[],regions:{velen:{entry:null}}};
 root.PHOENIX_VELEN_NILF_PROGRESS=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);

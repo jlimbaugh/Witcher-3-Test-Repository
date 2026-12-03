@@ -72,15 +72,15 @@
   box-shadow: none;
   background: var(--quest-objective-open, url("visual-art/nilf-integrated/objective-open.webp")) center / 100% 100% no-repeat;
 }
-#velen-screen :is([data-velen-nilf], [data-velen-template]) :is(input[data-velen-check]:checked, .sw-check input:checked + .sw-check-mark) {
+#velen-screen :is([data-velen-nilf], [data-velen-template]) :is(input[data-velen-check]:checked, .sw-check input:checked + .sw-check-mark, .sw-check-mark.on) {
   background: var(--quest-objective-done, url("visual-art/nilf-integrated/objective-done.webp")) center / 100% 100% no-repeat;
 }
-#velen-screen :is([data-velen-nilf], [data-velen-template]) .sw-check input:checked + .sw-check-mark::before { content: none; }
+#velen-screen :is([data-velen-nilf], [data-velen-template]) :is(.sw-check input:checked + .sw-check-mark, .sw-check-mark.on)::before { content: none; }
 #velen-screen :is([data-velen-nilf], [data-velen-template]) .sw-check input:disabled + .sw-check-mark { opacity: .55; }
 @media (forced-colors: active) {
   #velen-screen :is([data-velen-nilf], [data-velen-template]) input[data-velen-check] { appearance: auto; }
   #velen-screen :is([data-velen-nilf], [data-velen-template]) .sw-check-mark { border: 2px solid ButtonText; background: Canvas; }
-  #velen-screen :is([data-velen-nilf], [data-velen-template]) .sw-check input:checked + .sw-check-mark::before { content: "✓"; color: CanvasText; }
+  #velen-screen :is([data-velen-nilf], [data-velen-template]) :is(.sw-check input:checked + .sw-check-mark, .sw-check-mark.on)::before { content: "✓"; color: CanvasText; }
 }
 #velen-screen :is([data-velen-nilf], [data-velen-template]) :is(.sw-warning-panel h3, .stage-content .risk-note)::before {
   content: "";
@@ -201,10 +201,21 @@ html body #velen #velen-screen :is(.nilf-show-on-map, .nilf-hub-map):focus-visib
 }
 
 #velen-screen :is([data-velen-nilf], [data-velen-template]) :is(.quest-hub-paper, .reading-panel) details.velen-quest-progress > summary {
-  min-height: 74px !important;
+  padding-block: 0 8px !important;
 }
 #velen-screen :is([data-velen-nilf], [data-velen-template]) :is(.quest-hub-paper, .reading-panel) details.velen-quest-progress > summary::before {
-  height: 100%;
+  height: 46px;
+  top: 1px;
+  translate: none;
+}
+
+#velen-screen .velen-quest-progress > summary .nilf-ink-progress-heading {
+  min-height: 48px;
+  align-items: center;
+  align-content: center;
+}
+#velen-screen .velen-quest-progress > summary .nilf-ink-progress {
+  gap: 4px;
 }
 
 /* Frame 02 carries wider, inward-set corner plates and narrower rail cores. */
@@ -285,4 +296,60 @@ html body #velen #velen-screen :is(.nilf-show-on-map, .nilf-hub-map):focus-visib
 /* Reserve clear parchment between the Resume action and the bottom curl. */
 #velen #velen-screen .console-continue:is([data-quest-asset-package], [data-nilf-action-frame]) {
   padding-block-end: 18px !important;
+}
+
+#velen-screen [data-velen-template="walk"] :is(.quest-tools > a, .sw-source-link) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+
+#velen #velen-screen .console-continue {
+  text-align: center;
+  padding-block-start: 24px;
+  row-gap: 8px !important;
+}
+
+#velen #velen-screen .console-continue > :is(small, h2, p) {
+  margin-block: 0;
+  text-align: center;
+}
+
+#velen #velen-screen .console-continue > .home-action-tile {
+  margin-block-start: 16px;
+}
+
+#velen-screen [data-velen-template="hub"] .quest-hub-paper > .eyebrow:first-child,
+#velen-screen [data-velen-nilf="hub"] .quest-hub-briefing > .eyebrow {
+  background: transparent;
+  font-family: Fell, Georgia, serif !important;
+  font-size: clamp(1.25rem, 5vw, 1.5rem) !important;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  opacity: 1;
+}
+
+#velen-screen [data-velen-template="hub"] .quest-hub-paper > .eyebrow:first-child {
+  color: #342619;
+  text-align: center;
+}
+
+#velen-screen [data-velen-extra="find"] input[type="search"],
+#velen-screen [data-velen-extra="find"] input[type="search"]::placeholder {
+  color: #fff !important;
+}
+
+#velen-screen :is([data-velen-template], [data-velen-nilf]) .page-heading .eyebrow + h1 {
+  margin-block-start: 6px !important;
+}
+
+/* Give the fixed navigation wolf its own space while reading an open warning. */
+@media screen and (max-width: 900px) {
+  .phoenix-reader:has(#velen:not([hidden]) .sw-warning-panel) {
+    bottom: calc(var(--nav-dock-height) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: 0;
+  }
 }

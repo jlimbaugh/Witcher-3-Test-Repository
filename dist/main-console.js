@@ -48,7 +48,12 @@
  const refRail=make('nav',null,'reference-rail');refRail.setAttribute('aria-label','Field Reference subjects');subjects.forEach(([a,b,c,d])=>refRail.append(tile(a,b,c,d)));ref.inner.append(refRail);const tools=make('div',null,'main-deck-controls'),rp=make('button','← Previous'),rn=make('button','Next →');rp.type=rn.type='button';rp.setAttribute('aria-label','Previous reference subjects');rn.setAttribute('aria-label','Next reference subjects');rp.onclick=()=>refRail.scrollBy({left:-210,behavior:'auto'});rn.onclick=()=>refRail.scrollBy({left:210,behavior:'auto'});tools.append(rp,make('span','Swipe to browse'),rn);ref.inner.append(tools);
  const eco=frame('economy','Economy','Make every crown count.');const eg=make('nav',null,'main-entry-grid');eg.append(tile('Merchants','Locations and services','gwent-r15/gabor.webp','#economy-merchants'),tile('Earning & selling','','gwent-r15/cavalry.webp'),tile('Buying & saving','','art-r13/q-viper-card.webp'),tile('Loot & materials','','art-r13/q-deserter-card.webp'));eco.inner.append(eg,link('← Field Reference','#field-reference','main-back'));
  // Header destinations now describe the whole guide.
- const header=document.querySelector('.guide-bar nav');header.replaceChildren(...navigationCards.map(([label,href])=>link(label,href)));
+ const header=document.querySelector('.guide-bar nav');
+ header.replaceChildren(...window.PhoenixNavigationArt.entries.filter(entry=>entry.href).map(entry=>{
+  const anchor=link(entry.label,entry.href);
+  if(entry.key==='quests')anchor.dataset.guideQuests='';
+  return anchor;
+ }));
  function decorateNavigation(context){return window.PhoenixNavigationArt.decorate(context);}
  function recordWalkthrough(href,name,stageNumber){try{localStorage.setItem('phoenix.guide.resume.v1',JSON.stringify({href,name,stageNumber}));}catch{}}
  function attach({state,tasks,navigate}){

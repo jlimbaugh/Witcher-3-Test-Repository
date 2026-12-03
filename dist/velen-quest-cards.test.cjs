@@ -36,11 +36,11 @@ test('Velen quest cards reference distinct packaged WebP illustrations',()=>{
 
 test('reading bookmarks retain separate stages across quests and reloads, including old or unavailable storage',()=>{
  const source=readFileSync(path.join(__dirname,'velen-r18.js'),'utf8');
- const functions=source.slice(source.indexOf('const readingBookmarks='),source.indexOf('function readingPage('));
+ const functions=source.slice(source.indexOf('const readingBookmarks='),source.indexOf('function showOnMap('));
  const records=new Map();
  const storage={getItem:k=>records.get(k)??null,setItem:(k,v)=>records.set(k,v)};
  const boot=(localStorage=storage)=>runInNewContext(functions+';({readingStage,rememberReading})',{
-   questCards:cards,quests:legacy.quests,localStorage,readingKey:'reading'
+   questCards:cards,quests:legacy.quests,questAssetPackages:new Map(),localStorage,readingKey:'reading'
  });
  records.set('reading',JSON.stringify({id:'baron',stage:2}));
  let reader=boot();

@@ -78,7 +78,7 @@
   const medallion=()=>root.__phoenixMedallion||null;
   const history_=()=>{try{return medallion()?.getHistory?.()||[];}catch{return [];}};
 
-  function remembered(key){return history.state?.sharedWalkthrough?.key===key?history.state.sharedWalkthrough.objective:memory.get(key)?.objective;}
+  function remembered(key){return history.state?.sharedWalkthrough?.key===key?history.state.sharedWalkthrough.objective:(key==='velen:nilf'&&history.state?.velen?.nextObjective)||memory.get(key)?.objective;}
   function remember(key,objective){memory.set(key,{...(memory.get(key)||{}),objective});try{history.replaceState({...history.state,sharedWalkthrough:{key,objective}},'',location.href);}catch{}}
 
   // ---- White Orchard adapter -------------------------------------------------------------------------------------
@@ -128,15 +128,15 @@
    const objState=o=>{const raw=o.raw,closed=eng.closed(raw,p),done=p.objectives[o.id]==='done';
     return {done,closed,skipped:false,disabled:closed,text:closed?(raw.unconfirmedOn&&p.choices.inn===raw.unconfirmedOn?'Unconfirmed on the direct route — neither required nor marked.':raw.route==='inn'&&p.choices.inn===vd.choices.inn.routeValue?'Not required — you went straight to Heatherton. Left unmarked.':'Unavailable — alternate path chosen'):done?'Completed':raw.branch&&!p.choices[raw.branch[0]]&&!required.has(o.id)?'Confirm the preceding choice to establish this path.':s.legacyComplete?'Not individually recorded — saved quest completion covers it.':s.confirmedComplete?'Not individually recorded — your confirmed quest completion covers it.':'Not completed'};};
    const stage=n=>q.stages[Number(n)-1];
-   function block(n){const st=stage(n);return {title:st.title,place:st.place||'',actions:sentences(st.text),choices:[],why:st.prep?[st.prep]:[],info:st.choice==='inn'?[{title:'What the inn choice changes',paragraphs:[vd.choices.inn.outcome]}]:[],spoiler:'',links:[],
+   function block(n){const st=stage(n);return {title:st.title,choiceWarning:vd.choiceWarning(n,q.stages),place:st.place||'',actions:sentences(st.text),choices:[],why:st.prep?[st.prep]:[],info:st.choice==='inn'?[{title:'What the inn choice changes',paragraphs:[vd.choices.inn.outcome]}]:[],spoiler:'',links:[],
     nearby:(VELEN_NEARBY[n]||[]).map(x=>({label:x.quest?velen.quests[x.quest].name:x.label,href:x.href,kind:x.kind,context:x.context}))};}
    return {key:'velen:nilf',region:'Velen',section:page,quest:q.name,sourceId:'nilf',related:stageOrder.flatMap(n=>block(n).nearby),rows,lay,stageOrder,counts,status,legacy:!!s.legacyComplete,
     note:s.legacyComplete&&status==='complete'?'Saved complete — objectives unconfirmed. Review it in Story & correction controls.':s.confirmedComplete&&status==='complete'?'Confirmed complete: you recorded that you read Hendrik’s notes on the direct route.':status==='complete'?'Quest complete.':'',
     objState,
-    currentStage:()=>{const m=/^#velen\/quest\/nilf\/(\d+)/.exec(location.hash);const n=m?Number(m[1]):1;return String(n>=1&&n<=q.stages.length?n:1);},
+    currentStage:()=>{const m=/^#velen\/quest\/nilf\/(\d+)/.exec(location.hash);const n=m?Number(m[1]):1;return String(Math.max(1,Math.min(n,q.stages.length)));},
     goStage(n){if(n===this.currentStage())return;navigate('#velen/quest/nilf/'+n,{velen:{hubReturn:history.state?.velen?.hubReturn,restoreY:Math.round(viewport().scrollY)}});},
     reading:block,extraBlock:block,
-    warning(o){for(const n of [o.stage,...(lay.extras[o.id]||[]).map(x=>x.stage)]){const st=stage(n);if(st?.warning)return {id:warningRecordId('velen.nilf','stage-'+n),short:st.warning,sections:[],href:'#velen/quest/nilf/'+n};}return null;},
+    warning(o){for(const n of [o.stage,...(lay.extras[o.id]||[]).map(x=>x.stage)]){const st=stage(n);const short=vd.choiceWarning(n,q.stages)||st?.warning;if(short)return {id:warningRecordId('velen.nilf','stage-'+n),short,sections:[],href:'#velen/quest/nilf/'+n};}return null;},
     checkAttr:'data-velen-check',
     optionalControls:()=>null,
     story(){const box=make('div','progress-actions sw-story');const b=(text,attr,val='')=>{const x=make('button','',text);x.type='button';x.setAttribute(attr,val);return x;};
@@ -155,7 +155,7 @@
    const marks=memory.get(key)?.stageMarks||new Set();
    function reading(n){
     const st=q.stages[Number(n)-1],note=st.note||st.prep;
-    return {title:st.title,place:st.place||'',actions:st.actions||sentences(st.text),choices:[],why:[],info:note?[{title:'Field notes',paragraphs:[note]}]:[],links:(st.links||[]).map(([label,id])=>({label,href:'#velen/lead/'+id})),nearby:[],spoiler:st.spoiler||''};
+    return {title:st.title,choiceWarning:st.warnBeforeActions?st.warning:'',place:st.place||'',actions:st.actions||sentences(st.text),choices:[],why:[],info:note?[{title:'Field notes',paragraphs:[note]}]:[],links:(st.links||[]).map(([label,id])=>({label,href:'#velen/lead/'+id})),nearby:[],spoiler:st.spoiler||''};
    }
    const related=q.stages.flatMap(st=>(st.links||[]).map(([label,id])=>({label,href:'#velen/lead/'+id})));
    if(id==='pyres'||id==='mercy'){
@@ -226,7 +226,9 @@
     panel.append(row);
     if(feedback?.key===a.key&&feedback.text)panel.append(make('p','sw-ack-feedback',feedback.text));
     if(warn.sections.length){const dl=make('dl');for(const [k,v] of warn.sections)dl.append(make('dt','',k),make('dd','',v));panel.append(dl);}
-    panel.append(make('p','sw-provenance','Shown for: '+sel.label+' Opening this panel does not change progress.'));warningPanel=panel;}
+    const provenance=make('p','sw-provenance','Shown for: '+sel.label);
+    provenance.append(make('br'),document.createTextNode('Opening this panel does not change progress.'));
+    panel.append(provenance);warningPanel=panel;}
    const rail=make('div','sw-rail');rail.setAttribute('role','listbox');rail.setAttribute('aria-label',a.quest+(a.readOnly?' stages.':' objectives.')+' Swipe or use arrow keys to choose.');rail.tabIndex=-1;
    for(const o of a.lay.primary){const st=a.objState(o),isSel=o.id===selected,box=make('div','sw-box'+(isSel?' selected':'')+(st.done?' done':'')+(st.disabled?' unavailable':''));box.dataset.swObjective=o.id;box.setAttribute('role','option');box.setAttribute('aria-selected',String(isSel));box.tabIndex=isSel?0:-1;
     if(isSel)box.append(checkbox(a,o,st));
@@ -301,6 +303,7 @@
      if(showOnMap){fo.classList.add('sw-for-with-map');fo.append(text,showOnMap);}
      reading.append(fo);
     }else if(showOnMap)reading.append(showOnMap);
+    if(r.choiceWarning)reading.append(make('p','risk-note',r.choiceWarning));
     reading.append(make('h3','','WHAT TO DO'));const ol=make('ol','sw-actions');for(const x of r.actions)ol.append(make('li','',x));reading.append(ol);
     if(r.choices.length){reading.append(make('h3','','AVAILABLE CHOICES'));const ul=make('ul','sw-choices');for(const c of r.choices)ul.append(make('li','',c));reading.append(ul);}
     if(r.why.length){reading.append(make('h3','','WHY'));const ex=make('div','sw-explain');for(const x of r.why)ex.append(make('p','',x));reading.append(ex);}
