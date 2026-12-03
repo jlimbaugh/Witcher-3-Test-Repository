@@ -175,6 +175,13 @@ deck.onpointerup=e=>{
   if(!start||start.id!==e.pointerId)return;
   move(e);
   const direction=start.axis==='horizontal'&&window.PhoenixSwipeBoxModel.swipeDirection(e.clientX-start.x,e.clientY-start.y,strongerDirection);
+  if(freeScroll&&start.axis==='horizontal'&&!direction){
+    paintCards(idx);
+    count.textContent=(idx+1)+' / '+ids.length;
+    start=null;
+    e.preventDefault();
+    return;
+  }
   if(freeScroll&&start.axis==='horizontal'){
     const distance=start.x-e.clientX;
     const speed=distance/Math.max(16,e.timeStamp-start.time);
