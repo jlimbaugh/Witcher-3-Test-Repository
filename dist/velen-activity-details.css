@@ -81,3 +81,6 @@
 #velen .velen-activity-category-compact .scroll-wolf-cue { margin-bottom: 5px; }
 #velen .velen-activities .velen-activity-content { margin-top: 0; }
 #velen .velen-activity-content .scroll-wolf-cue { margin-top: 41px; }
+
+/* Jump to section focuses the heading for readers and keyboard navigation. */
+#velen-activities > h2:focus { outline: none; }
