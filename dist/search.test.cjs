@@ -13,3 +13,15 @@ test('search includes labelled expansion entries by default',()=>{const x=setup(
 test('searching and reading history do not mutate game progress or canonical tasks',()=>{const x=setup(),before=JSON.stringify({tasks:x.tasks,state:x.state});x.find('skull');x.find('Missing');x.model.readHistory('{bad',x.index);assert.equal(JSON.stringify({tasks:x.tasks,state:x.state}),before);});
 test('recent history is bounded, deduplicated and rejects obsolete entries',()=>{const x=setup();let h=x.model.readHistory(JSON.stringify({queries:['Skull','Skull',null,''],entries:['poi-4','poi-4','obsolete']}),x.index);assert.deepEqual(Array.from(h.queries),['Skull']);assert.deepEqual(Array.from(h.entries),['poi-4']);for(let i=0;i<12;i++)h=x.model.remember(h,{query:'Query '+i,id:'poi-4'});assert.equal(h.queries.length,8);assert.equal(h.queries[0],'Query 11');assert.equal(h.entries.length,1);h=x.model.remember(h,{query:'QUERY 11'});assert.equal(h.queries.length,8);assert.equal(h.queries[0],'QUERY 11');});
 test('malformed saved history degrades to empty history',()=>{const x=setup();for(const raw of ['{bad','null','17','{"queries":{},"entries":42}']){const h=x.model.readHistory(raw,x.index);assert.equal(h.queries.length,0);assert.equal(h.entries.length,0);}});
+test('Velen lead titles open the matching quest hub from filtered search',()=>{
+ const c=vm.createContext({window:{}});
+ for(const file of ['velen-data-r18.js','velen-quest-cards.js','search-model.js'])
+  vm.runInContext(fs.readFileSync(file,'utf8'),c);
+ const {PHOENIX_VELEN:{quests,leads},PhoenixVelenQuestCards:cards,PhoenixSearchModel:model}=c.window;
+ const index=model.buildIndex({tasks:{},velenCards:cards,velenQuests:quests,velenLeads:leads});
+ for(const [title,id] of [['Bloody Baron','baron'],['Hunting a Witch','witch']]){
+  const rows=model.search(index,title,{region:'Velen',type:'quest'},{tasks:{}});
+  assert.equal(rows[0]?.title,title);
+  assert.equal(rows[0].href,'#velen/lead/'+id);
+ }
+});

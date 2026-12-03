@@ -3,7 +3,7 @@
 (()=>{
  const normalize=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[’']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const text=value=>Array.isArray(value)?value.map(text).join(' '):typeof value==='string'?value:'';
- function buildIndex({tasks,pins=[],references=[],velenCards={},velenQuests={}}){
+ function buildIndex({tasks,pins=[],references=[],velenCards={},velenQuests={},velenLeads={}}){
   const rows=[],seen=new Set();
   const add=row=>{if(!row.href?.startsWith('#')||seen.has(row.id))return;seen.add(row.id);rows.push({...row,expansion:row.expansion||'base',titleKey:normalize(row.title),searchKey:normalize(row.title+' '+(row.keywords||''))});};
   for(const [id,t]of Object.entries(tasks)){
@@ -18,9 +18,12 @@
     keywords:text([quest.intro,...quest.stages.map(stage=>[stage.title,stage.place,stage.text])])});
   }
   for(const [id,card] of Object.entries(velenCards)){
-   if(!card.name)continue;
-   const type=/quest/i.test(card.kind)?'quest':'activity';
-   add({id:'velen:'+id,title:card.name,type,category:card.kind,region:'Velen',href:'#velen/lead/'+id,dlc:card.dlc,keywords:text([card.briefing,card.place,card.dlc])});
+   const lead=velenLeads[id];
+   const title=card.name||lead?.name;
+   if(!title)continue;
+   const kind=card.kind||(lead?.name ? 'Main quest' : 'Activity');
+   const type=/quest/i.test(kind)?'quest':'activity';
+   add({id:'velen:'+id,title,type,category:kind,region:'Velen',href:'#velen/lead/'+id,dlc:card.dlc,keywords:text([card.briefing,card.place,card.dlc])});
   }
   for(const reference of references)add({...reference,type:'reference',category:'Reference',region:reference.region||'Guide-wide'});
   return rows;

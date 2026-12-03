@@ -177,13 +177,13 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  assert.equal(tags['nilf-integrated.css'],'lt-batch-1');
  assert.equal(tags['velen-r18.js'],'lt-batch-1');
  assert.equal(tags['main-console.js'],'regional-quests-1');
- assert.equal(tags['search-ui.js'],'search-return-focus-1');
+ assert.equal(tags['search-ui.js'],'lead-titles-1');
  for(const f of ['velen-nilf-map.js'])assert.equal(tags[f],'velen-map-integration-1',f);
  for(const f of ['velen-nilf-map.css'])assert.equal(tags[f],'velen-map-peers-2',f);
  assert.equal(tags['visual-system.css'],'standard-text-rollout-2');
  assert.equal(tags['navigation-art.css'],'wolf-locked-art-1');
  assert.equal(tags['progression-ui.js'],'merchant-reference-links-1');
- for(const f of ['search-model.js'])assert.equal(tags[f],'v49-tools-deck-1',f);
+ for(const f of ['search-model.js'])assert.equal(tags[f],'lead-titles-1',f);
  for(const f of ['deck-jump.js'])assert.equal(tags[f],'velen-rail-tools-3',f);
  for(const f of ['velen-quest-cards.js'])assert.equal(tags[f],'lt-batch-1',f);
  for(const [file,tag] of Object.entries({'app.js':'velen-header-quests-1','velen-nilf-objectives.js':'choice-warning-2','velen-nilf-ui.js':'objective-picker-1','swipe-boxes.js':'stable-progress-1','parchment-controls.css':'velen-package-manifest-1','velen-asset-packages.js':'17'}))assert.equal(tags[file],tag,file);
