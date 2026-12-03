@@ -97,6 +97,7 @@ const catalogue=tools?.catalogue||deckQuests;
 const ids=tools?Object.keys(catalogue):decks[category],idx=ids.indexOf(selectedId),deck=el('div','deck');
 const select=(id,focus,showDetails=false)=>tools?tools.select(id):selectCard(category,id,focus,showDetails);
 const isActivity=!tools&&category!=='quests';
+const strongerDirection=Boolean(box.dataset.portraitPackage||tools?.compact);
 const freeScroll=(isActivity||tools?.compact)&&ids.length>5;
 const offsets=ids.length===1?[0]:ids.length===2?(tools?.portrait?[0,1]:[-1,0]):[-1,0,1];
 function paintCards(center){
@@ -156,7 +157,7 @@ function move(e){
   if(!start||start.id!==e.pointerId)return;
   const dx=e.clientX-start.x,dy=e.clientY-start.y;
   if(!start.axis&&Math.max(Math.abs(dx),Math.abs(dy))>=8){
-    start.axis=start.horizontal&&Math.abs(dx)>Math.abs(dy)*(tools?.portrait?1:1.3)?'horizontal':'vertical';
+    start.axis=start.horizontal&&Math.abs(dx)>Math.abs(dy)*(strongerDirection?1:1.3)?'horizontal':'vertical';
     if(e.isTrusted&&e.type==='pointermove')deck.setPointerCapture(e.pointerId);
   }
   if(!start.axis)return;
@@ -173,7 +174,7 @@ deck.onpointermove=move;
 deck.onpointerup=e=>{
   if(!start||start.id!==e.pointerId)return;
   move(e);
-  const direction=start.axis==='horizontal'&&window.PhoenixSwipeBoxModel.swipeDirection(e.clientX-start.x,e.clientY-start.y,!!tools?.portrait);
+  const direction=start.axis==='horizontal'&&window.PhoenixSwipeBoxModel.swipeDirection(e.clientX-start.x,e.clientY-start.y,strongerDirection);
   if(freeScroll&&start.axis==='horizontal'){
     const distance=start.x-e.clientX;
     const speed=distance/Math.max(16,e.timeStamp-start.time);

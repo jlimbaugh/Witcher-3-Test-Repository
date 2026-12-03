@@ -444,8 +444,31 @@ html body #velen #velen-screen :is(.nilf-show-on-map, .nilf-hub-map):focus-visib
 }
 #velen-screen [data-portrait-tools] .desk-carousel::before { display:none; }
 #velen-screen [data-portrait-package] .quest-card.gwent-guide-card {
-  isolation: isolate; border: 0; box-shadow: 0 4px 10px #10151699;
-  background: #182224; overflow: visible;
+  isolation: isolate;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  overflow: visible;
+}
+#velen-screen [data-portrait-package] .deck { border-color: transparent; }
+#velen-screen [data-portrait-package] .quest-card.gwent-guide-card:not(:focus-visible) { outline: none; }
+#velen-screen [data-portrait-package] .quest-card.gwent-guide-card:focus-visible {
+  outline: 2px solid #fff1c9;
+  outline-offset: 2px;
+}
+#velen-screen [data-portrait-package] .quest-card.gwent-guide-card::after { display: none; }
+#velen #velen-screen [data-portrait-package] .quest-card .quest-card-art {
+  position: absolute;
+  inset: 8px;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  max-height: none;
+  object-fit: cover;
+}
+#velen-screen [data-portrait-package] .quest-card :is(.nearby-done, .activity-completed) {
+  top: clamp(26px, 7vw, 39px);
+  right: clamp(26px, 7vw, 39px);
+  z-index: 5;
 }
 #velen-screen [data-portrait-package] .quest-card.gwent-guide-card::before {
   content: ''; position: absolute; inset: 0; display: block;
@@ -456,14 +479,16 @@ html body #velen #velen-screen :is(.nilf-show-on-map, .nilf-hub-map):focus-visib
 }
 #velen-screen [data-portrait-tools] .quest-card::after,
 #velen-screen [data-portrait-tools] .quest-card :is(small,.gwent-guide-badge) { display: none; }
-#velen-screen [data-portrait-tools] .quest-card .quest-card-art {
-  position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(76% - 3px);
-  object-fit: cover;
+/* The title overlays the continuous art, so either line count meets the image. */
+#velen #velen-screen [data-portrait-tools] .quest-card strong {
+  position: absolute; inset: auto 8px 8px; width: auto;
+  min-height: 24%; height: auto; box-sizing: border-box;
+  display: grid; place-content: center; padding: 4px 12px; margin: 0;
+  line-height: 1.1; background: #182224; color: #fff3da;
+  border: 0; border-top: 1px solid #b4b9b4; box-shadow: none;
 }
-#velen-screen [data-portrait-tools] .quest-card strong {
-  position: absolute; inset: 76% 3px 3px; width:auto; min-height:0;
-  display:grid; place-content:center; padding: 3px 12px; margin:0;
-  line-height:1.1; background:#182224; color:#fff3da;
-  border:0; border-top:1px solid #b4b9b4; box-shadow:none;
+.site-footer a.sw-source-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; box-sizing: border-box;
 }
 #velen-screen [data-portrait-tools] .regional-search-bar input {color:white;}
