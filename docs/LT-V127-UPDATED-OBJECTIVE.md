@@ -25,7 +25,7 @@ Nilf uses text and disclosure Variant 03 on its hub and 02 on its walkthrough. P
 
 Complete the original phone-width comparison across six hubs, all walkthrough stages, and the applicable console and Resume actions. Record browser, viewport, route, screenshot, measurements and severity. Label emulation explicitly. Group defects that share a cause and identify which fixes apply to just one package.
 
-**Show on Map is the shared correction candidate.** v127 renders a map illustration, pin and bevel on hubs and walkthroughs. Capt’s recorded direction calls for the ordinary text-button treatment. Capture one hub and one walkthrough at the same phone width. Where feasible, use a reversible browser-local style comparison with the page’s existing text-button art. Record label fit, touch area, placement and any package exception. Recommend the smallest shared change. Leave implementation for Capt’s disposition. [Post visual findings on #72](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/72)
+**Owner disposition, December 2, 2026.** The illustrated Show on Map button used on the six v127 test quests is the guide-wide production standard. The proposed text-button substitution is closed. Use the [approved control record](framing-review/show-on-map/README.md) for future application.
 
 ## 2. Page order for issue #73
 
