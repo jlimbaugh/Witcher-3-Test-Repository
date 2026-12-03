@@ -174,8 +174,8 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  assert.equal(tags['velen-activity-decks.css'],'region-tools-shared-center-1');
  assert.equal(tags['velen-activity-details.css'],'velen-ad-final-1');
  for(const f of ['nilf-forged.css'])assert.equal(tags[f],'nilf-walk-map-plate-1',f);
- assert.equal(tags['nilf-integrated.css'],'lower-menu-1');
- assert.equal(tags['velen-r18.js'],'lt-batch-1');
+ assert.equal(tags['nilf-integrated.css'],'nearby-layout-1');
+ assert.equal(tags['velen-r18.js'],'nearby-layout-1');
  assert.equal(tags['main-console.js'],'regional-quests-1');
  assert.equal(tags['search-ui.js'],'lead-titles-1');
  for(const f of ['velen-nilf-map.js'])assert.equal(tags[f],'velen-map-integration-1',f);
@@ -186,7 +186,7 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  for(const f of ['search-model.js'])assert.equal(tags[f],'lead-titles-1',f);
  for(const f of ['deck-jump.js'])assert.equal(tags[f],'velen-rail-tools-3',f);
  for(const f of ['velen-quest-cards.js'])assert.equal(tags[f],'lt-batch-1',f);
- for(const [file,tag] of Object.entries({'app.js':'velen-header-quests-1','velen-nilf-objectives.js':'choice-warning-2','velen-nilf-ui.js':'objective-picker-1','swipe-boxes.js':'stable-progress-1','parchment-controls.css':'velen-package-manifest-1','velen-asset-packages.js':'17'}))assert.equal(tags[file],tag,file);
+ for(const [file,tag] of Object.entries({'app.js':'velen-header-quests-1','velen-nilf-objectives.js':'choice-warning-2','velen-nilf-ui.js':'nearby-layout-1','swipe-boxes.js':'stable-progress-1','parchment-controls.css':'velen-package-manifest-1','velen-asset-packages.js':'17'}))assert.equal(tags[file],tag,file);
 });
 test('candidate stale-tag regression: deliberately stale tags are detected',()=>{
  const refs=refsOf(here).map(r=>({...r}));

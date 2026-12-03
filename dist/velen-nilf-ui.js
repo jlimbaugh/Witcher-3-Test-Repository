@@ -4,7 +4,7 @@
    State: progress is read from and written to the canonical owner (PhoenixVelenNilfProgress) through the shared
    progression engine's plan(); reading position stays with velen-r18.js. Velen-specific data attributes
    (data-velen-*) keep WO's document-wide progress listeners from ever seeing these cards. */
-window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionTools, showOnMap, readingStage, hasReading, activityComplete, rerender }) {
+window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionTools, nearbyDeck, showOnMap, readingStage, hasReading, activityComplete, rerender }) {
   const owner = window.PhoenixVelenNilfProgress,
     data = owner.data,
     engine = owner.engine,
@@ -495,31 +495,6 @@ window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionT
     d.append(make('p', 'quiet', 'Reading position never records progress. Record in-game objectives in Quest progress.'));
     return d;
   }
-  function rail(host, name) {
-    const list = make('nav', 'quest-hub-rail');
-    list.setAttribute('aria-label', name);
-    list.tabIndex = 0;
-    list.dataset.velenRail = name;
-    const controls = make('div', 'quest-hub-rail-controls'),
-      prev = make('button', '', '←'),
-      next = make('button', '', '→');
-    prev.type = next.type = 'button';
-    prev.setAttribute('aria-label', 'Previous ' + name);
-    next.setAttribute('aria-label', 'Next ' + name);
-    prev.onclick = () => list.scrollBy({ left: -220, behavior: 'auto' });
-    next.onclick = () => list.scrollBy({ left: 220, behavior: 'auto' });
-    controls.append(prev, make('span', '', 'Swipe to browse'), next);
-    host.append(list, controls);
-    return list;
-  }
-  function nearbyCard(list, { name, href, art, position, status, context, complete }) {
-    const wrap = make('article', 'nearby-card-entry'),
-      a = link('', href, 'quest-hub-card' + (complete ? ' is-complete' : ''));
-    a.append(picture(art, '', position), make('strong', '', name), make('small', '', status));
-    wrap.append(a, make('p', 'nearby-card-context', context));
-    list.append(wrap);
-  }
-
   // ---- context capture / restore (stage, scroll, foldouts, rails) ---------------------------------------
   function capture() {
     if (!current || !current.deck.isConnected) return null;
@@ -624,34 +599,23 @@ window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionT
     paper.append(make('p', 'quest-hub-description', q.intro), risk, tools, progressHost, prepHost);
     const nearby = make('section', 'quest-hub-nearby');
     nearby.append(make('h2', '', 'Nearby activities'));
-    const rails = new Map();
-    const group = (title) => {
-      const section = make('section', 'quest-hub-group');
-      section.append(make('h3', '', title));
-      nearby.append(section);
-      const r = rail(section, title.toLowerCase());
-      rails.set(title, r);
-      return r;
-    };
-    const side = group('Side quests & encounters');
-    for (const id of ['pyres', 'mercy']) {
-      const done = activityComplete(id);
-      nearbyCard(side, {
-        name: quests[id].name,
-        href: '#hub/' + id,
-        art: quests[id].art,
-        position: quests[id].position,
-        complete: done,
-        status: done ? '✓ Completed' : 'Open entry',
-        context: id === 'pyres' ? 'Fits the road: the priest west of Mulbrydale offers it. Completion is recorded in its own hub.' : 'Fits the road: the riverbank on the approach to the inn. Its decision is recorded in its own hub.',
-      });
+    const side = make('div', 'nearby-side-deck');
+    nearby.append(make('h3', '', 'Side quests & encounters'), side);
+    nearbyDeck(side);
+    const services = make('nav', 'nearby-service-rows');
+    services.setAttribute('aria-label', 'Services & notices');
+    for (const [name, href, icon] of [
+      ['Innkeeper', '#merchants', 'map-icon-merchant.png'],
+      ['Collected notices', '#deferred', 'map-icon-notice.png']
+    ]) {
+      const row = link('', href, 'nearby-service-row');
+      row.append(picture(icon), make('span', '', name));
+      services.append(row);
     }
-    const services = group('Services & notices');
-    nearbyCard(services, { name: 'Innkeeper', href: '#merchants', art: 'gwent-r15/gabor.webp', status: 'Open entry', context: 'At the Inn at the Crossroads: food, drink and a shop conversation.' });
-    nearbyCard(services, { name: 'Collected notices', href: '#deferred', art: 'velen-landscape-r18.webp', position: 'right center', status: 'Open entry', context: 'Notices from the inn board, kept for later. Collecting a notice is not completing it.' });
+    nearby.append(make('h3', '', 'Services & notices'), services);
     root.append(header, paper, nearby);
     screen.append(root);
-    return mount('hub', null, root, { ...parts, prep, rails });
+    return mount('hub', null, root, { ...parts, prep, rails: new Map() });
   }
 
   // ---- walkthrough ----------------------------------------------------------------------------------------

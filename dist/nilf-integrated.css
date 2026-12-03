@@ -378,3 +378,52 @@ html body #velen #velen-screen :is(.nilf-show-on-map, .nilf-hub-map):focus-visib
 #velen-screen :is([data-velen-nilf="walk"], [data-velen-template="walk"]) > .velen-tools-section::after {
   background-image: var(--quest-frame-foot, url("visual-art/nilf-ivy/set-06-footer.webp"));
 }
+
+/* Nearby stops on the Nilfgaardian Connection hub. */
+#velen-screen [data-velen-nilf="hub"] > .quest-hub-nearby,
+#velen-screen:has(> [data-velen-nilf="hub"]) > .scroll-r16 {
+  margin: 1.2rem auto;
+  padding: 1rem clamp(.75rem, 4vw, 2rem);
+  width: min(100%, 42rem);
+  box-sizing: border-box;
+  background: linear-gradient(#162022ec, #111b1de8);
+  color: #f5ead7;
+  border: 0;
+  border-top: 1px solid #a3aca6;
+  border-image: none;
+  outline: none;
+  box-shadow: none;
+}
+#velen-screen .quest-hub-nearby > h2,
+#velen-screen [data-velen-nilf="hub"] + .scroll-r16 h2 {
+  color: #f5ead7;
+  text-align: center;
+  font-family: Fell, Georgia, serif;
+}
+#velen-screen .quest-hub-nearby > h3 { margin: 1rem 0 .5rem; color: inherit; }
+#velen-screen .nearby-side-deck { min-width: 0; }
+#velen-screen .nearby-side-deck :is(.gwent-guide-badge,.quest-card small,.orbit-controls) { display: none; }
+#velen-screen .nearby-side-deck .quest-card.selected {
+  position: absolute;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+}
+#velen-screen .nearby-clue { min-height: 2.6em; margin: .4rem auto; text-align: center; color: inherit; font-style: italic; }
+#velen-screen .nearby-done { position: absolute; right: .5rem; top: .5rem; background: #283b34; color: white; border-radius: 50%; padding: .1rem .4rem; }
+#velen-screen .nearby-service-row {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  min-height: 48px;
+  padding: .35rem .75rem;
+  border-block-start: 1px solid #8d9691;
+  color: inherit;
+  text-decoration: none;
+}
+#velen-screen .nearby-service-row:last-child { border-block-end: 1px solid #8d9691; }
+#velen-screen .nearby-service-row img { width: 28px; height: 28px; object-fit: contain; }
+#velen-screen .nearby-service-row::after { content: '›'; margin-left: auto; }
+#velen-screen [data-velen-nilf="hub"] + .scroll-r16 .tiles { grid-template-columns: 1fr; }
+#velen-screen [data-velen-nilf="hub"] + .scroll-r16 .art-tile { aspect-ratio: auto; min-height: 70px; }
+#velen-screen [data-velen-nilf="hub"] + .scroll-r16 .small-note { color: #f5ead7; }
