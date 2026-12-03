@@ -172,10 +172,10 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  for(const f of ['shared-walkthrough.css'])assert.equal(tags[f],'velen-inn-walk-2',f);
  for(const f of ['home-ui.js'])assert.equal(tags[f],'velen-progress-1',f);
  assert.equal(tags['velen-activity-decks.css'],'region-tools-shared-center-1');
- assert.equal(tags['velen-activity-details.css'],'velen-ad-final-1');
+ assert.equal(tags['velen-activity-details.css'],'activity-deck-1');
  for(const f of ['nilf-forged.css'])assert.equal(tags[f],'nilf-walk-map-plate-1',f);
  assert.equal(tags['nilf-integrated.css'],'portrait-family-1');
- assert.equal(tags['velen-r18.js'],'portrait-family-1');
+ assert.equal(tags['velen-r18.js'],'activity-deck-1');
  assert.equal(tags['main-console.js'],'regional-quests-1');
  assert.equal(tags['search-ui.js'],'lead-titles-1');
  for(const f of ['velen-nilf-map.js'])assert.equal(tags[f],'velen-map-integration-1',f);

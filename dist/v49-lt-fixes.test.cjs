@@ -28,7 +28,7 @@ test('NILF-01 / NILF-02 / BTN-01: hub type keeps the v48 scale, hub rails sit on
 test('Region Tools reuses the quest deck and approved destination art, with search below the cards',()=>{
  const src=read('velen-r18.js');
  assert.match(src,/carousel\('tools',key,\{catalogue,select,host,portrait\}\)/);
- assert.match(src,/if\(!tools\)\{const jump=window.createPhoenixDeckJump/);
+ assert.match(src,/if\(!tools&&ids\.length>1\)\{const jump=window.createPhoenixDeckJump/);
  assert.match(src,/tools.append\(host,search\)/);
  const deckCSS=read('velen-activity-decks.css');
  assert.match(deckCSS,/\.velen-view \.velen-tools-menu \.deck > \.quest-card\.selected\s*\{[^}]*position:\s*absolute/);

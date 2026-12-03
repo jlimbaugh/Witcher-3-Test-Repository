@@ -57,16 +57,29 @@ const activityTabs=[
 const decks=Object.fromEntries(['quests',...activityTabs.map(([id])=>id)].map(id=>[id,[]]));
 for(const [id,card] of Object.entries(deckQuests))decks[deckCategory(id,card)].push(id);
 let deckSelected=decks.quests.includes(state.selected)?state.selected:decks.quests[0];
-let activityTab=activityTabs[0][0],activitySelected=decks[activityTab][0],activityDetails=null;
+const visibleTabs=activityTabs.filter(([id])=>decks[id].length);
+const activityKey='phoenix.velen.activity-menu.v1';
+let remembered={};
+try{remembered=JSON.parse(localStorage.getItem(activityKey))||{};}catch{}
+let activityTab,activitySelected;
+function rememberedCard(tab){
+  const id=remembered.cards?.[tab];
+  return decks[tab]?.includes(id)?id:decks[tab]?.[0];
+}
 function restoreHomeDeck(){
   const saved=history.state?.velen;
   if(decks.quests.includes(saved?.selected))deckSelected=saved.selected;
-  activityTab=activityTabs.some(([id])=>id===saved?.activityTab)?saved.activityTab:activityTabs[0][0];
-  activitySelected=decks[activityTab].includes(saved?.activitySelected)?saved.activitySelected:decks[activityTab][0];
-  activityDetails=saved?.activityDetails===activitySelected?activitySelected:null;
+  activityTab=[saved?.activityTab,remembered.tab,visibleTabs[0]?.[0]].find(tab=>visibleTabs.some(([id])=>id===tab));
+  activitySelected=decks[activityTab]?.includes(saved?.activitySelected)?saved.activitySelected:rememberedCard(activityTab);
 }
 function recordDeckView(){
-  history.replaceState({...history.state,velen:{...history.state?.velen,selected:deckSelected,activityTab,activitySelected,activityDetails}},'',location.href);
+  history.replaceState({...history.state,velen:{...history.state?.velen,selected:deckSelected,activityTab,activitySelected}},'',location.href);
+  remembered={tab:activityTab,cards:{...remembered.cards,[activityTab]:activitySelected}};
+  try{localStorage.setItem(activityKey,JSON.stringify(remembered));}catch{}
+}
+function openActivity(id){
+  history.replaceState({...history.state,activityReturnY:viewport().scrollY},'',location.href);
+  go((Object.hasOwn(quests,id)?'#hub/':'#lead/')+id);
 }
 function header(title,sub,art='velen-landscape-r18.webp'){const n=el('header','scene-banner');n.append(picture(art),el('p','eyebrow',sub),el('h1','',title));return n;}
 function carousel(category,selectedId,tools=null){
@@ -84,41 +97,49 @@ const catalogue=tools?.catalogue||deckQuests;
 const ids=tools?Object.keys(catalogue):decks[category],idx=ids.indexOf(selectedId),deck=el('div','deck');
 const select=(id,focus,showDetails=false)=>tools?tools.select(id):selectCard(category,id,focus,showDetails);
 const isActivity=!tools&&category!=='quests';
-const fan=isActivity&&ids.length<=3;
-if(fan){
-  box.classList.remove('quest-selector');
-  box.classList.add('velen-activity-fan');
-}
-const offsets=tools?.portrait&&ids.length===2?[0,1]:fan?ids.map((_,i)=>i-idx):(ids.length===1?[0]:ids.length===2?[-1,0]:[-1,0,1]);
-for(const offset of offsets){
-  const i=(idx+offset+ids.length)%ids.length,id=ids[i],q=catalogue[id];
-  const cardClass=tools?.compact?'velen-activity-category-label':'desk-card gwent-guide-card';
-  const b=el('button','quest-card '+cardClass+' '+(offset===0?'selected':fan?'':offset===1?'right':'left'));
-  b.type='button';
-  if(tools)b.dataset.tool=id;else b.dataset.quest=id;
-  b.setAttribute('aria-label',(tools?.itemLabel||(tools?'Select tool: ':'Select quest: '))+q.name);
-  b.setAttribute('aria-pressed',String(tools||category==='quests'?i===idx:activityDetails===id));
-  b.tabIndex=fan||i===idx?0:-1;
-  if(tools?.compact){
-    b.textContent=q.name;
-  }else{
-    const im=picture(q.art,'quest-card-art',q.position);
-    im.loading=i===idx?'eager':'lazy';
-    im.fetchPriority=i===idx?'high':'low';
-    const badge=el('span','gwent-guide-badge',q.kind==='Main quest'?'Ⅰ':q.kind==='Side quest'?'Ⅱ':'◇');
-    badge.setAttribute('aria-hidden','true');
-    b.append(im,badge,el('small','',q.dlc?'Free DLC':q.kind),el('strong','',q.name));
+const freeScroll=(isActivity||tools?.compact)&&ids.length>5;
+const offsets=ids.length===1?[0]:ids.length===2?(tools?.portrait?[0,1]:[-1,0]):[-1,0,1];
+function paintCards(center){
+  deck.replaceChildren();
+  for(const offset of offsets){
+    const i=(center+offset+ids.length)%ids.length,id=ids[i],q=catalogue[id];
+    const cardClass=tools?.compact?'velen-activity-category-label':'desk-card gwent-guide-card';
+    const b=el('button','quest-card '+cardClass+' '+(offset===0?'selected':offset===1?'right':'left'));
+    b.type='button';
+    if(tools)b.dataset.tool=id;else b.dataset.quest=id;
+    b.setAttribute('aria-label',(tools?.itemLabel||(tools?'Select tool: ':'Select quest: '))+q.name);
+    b.setAttribute('aria-pressed',String(i===center));
+    b.tabIndex=i===center?0:-1;
+    if(tools?.compact){
+      b.textContent=q.name;
+    }else{
+      const im=picture(q.art,'quest-card-art',q.position);
+      im.loading=i===idx?'eager':'lazy';
+      im.fetchPriority=i===idx?'high':'low';
+      const badge=el('span','gwent-guide-badge',q.kind==='Main quest'?'Ⅰ':q.kind==='Side quest'?'Ⅱ':'◇');
+      badge.setAttribute('aria-hidden','true');
+      b.append(im,badge,el('small','',q.dlc?'Free DLC':q.kind),el('strong','',q.name));
+    }
+    if(isActivity){
+      const completed=questCards[id]?.objectiveIds?.length?trackedQuestProgress(id,questCards[id]).status==='complete':isComplete(id);
+      if(completed)b.append(el('span','activity-completed','✓'));
+      b.setAttribute('aria-label',(i===center?'Open ':'Center ')+q.name+(completed?', completed':''));
+    }
+    b.onclick=()=>{
+      if(performance.now()<swipeClickUntil)return;
+      if(isActivity&&i===center)openActivity(id);
+      else select(id,false,true);
+    };
+    deck.append(b);
   }
-  b.onclick=()=>{if(performance.now()<swipeClickUntil)return;select(id,false,true);};
-  deck.append(b);
 }
+paintCards(idx);
 const footer=el('div','orbit-controls velen-deck-gutter'),count=el('span','',(idx+1)+' / '+ids.length);
 count.setAttribute('aria-live','polite');
 footer.append(count);
 box.append(deck);
-if(fan)return box;
 if(isActivity)box.append(footer);
-if(!tools){const jump=window.createPhoenixDeckJump(ids.map(id=>deckQuests[id].name),idx,index=>select(ids[index],true,true),{selectOnSettle:true});
+if(!tools&&ids.length>1){const jump=window.createPhoenixDeckJump(ids.map(id=>deckQuests[id].name),idx,index=>select(ids[index],true,true),{selectOnSettle:true});
 box.append(jump.frame);}
 if(!isActivity)box.append(footer);
 deck.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();select(e.key==='Home'?ids[0]:e.key==='End'?ids[ids.length-1]:ids[(idx+(e.key==='ArrowLeft'?ids.length-1:1))%ids.length]);(tools?.host?.isConnected?tools.host:screen).querySelector('[data-velen-deck='+category+'] .quest-card.selected')?.focus({preventScroll:true});}};
@@ -129,7 +150,7 @@ deck.onpointerdown=e=>{
   const edge=6;
   const horizontal=e.clientX>=card.left-edge&&e.clientX<=card.right+edge&&
     e.clientY>=card.top-edge&&e.clientY<=card.bottom+edge;
-  start={id:e.pointerId,x:e.clientX,y:e.clientY,horizontal,axis:null,scrollY:viewport().scrollY};
+  start={id:e.pointerId,x:e.clientX,y:e.clientY,horizontal,axis:null,scrollY:viewport().scrollY,stride:Math.max(44,card.width*.55),preview:idx,time:e.timeStamp};
 };
 function move(e){
   if(!start||start.id!==e.pointerId)return;
@@ -139,6 +160,12 @@ function move(e){
     if(e.isTrusted&&e.type==='pointermove')deck.setPointerCapture(e.pointerId);
   }
   if(!start.axis)return;
+  if(freeScroll&&start.axis==='horizontal'){
+    const steps=Math.round(-dx/start.stride);
+    const preview=((idx+steps)%ids.length+ids.length)%ids.length;
+    if(preview!==start.preview){paintCards(preview);count.textContent=(preview+1)+' / '+ids.length;start.preview=preview;}
+    for(const card of deck.children)card.style.translate=(dx+steps*start.stride)+'px 0';
+  }
   swipeClickUntil=performance.now()+400;
   if(start.axis==='vertical'&&e.pointerType==='touch')viewport().scrollTo(0,start.scrollY-dy*.8);
 }
@@ -147,10 +174,19 @@ deck.onpointerup=e=>{
   if(!start||start.id!==e.pointerId)return;
   move(e);
   const direction=start.axis==='horizontal'&&window.PhoenixSwipeBoxModel.swipeDirection(e.clientX-start.x,e.clientY-start.y,!!tools?.portrait);
+  if(freeScroll&&start.axis==='horizontal'){
+    const distance=start.x-e.clientX;
+    const speed=distance/Math.max(16,e.timeStamp-start.time);
+    const steps=Math.round((distance+Math.max(-3*start.stride,Math.min(3*start.stride,speed*160)))/start.stride)||direction||0;
+    start=null;
+    e.preventDefault();
+    select(ids[((idx+steps)%ids.length+ids.length)%ids.length]);
+    return;
+  }
   start=null;
   if(direction){e.preventDefault();select(ids[(idx+direction+ids.length)%ids.length],false,isActivity);}
 };
-deck.onpointercancel=()=>{start=null;};
+deck.onpointercancel=()=>{if(start&&freeScroll){paintCards(idx);count.textContent=(idx+1)+' / '+ids.length;}start=null;};
 deck.ondragstart=e=>e.preventDefault();return box;}
 function selectCard(category,id,focusJump=false,showDetails=false){
   if(!decks[category].includes(id))return;
@@ -160,8 +196,7 @@ function selectCard(category,id,focusJump=false,showDetails=false){
     if(Object.hasOwn(quests,id))state.selected=id;
   }else{
     activitySelected=id;
-    if(showDetails)activityDetails=id;
-    else if(activityDetails!==id)activityDetails=null;
+
   }
   recordDeckView();
   render({y,focus:false});
@@ -243,19 +278,19 @@ function activities(){
   section.classList.add('velen-activities');
   section.id='velen-activities';
   const host=el('div','velen-activity-category-menu velen-activity-category-compact');
-  const catalogue=Object.fromEntries(activityTabs.map(([id,name,art])=>[id,{name,art,kind:'Activity category'}]));
+  const catalogue=Object.fromEntries(visibleTabs.map(([id,name,art])=>[id,{name,art,kind:'Activity category'}]));
   function select(id){
     const y=viewport().scrollY;
     activityTab=id;
-    activitySelected=decks[id][0];
-    activityDetails=null;
+    activitySelected=rememberedCard(id);
     recordDeckView();
     render({y,focus:false});
     if(inputMode==='keyboard')screen.querySelector('[data-velen-deck="categories"] .quest-card.selected')?.focus({preventScroll:true});
   }
+  if(!visibleTabs.length)return section;
   const rail=carousel('categories',activityTab,{catalogue,select,host,compact:true,itemLabel:'Select activity category: ',label:'Choose a Velen activity category'});
   const center=rail.querySelector('.quest-card.selected');
-  center.setAttribute('aria-label','Reset '+catalogue[activityTab].name+' activity deck');
+  center.setAttribute('aria-label',catalogue[activityTab].name+', selected category');
   center.removeAttribute('aria-pressed');
   center.setAttribute('aria-controls','velen-activity-panel');
   host.append(rail);
@@ -264,7 +299,7 @@ function activities(){
   panel.setAttribute('aria-label',catalogue[activityTab].name+' activities');
   if(activitySelected){
     panel.append(carousel(activityTab,activitySelected));
-    if(activityDetails)panel.append(selectedPanel(activityDetails));
+
   }else panel.append(el('p','velen-activity-empty','No Velen cards are available in this category yet.'));
   section.append(host,panel);
   return section;
@@ -697,7 +732,7 @@ function render(options={}){renderedHash=routeModel.sharedHash(location.hash);co
    ['Walkthrough',()=>page.querySelector('.sw-walkthrough,.reading-panel')],
    ['Region Tools',()=>page.querySelector('#velen-region-tools')]
  ]));
-}const heading=screen.querySelector('h1');if(heading)heading.id='velen-heading';window.PhoenixVisuals?.enhance();window.PhoenixSwipeBoxes?.enhance();requestAnimationFrame(()=>{if(view.hidden||serial!==renderSerial)return;if(options.y!==undefined)viewport().scrollTo(0,options.y);else if(r.type==='hub'&&r.id==='nilf'&&Number.isFinite(history.state?.nearbyReturnY))viewport().scrollTo(0,history.state.nearbyReturnY);if(options.focus===true&&heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}});}
+}const heading=screen.querySelector('h1');if(heading)heading.id='velen-heading';window.PhoenixVisuals?.enhance();window.PhoenixSwipeBoxes?.enhance();requestAnimationFrame(()=>{if(view.hidden||serial!==renderSerial)return;if(options.y!==undefined)viewport().scrollTo(0,options.y);else if(r.type==='velen'&&Number.isFinite(history.state?.activityReturnY))viewport().scrollTo(0,history.state.activityReturnY);else if(r.type==='hub'&&r.id==='nilf'&&Number.isFinite(history.state?.nearbyReturnY))viewport().scrollTo(0,history.state.nearbyReturnY);if(options.focus===true&&heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}});}
 document.addEventListener('click',e=>{const a=e.target.closest('#velen a[href^="#velen"]');if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;if(a.matches('.nilf-show-on-map,.nilf-map-seal,.nilf-map-label'))return;e.preventDefault();e.stopPropagation();const href=a.getAttribute('href'),target=routeModel.parse(href),r=route();let extra={};if(a.closest('.nearby-service-rows'))history.replaceState({...history.state,nearbyReturnY:viewport().scrollY},'',location.href);if(target.type==='map'&&r.type!=='map')extra.mapFromVelen=true;if(r.type==='hub'&&target.type==='quest'){extra.hubReturn={id:r.id,y:viewport().scrollY,ui:r.id==='nilf'&&nilfOwned()?nilfUI.capture():undefined};}else if(r.type==='quest'&&target.type==='quest')extra.hubReturn=history.state?.velen?.hubReturn;if(a.dataset.returnHub){const origin=history.state?.velen?.hubReturn;go('#hub/'+(origin?.id||r.id),{restoreY:origin?.y||0,restoreUI:origin?.ui});return;}if(a.dataset.nextObjective)extra.nextObjective=a.dataset.nextObjective;go(href,extra);},true);
 dialog.addEventListener('close',()=>{if(dialog.returnValue==='confirm'&&pending){apply(state,pending);save();render({focus:false,y:viewport().scrollY});status.textContent=legacyUnreadable?legacyGuardText:'Progress updated. Undo is available in the owner hub.';/* QA3 save guard */requestAnimationFrame(()=>screen.querySelector('.completion input')?.focus({preventScroll:true}));}pending=null;});
 addEventListener('phoenix:route-rendered',event=>{if(event.detail.root!=='velen')return;const focus=routeModel.shouldFocus(event.detail.mode,inputMode);if(renderedHash===routeModel.sharedHash(location.hash)){const current=route();if(current.type==='quest'&&quests[current.id])rememberReading(current.id);if(focus){const heading=screen.querySelector('h1');heading.tabIndex=-1;heading.focus({preventScroll:true});}return;}render({focus});});render({focus:false});return {view, mountRegionalTools, regionalProgress, nilfState: () => nilfUI?.state()};

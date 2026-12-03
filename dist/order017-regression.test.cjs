@@ -131,7 +131,7 @@ test('O17 map → quest → map restores the progress filter with the existing m
 
 test('O17 save compatibility: keys unchanged and the temporary filter is never written',()=>{
   const keys=new Set();for(const f of production.filter(f=>f.endsWith('.js')))for(const m of read(f).matchAll(/['"`](phoenix(?:\.[A-Za-z0-9_-]+)+\.?|phoenix-appearance-v1)['"`]/g))keys.add(m[1]);
-  assert.deepEqual([...keys].sort(),['phoenix-appearance-v1','phoenix.character.build-vault.v1','phoenix.guide.resume.v1','phoenix.reading-foldouts.v1','phoenix.region.velen.v1','phoenix.search.history.v1','phoenix.velen.','phoenix.velen.arrival.v1','phoenix.velen.map.progress','phoenix.velen.reading.v1','phoenix.whiteorchard.interaction.v1','phoenix.whiteorchard.pendingWarnings.v1','phoenix.whiteorchard.pilot.v1','phoenix.whiteorchard.warningHistory.v1']);
+  assert.deepEqual([...keys].sort(),['phoenix-appearance-v1','phoenix.character.build-vault.v1','phoenix.guide.resume.v1','phoenix.reading-foldouts.v1','phoenix.region.velen.v1','phoenix.search.history.v1','phoenix.velen.','phoenix.velen.activity-menu.v1','phoenix.velen.arrival.v1','phoenix.velen.map.progress','phoenix.velen.reading.v1','phoenix.whiteorchard.interaction.v1','phoenix.whiteorchard.pendingWarnings.v1','phoenix.whiteorchard.pilot.v1','phoenix.whiteorchard.warningHistory.v1']);
   assert.match(read('app.js'),/filter\(\(\[k\]\)=>k!=='clusterMode'&&k!=='progressFilter'\)/);
   assert.match(read('progression-engine.js'),/schema:1/,'progress schema unchanged');
 });
