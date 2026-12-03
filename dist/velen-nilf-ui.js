@@ -215,6 +215,13 @@ window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionT
           '</select><details><summary>Consequences · Spoilers</summary><p>' + esc(c.outcome) + '</p></details>';
         dialog.querySelector('[data-review-choices]').append(wrapper);
         select = wrapper.querySelector('select');
+        const warning = q.stages.find(stage => stage.choice === key && stage.warning)?.warning;
+        if (warning) {
+          const note = make('p', 'risk-note', warning);
+          note.id = select.id + '-warning';
+          select.before(note);
+          select.setAttribute('aria-describedby', note.id);
+        }
         select.onchange = () => {
           options.choices[key] = select.value;
           preview();
