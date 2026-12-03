@@ -427,3 +427,43 @@ html body #velen #velen-screen :is(.nilf-show-on-map, .nilf-hub-map):focus-visib
 #velen-screen [data-velen-nilf="hub"] + .scroll-r16 .tiles { grid-template-columns: 1fr; }
 #velen-screen [data-velen-nilf="hub"] + .scroll-r16 .art-tile { aspect-ratio: auto; min-height: 70px; }
 #velen-screen [data-velen-nilf="hub"] + .scroll-r16 .small-note { color: #f5ead7; }
+
+/* Velen Region Tools: the selected page package owns both portrait frames. */
+#velen #velen-screen .velen-tools-section[data-portrait-tools] {
+  padding: .65rem 0 1rem;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #a5adaa;
+  box-shadow: none;
+}
+#velen-screen .velen-tools-section[data-portrait-tools]::before,
+#velen-screen .velen-tools-section[data-portrait-tools]::after { display: none !important; }
+#velen-screen [data-portrait-tools] h2 { margin: .4rem 0 .5rem; }
+#velen-screen [data-portrait-tools] .desk-carousel {
+  background: none; border: 0; box-shadow: none; padding-inline: 0;
+}
+#velen-screen [data-portrait-tools] .desk-carousel::before { display:none; }
+#velen-screen [data-portrait-package] .quest-card.gwent-guide-card {
+  isolation: isolate; border: 0; box-shadow: 0 4px 10px #10151699;
+  background: #182224; overflow: visible;
+}
+#velen-screen [data-portrait-package] .quest-card.gwent-guide-card::before {
+  content: ''; position: absolute; inset: 0; display: block;
+  box-sizing: border-box; pointer-events: none; z-index: 6;
+  border: clamp(21px, 6.3vw, 34px) solid transparent;
+  border-image: var(--portrait-frame) 22% 27% stretch;
+  background: none; border-radius: 0; box-shadow: none;
+}
+#velen-screen [data-portrait-tools] .quest-card::after,
+#velen-screen [data-portrait-tools] .quest-card :is(small,.gwent-guide-badge) { display: none; }
+#velen-screen [data-portrait-tools] .quest-card .quest-card-art {
+  position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(76% - 3px);
+  object-fit: cover;
+}
+#velen-screen [data-portrait-tools] .quest-card strong {
+  position: absolute; inset: 76% 3px 3px; width:auto; min-height:0;
+  display:grid; place-content:center; padding: 3px 12px; margin:0;
+  line-height:1.1; background:#182224; color:#fff3da;
+  border:0; border-top:1px solid #b4b9b4; box-shadow:none;
+}
+#velen-screen [data-portrait-tools] .regional-search-bar input {color:white;}

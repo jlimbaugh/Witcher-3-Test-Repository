@@ -356,7 +356,7 @@
    }
    const toolsMenu=a.section.querySelector('.velen-tools-section');
    const search=toolsMenu?.querySelector('.regional-search-bar');
-   if(search){
+   if(search && !toolsMenu.hasAttribute('data-portrait-tools')){
     const container=toolsMenu.closest('[data-regional-tools]')||toolsMenu;
     container.before(search);
    }

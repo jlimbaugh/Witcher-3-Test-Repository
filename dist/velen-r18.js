@@ -72,6 +72,13 @@ function header(title,sub,art='velen-landscape-r18.webp'){const n=el('header','s
 function carousel(category,selectedId,tools=null){
 const box=el('section','quest-selector desk-carousel');
 box.dataset.velenDeck=category;
+if(!tools?.compact && (!tools || tools.portrait || category==='nearby')){
+  const active=route();
+  const owner=active.type==='velen'?deckSelected:active.id;
+  const variant=questAssetPackages.get(owner)||'01';
+  box.dataset.portraitPackage=variant;
+  box.style.setProperty('--portrait-frame','url("visual-art/portrait-frames/portrait-'+variant+'.webp")');
+}
 box.setAttribute('aria-label',tools?.label||(tools?'Choose a regional tool':category==='quests'?'Choose a Velen quest':'Choose a Velen activity'));
 const catalogue=tools?.catalogue||deckQuests;
 const ids=tools?Object.keys(catalogue):decks[category],idx=ids.indexOf(selectedId),deck=el('div','deck');
@@ -82,7 +89,7 @@ if(fan){
   box.classList.remove('quest-selector');
   box.classList.add('velen-activity-fan');
 }
-const offsets=fan?ids.map((_,i)=>i-idx):(ids.length===1?[0]:ids.length===2?[-1,0]:[-1,0,1]);
+const offsets=tools?.portrait&&ids.length===2?[0,1]:fan?ids.map((_,i)=>i-idx):(ids.length===1?[0]:ids.length===2?[-1,0]:[-1,0,1]);
 for(const offset of offsets){
   const i=(idx+offset+ids.length)%ids.length,id=ids[i],q=catalogue[id];
   const cardClass=tools?.compact?'velen-activity-category-label':'desk-card gwent-guide-card';
@@ -128,7 +135,7 @@ function move(e){
   if(!start||start.id!==e.pointerId)return;
   const dx=e.clientX-start.x,dy=e.clientY-start.y;
   if(!start.axis&&Math.max(Math.abs(dx),Math.abs(dy))>=8){
-    start.axis=start.horizontal&&Math.abs(dx)>Math.abs(dy)*1.3?'horizontal':'vertical';
+    start.axis=start.horizontal&&Math.abs(dx)>Math.abs(dy)*(tools?.portrait?1:1.3)?'horizontal':'vertical';
     if(e.isTrusted&&e.type==='pointermove')deck.setPointerCapture(e.pointerId);
   }
   if(!start.axis)return;
@@ -139,7 +146,7 @@ deck.onpointermove=move;
 deck.onpointerup=e=>{
   if(!start||start.id!==e.pointerId)return;
   move(e);
-  const direction=start.axis==='horizontal'&&window.PhoenixSwipeBoxModel.swipeDirection(e.clientX-start.x,e.clientY-start.y,false);
+  const direction=start.axis==='horizontal'&&window.PhoenixSwipeBoxModel.swipeDirection(e.clientX-start.x,e.clientY-start.y,!!tools?.portrait);
   start=null;
   if(direction){e.preventDefault();select(ids[(idx+direction+ids.length)%ids.length],false,isActivity);}
 };
@@ -426,11 +433,17 @@ function regionTools(context){
     merchants:{name:'Merchants & Services',art:'gwent-r15/gabor.webp',kind:'Regional tool'},
     search:{name:'Search',art:'navigation-art-v26/regional-search-lighthouse.webp',kind:'Guide tool'}
   };
+  const portrait=!context;
+  if(portrait){
+    tools.dataset.portraitTools='';
+    delete catalogue.search;
+
+  }
   const host=el('div','velen-tools-menu');
   function select(key,remember=true){
     const item=catalogue[key];
     if(remember)history.replaceState({...history.state,regionalTool:key},'',location.href);
-    const deck=carousel('tools',key,{catalogue,select,host});
+    const deck=carousel('tools',key,{catalogue,select,host,portrait});
     const button=deck.querySelector('.quest-card.selected');
     button.removeAttribute('aria-pressed');
     button.setAttribute('aria-label','Open '+item.name);

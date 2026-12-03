@@ -11,6 +11,15 @@ With no argument, it checks all assigned packages. Include the command in
 the Sites preparation steps. Verify the computed artwork URLs on the hub
 and every walkthrough step, and review rendering in iPhone Safari.
 
+## Guide-wide asset placement standard
+
+Place labels and decorative artwork directly on the approved parchment or scene.
+Use transparent space around the artwork so the underlying surface stays visible
+through openings and along the edges. Use the approved guide typography for live
+text. Resolve legibility through type size, ink color, placement, or the asset
+itself. Review each asset at its displayed size on its actual background in
+iPhone Safari. A visible backing rectangle around a label or ornament fails review.
+
 ## Bloody Baron Package 02 lock
 
 The owner locked private v108 on December 2, 2026 (America/Chicago).
@@ -122,3 +131,18 @@ and check states where present. Verify that objective changes, completion,
 Resume and Show on Map retain the right quest and step. Record each
 failure with the build, route, device, screenshot and reproduction steps.
 Correct and retest findings before beginning a batch of five quests.
+
+## Locked portrait card frames
+
+Approved for the six-package test build. Transparent WebP exports live in `dist/visual-art/portrait-frames/`. Each file is one complete perimeter with open artwork and title areas. Render with sliced corners and stretch the rail segments. The page package selects one frame for the deck. Card selection does not change it.
+
+| Package | Quest | Export | Corner motif |
+| --- | --- | --- | --- |
+| 01 | The Nilfgaardian Connection | portrait-01.webp | Ivy and curled stems |
+| 02 | Bloody Baron | portrait-02.webp | Layered armor chevrons |
+| 03 | Hunting a Witch | portrait-03.webp | Hawthorn and berries |
+| 04 | Wandering in the Dark | portrait-04.webp | Stepped diamond plates |
+| 05 | Magic Lamp | portrait-05.webp | Folded ribbon and fern |
+| 06 | Ladies of the Wood | portrait-06.webp | Open thorn branches |
+
+The Velen console follows its selected quest package, defaulting to 01 for an unassigned quest. Region Tools uses Area Map and Merchants & Services with guide search beneath the deck. Tap a neighbor to center it, tap the centered card to open it, and use the stronger direction for drags beginning on the center card. Vertical drags in the gutters scroll the page.
