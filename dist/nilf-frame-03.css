@@ -1,0 +1,33 @@
+/* Representative pair 01: independently cropped rails and centered bottom flourish. */
+#velen-screen > :is([data-velen-nilf="hub"], [data-velen-nilf="walk"]) > :is(.quest-hub-paper, .reading-panel) {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+#velen-screen > :is([data-velen-nilf="hub"], [data-velen-nilf="walk"]) > :is(.quest-hub-paper, .reading-panel)::before,
+#velen-screen > :is([data-velen-nilf="hub"], [data-velen-nilf="walk"]) > :is(.quest-hub-paper, .reading-panel)::after {
+  inset: 0 -19px -20px;
+  display: block !important;
+  width: auto;
+  height: auto;
+  margin: 0;
+  opacity: 1;
+  z-index: 1;
+  transform: none;
+  position: absolute;
+  content: "";
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+
+#velen-screen > :is([data-velen-nilf="hub"], [data-velen-nilf="walk"]) > :is(.quest-hub-paper, .reading-panel)::before {
+  background-image: url("visual-art/nilf-framing-review/rail-01-left.webp"), url("visual-art/nilf-framing-review/flourish-01.webp");
+  background-position: left 18%, center calc(100% - 4px);
+  background-size: 15px auto, min(44%, 156px) auto;
+}
+
+#velen-screen > :is([data-velen-nilf="hub"], [data-velen-nilf="walk"]) > :is(.quest-hub-paper, .reading-panel)::after {
+  background-image: url("visual-art/nilf-framing-review/rail-01-right.webp");
+  background-position: right 64%;
+  background-size: 15px auto;
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nilf v100 frame sample</title>
+<style>
+@font-face { font-family:Fell; src:url(im-fell-english-latin-400-normal.woff2) }
+* { box-sizing:border-box }
+body { margin:0; color:#221b13; background:#292d30; font:18px/1.35 Fell, Georgia, serif }
+#velen-screen { margin:0 12px }
+h1 { margin:12px 0 0; padding:10px 14px; color:#faefdc; font:normal 22px Fell,Georgia,serif; background:#171e22; border:1px solid #6d7779; border-radius:4px }
+article { color:#2a211b; border:42px solid transparent; border-inline-width:24px; border-image:url(curled-vellum-r16.webp) 155 100 150 100 fill / 42px 24px 42px 24px / 0 stretch }
+h2 { margin:0 0 .35em; font-weight:400 }
+p { margin:0 0 14px }
+.eyebrow { font-size:12px; letter-spacing:.09em; text-transform:uppercase }
+.sample-action { display:grid; place-items:center; min-height:56px; color:#f2ead9; position:relative; isolation:isolate; text-align:center; padding:7px 22px; margin:12px 0; }
+.sample-action::before { content:""; position:absolute; inset:0; z-index:-1; border-inline:28px solid transparent; border-image:url(visual-art/standard-text/set-01/02.webp) 0 170 fill stretch; clip-path:inset(0 round 16px) }
+.sw-for-with-map { display:flex; flex-wrap:wrap; gap:8px 14px }
+.sw-for-with-map > div { flex:1 1 9rem; min-width:0 }
+.sample-objective { border-inline-start:3px solid #7e8275; background:#fbecd3a3; padding:10px 12px; margin:14px 0 }
+</style>
+<link rel="stylesheet" href="nilf-integrated.css?v=nilf-newly-forged-1">
+<div id="velen-screen"><section data-velen-nilf="hub"><header class="quest-hub-briefing"><h1>The Nilfgaardian Connection</h1></header><article class="quest-hub-paper">
+<h2>Quest hub</h2><p>Follow the imperial agent’s trail through a country broken by war.</p><div class="sample-action">Quest cards</div><div class="nilf-ink-progress"><div class="nilf-ink-progress-heading"><span>Quest Progress</span><span>2/8 completed</span></div><span class="nilf-ink-progress-rule"><i style="width:25%"></i></span><span class="nilf-ink-progress-next">Next: Find the agent called Hendrik.</span></div>
+</article></section></div>
+<script>
+if(location.search==='?walk'){
+const host=document.querySelector('[data-velen-nilf]');host.dataset.velenNilf='walk';host.querySelector('header').className='page-heading';const panel=host.querySelector('article');panel.className='reading-panel';panel.innerHTML='<section class="sw-walkthrough stage-content"><p class="eyebrow">Walkthrough · Step 3</p><h2>The Inn</h2><div class="sample-objective sw-for-with-map"><div><p class="eyebrow">Selected objective</p>Ask about the agent called Hendrik.</div><a class="nilf-show-on-map" href="#map">Show on Map</a></div></section>';
+}
+</script>
+</html>

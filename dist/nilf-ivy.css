@@ -1,0 +1,49 @@
+/* Compact exterior frame for the Nilf hub and walkthrough parchment. */
+#velen-screen > :is([data-velen-nilf="hub"], [data-velen-nilf="walk"]) > :is(.quest-hub-paper, .reading-panel) {
+  --ivy-end-height: clamp(28px, 8vw, 46px);
+  --paper-border-inline: 40px;
+  --paper-border-block: 40px;
+  --ivy-block-gap: 2px;
+  --ivy-inline-gap: 1px;
+  --ivy-rail-outset: calc(var(--paper-border-inline) + var(--ivy-rail-width) + var(--ivy-inline-gap));
+  --ivy-rail-width: clamp(8px, 2.5vw, 13px);
+  position: relative;
+  overflow: visible;
+  margin-block: calc(var(--ivy-end-height) + var(--ivy-block-gap) + 6px);
+  margin-inline: calc(var(--ivy-rail-width) + var(--ivy-inline-gap));
+  outline: none;
+  filter: none;
+}
+
+#velen-screen > :is([data-velen-nilf="hub"], [data-velen-nilf="walk"]) > :is(.quest-hub-paper, .reading-panel)::before,
+#velen-screen > :is([data-velen-nilf="hub"], [data-velen-nilf="walk"]) > :is(.quest-hub-paper, .reading-panel)::after {
+  content: "";
+  position: absolute;
+  display: block !important;
+  width: auto;
+  height: auto;
+  margin: 0;
+  opacity: 1;
+  z-index: 1;
+  transform: none;
+  pointer-events: none;
+}
+
+#velen-screen > :is([data-velen-nilf="hub"], [data-velen-nilf="walk"]) > :is(.quest-hub-paper, .reading-panel)::before {
+  inset: calc(-1 * (var(--paper-border-block) + var(--ivy-block-gap))) calc(-1 * var(--ivy-rail-outset));
+  background: url("visual-art/nilf-ivy/rail.webp") left top / var(--ivy-rail-width) auto repeat-y,
+              url("visual-art/nilf-ivy/rail-right.webp") right top / var(--ivy-rail-width) auto repeat-y;
+}
+
+#velen-screen > :is([data-velen-nilf="hub"], [data-velen-nilf="walk"]) > :is(.quest-hub-paper, .reading-panel)::after {
+  inset: calc(-1 * (var(--paper-border-block) + var(--ivy-block-gap) + var(--ivy-end-height))) calc(-1 * var(--ivy-rail-outset));
+  background: url("visual-art/nilf-ivy/crown.webp") center top / 100% var(--ivy-end-height) no-repeat,
+              url("visual-art/nilf-ivy/footer.webp") center bottom / 100% var(--ivy-end-height) no-repeat;
+}
+
+@media (max-width: 600px) {
+  #velen-screen > :is([data-velen-nilf="hub"], [data-velen-nilf="walk"]) > :is(.quest-hub-paper, .reading-panel) {
+    --paper-border-inline: 22px;
+    --paper-border-block: 36px;
+  }
+}

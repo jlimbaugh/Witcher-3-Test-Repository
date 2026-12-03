@@ -297,6 +297,8 @@
     const [requested,suffix,taskSuffix,focusSuffix]=parseHash();
     const target=views.find(v=>v.id===requested)||document.getElementById('not-found');
     views.forEach(v=>{v.hidden=v!==target;});currentRoot=target.id;
+    const guideQuests=document.querySelector('.guide-bar [data-guide-quests]');
+    if(guideQuests)guideQuests.setAttribute('href',currentRoot==='velen'?'#velen':'#whiteorchard-tree');
     document.querySelectorAll('.guide-bar nav a').forEach(a=>{
       const on=a.hash===(currentRoot==='home'?'#home':currentRoot==='whiteorchard-tree'||currentRoot.startsWith('quest-')||currentRoot.startsWith('walkthrough-')?'#whiteorchard-tree':'#regions');
       if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');

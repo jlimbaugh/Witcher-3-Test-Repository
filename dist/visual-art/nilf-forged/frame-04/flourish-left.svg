@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 96" width="40" height="96"><defs>
+<pattern id="steel" width="11" height="9" patternUnits="userSpaceOnUse">
+  <rect width="11" height="9" fill="#3d474f"/>
+  <path d="M1 1h2M6 3h3M2 7h4M9 8h1" stroke="#68727a" opacity=".55"/>
+  <path d="M4 4h2M8 6h2M0 8h2" stroke="#242e36" opacity=".8"/>
+</pattern>
+<pattern id="silver" width="9" height="5" patternUnits="userSpaceOnUse">
+  <rect width="9" height="5" fill="#a3a6a6"/>
+  <path d="M0 .5h9M1 2.5h6M4 4.5h5" stroke="#c5c6c2" stroke-width=".42" opacity=".6"/>
+  <path d="M2 1.5h6M0 3.5h8" stroke="#747b80" stroke-width=".48" opacity=".6"/>
+</pattern></defs>
+<path d="M7 4C31 15 30 39 18 48C4 59 10 75 22 72C32 69 30 58 23 58C29 55 36 59 36 67C34 83 15 87 6 73C-2 62 5 49 14 40C24 30 21 16 7 4Z" fill="url(#silver)" stroke="#455059" stroke-width="2"/>
+<path d="M16 43Q15 24 34 17Q34 36 16 43ZM9 65Q5 80 18 92Q22 75 9 65Z" fill="url(#silver)" stroke="#455059" stroke-width="2"/>
+<path d="M9 9Q30 25 17 45Q7 56 10 65M19 38L31 22" fill="none" stroke="#ced0cb" opacity=".45"/>
+</svg>

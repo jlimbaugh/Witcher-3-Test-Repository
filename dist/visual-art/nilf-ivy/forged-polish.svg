@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="forged-polish" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="
+      0 0 0 0 0
+      0 0 0 0 0
+      0 0 0 0 0
+      .2126 .7152 .0722 0 0"/>
+    <feGaussianBlur stdDeviation=".65"/>
+    <feSpecularLighting surfaceScale="4" specularConstant=".34" specularExponent="23" lighting-color="#cbdfff">
+      <feDistantLight azimuth="235" elevation="45"/>
+    </feSpecularLighting>
+    <feComposite in2="SourceAlpha" operator="in" result="reflection"/>
+    <feBlend in="SourceGraphic" in2="reflection" mode="screen" result="polished"/>
+    <feComposite in="polished" in2="SourceAlpha" operator="in"/>
+  </filter>
+</svg>

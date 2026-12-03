@@ -171,8 +171,7 @@
   align-items: stretch !important;
 }
 @media (min-width: 600px) {
-  #velen[data-velen-view="velen"] .home-selected-actions,
-  #velen .console-continue {
+  #velen[data-velen-view="velen"] .home-selected-actions {
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
   }
 }

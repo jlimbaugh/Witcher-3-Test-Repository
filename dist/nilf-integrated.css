@@ -1,0 +1,288 @@
+/* Set 06 parchment frame for approved Velen quest layouts. */
+#velen-screen > :is([data-velen-nilf], [data-velen-template]) > :is(.quest-hub-paper, .reading-panel) {
+  --ivy-rail-width: clamp(11px, 3.15vw, 16px);
+  --ivy-inline-inset: -9px;
+  --ivy-block-inset: 5px;
+  --ivy-crown-height: clamp(58px, 16vw, 92px);
+  --ivy-footer-height: clamp(62px, 17.2vw, 99px);
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  margin-block: 12px;
+  margin-inline: 0;
+  padding-inline: calc(var(--ivy-inline-inset) + clamp(8px, 2.5vw, 13px) + 10px) !important;
+  padding-block-start: calc(var(--ivy-crown-height) + 7px) !important;
+  padding-block-end: calc(var(--ivy-footer-height) + 7px) !important;
+  outline: none;
+  filter: none;
+}
+/* On phones, paint the parchment into the outer gutters without moving the ink or frame. */
+@media (max-width: 600px) {
+  #velen-screen > :is([data-velen-nilf], [data-velen-template]) > :is(.quest-hub-paper, .reading-panel) {
+    border-image-outset: 0 18px !important;
+  }
+}
+
+#velen-screen > :is([data-velen-nilf], [data-velen-template]) > :is(.quest-hub-paper, .reading-panel)::before,
+#velen-screen > :is([data-velen-nilf], [data-velen-template]) > :is(.quest-hub-paper, .reading-panel)::after {
+  content: "";
+  position: absolute;
+  display: block !important;
+  width: auto;
+  height: auto;
+  margin: 0;
+  opacity: 1;
+  z-index: -1;
+  transform: none;
+  pointer-events: none;
+}
+#velen-screen > :is([data-velen-nilf], [data-velen-template]) > :is(.quest-hub-paper, .reading-panel)::before {
+  /* Start the rails inside the solid corner plates. */
+  inset: calc(var(--ivy-crown-height) * .74 - var(--ivy-block-inset)) var(--ivy-inline-inset)
+         calc(var(--ivy-footer-height) * .74 - var(--ivy-block-inset));
+  filter: none;
+  background: var(--quest-frame-rail-left, url("visual-art/nilf-ivy/set-06-scrollwork-06-left.webp")) left top / var(--ivy-rail-width) auto repeat-y,
+              var(--quest-frame-rail-right, url("visual-art/nilf-ivy/set-06-scrollwork-06-right.webp")) right top / var(--ivy-rail-width) auto repeat-y;
+}
+#velen-screen > :is([data-velen-nilf], [data-velen-template]) > :is(.quest-hub-paper, .reading-panel)::after {
+  inset: calc(-1 * var(--ivy-block-inset)) calc(var(--ivy-inline-inset) - min(2.25%, 18px));
+  /* The locked Set 06 WebPs contain the finished steel and transparency. */
+  filter: none;
+  background: var(--quest-frame-crown, url("visual-art/nilf-ivy/set-06-crown.webp")) center top / 100% var(--ivy-crown-height) no-repeat,
+              var(--quest-frame-foot, url("visual-art/nilf-ivy/set-06-footer.webp")) center bottom / 100% var(--ivy-footer-height) no-repeat;
+}
+
+#velen-screen > :is([data-velen-nilf], [data-velen-template]) :is(.quest-hub-briefing, .page-heading) h1,
+#velen-screen > :is([data-velen-nilf], [data-velen-template]) :is(.sw-reading, .stage-content) h2 {
+  font-family: Fell, Georgia, serif !important;
+  font-weight: 400 !important;
+  font-variant: normal;
+  text-transform: none !important;
+  letter-spacing: -.018em !important;
+  line-height: 1.12 !important;
+}
+#velen-screen > :is([data-velen-nilf], [data-velen-template]) :is(.quest-hub-briefing, .page-heading) h1 {
+  font-size: clamp(1.65rem, 5.75vw, 2.35rem) !important;
+  text-wrap: balance;
+}
+
+#velen-screen :is([data-velen-nilf], [data-velen-template]) :is(input[data-velen-check], .sw-check-mark) {
+  border: 0;
+  border-radius: 2px;
+  box-shadow: none;
+  background: var(--quest-objective-open, url("visual-art/nilf-integrated/objective-open.webp")) center / 100% 100% no-repeat;
+}
+#velen-screen :is([data-velen-nilf], [data-velen-template]) :is(input[data-velen-check]:checked, .sw-check input:checked + .sw-check-mark) {
+  background: var(--quest-objective-done, url("visual-art/nilf-integrated/objective-done.webp")) center / 100% 100% no-repeat;
+}
+#velen-screen :is([data-velen-nilf], [data-velen-template]) .sw-check input:checked + .sw-check-mark::before { content: none; }
+#velen-screen :is([data-velen-nilf], [data-velen-template]) .sw-check input:disabled + .sw-check-mark { opacity: .55; }
+@media (forced-colors: active) {
+  #velen-screen :is([data-velen-nilf], [data-velen-template]) input[data-velen-check] { appearance: auto; }
+  #velen-screen :is([data-velen-nilf], [data-velen-template]) .sw-check-mark { border: 2px solid ButtonText; background: Canvas; }
+  #velen-screen :is([data-velen-nilf], [data-velen-template]) .sw-check input:checked + .sw-check-mark::before { content: "✓"; color: CanvasText; }
+}
+#velen-screen :is([data-velen-nilf], [data-velen-template]) :is(.sw-warning-panel h3, .stage-content .risk-note)::before {
+  content: "";
+  display: inline-block;
+  width: 1.6em;
+  height: 1.35em;
+  vertical-align: middle;
+  margin-inline-end: .4em;
+  background: var(--quest-warning-stamp, url("visual-art/nilf-integrated/quest-risk.webp")) center / contain no-repeat;
+}
+/* Show only the risk stamp in row 02 of the approved artwork sheet. */
+#velen-screen [data-quest-asset-package="02"] :is(.sw-warning-panel h3, .stage-content .risk-note)::before {
+  width: 1.4em;
+  height: 1.3em;
+  background-size: 495% 813%;
+  background-position: 29.74% 36.75%;
+  clip-path: polygon(4% 40%, 11% 22%, 22% 11%, 41% 4%, 54% 1%, 74% 11%,
+    88% 19%, 96% 37%, 99% 53%, 89% 75%, 85% 88%, 70% 98%, 48% 96%,
+    31% 99%, 14% 89%, 9% 75%, 1% 60%);
+}
+#velen-screen :is([data-velen-nilf], [data-velen-template]) .sw-reading .sw-ornament { display: none; }
+
+#velen-screen :is([data-velen-nilf], [data-velen-template]) .nilf-ink-progress {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  text-align: start;
+}
+#velen-screen :is([data-velen-nilf], [data-velen-template]) .nilf-ink-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+}
+#velen-screen :is([data-velen-nilf], [data-velen-template]) .nilf-ink-progress-rule {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: #75604780;
+  border: 0;
+  border-radius: 1px;
+  overflow: hidden;
+}
+#velen-screen :is([data-velen-nilf], [data-velen-template]) .nilf-ink-progress-rule i {
+  display: block;
+  height: 100%;
+  background: #2e2822;
+}
+#velen-screen :is([data-velen-nilf], [data-velen-template]) .nilf-ink-progress-next {
+  font-size: .9em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+#velen-screen :is([data-velen-nilf], [data-velen-template]) .nilf-progress-status { display: block; margin-top: 3px; }
+
+/* Approved inline Show on Map 01: fine silver bevel, shaded sketch, live label. */
+html body #velen #velen-screen :is(.nilf-show-on-map, .nilf-hub-map) {
+  display: inline-flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+  min-height: 48px !important;
+  border: 2px solid #9ba8ac !important;
+  position: relative;
+  border-radius: 15px;
+  background: linear-gradient(#152124b3, #182124c2), url("velen-route-map-art.svg") center / cover !important;
+  color: #fff4de;
+  text-shadow: 0 1px 3px #000;
+  padding: 8px 16px !important;
+  box-shadow: inset 0 0 6px #111, 0 2px 4px #161a1866;
+  isolation: isolate;
+}
+html body #velen #velen-screen :is(.nilf-show-on-map, .nilf-hub-map)::before {
+  content: "" !important;
+  position: static;
+  display: block;
+  flex: 0 0 1.4em;
+  width: 1.4em;
+  height: 1.4em;
+  border: 0;
+  border-image: none;
+  clip-path: none;
+  background: url("visual-art/nilf-integrated/map-pin-01.webp") center / contain no-repeat !important;
+}
+html body #velen #velen-screen :is(.nilf-show-on-map, .nilf-hub-map)::after {
+  content: "" !important;
+  position: absolute;
+  inset: -2px;
+  z-index: 2;
+  border: 12px solid transparent;
+  border-image: url("visual-art/nilf-integrated/map-bevel-01.webp") 35 stretch;
+  clip-path: inset(0 round 12px);
+  background: none;
+  pointer-events: none;
+}
+html body #velen #velen-screen :is(.nilf-show-on-map, .nilf-hub-map):focus-visible {
+  outline: 3px solid #334c55;
+  outline-offset: 3px;
+}
+
+#velen-screen :is([data-velen-nilf="walk"], [data-velen-template="walk"]) .sw-walkthrough .nilf-show-on-map {
+  margin-inline-start: 0;
+  text-decoration: none;
+}
+
+@media (max-width: 480px) {
+  #velen-screen :is([data-velen-nilf="walk"], [data-velen-template="walk"]) .sw-for-with-map {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #velen-screen :is([data-velen-nilf="walk"], [data-velen-template="walk"]) .sw-for-with-map > .nilf-show-on-map {
+    box-sizing: border-box;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+#velen-screen :is([data-velen-nilf], [data-velen-template]) :is(.quest-hub-paper, .reading-panel) details.velen-quest-progress > summary {
+  min-height: 74px !important;
+}
+#velen-screen :is([data-velen-nilf], [data-velen-template]) :is(.quest-hub-paper, .reading-panel) details.velen-quest-progress > summary::before {
+  height: 100%;
+}
+
+/* Frame 02 carries wider, inward-set corner plates and narrower rail cores. */
+#velen-screen > [data-quest-asset-package="02"] > :is(.quest-hub-paper, .reading-panel) {
+  --ivy-rail-width: clamp(20px, 5vw, 34px);
+  padding-inline: calc(var(--ivy-inline-inset) + var(--ivy-rail-width) + 4px) !important;
+}
+#velen-screen > [data-quest-asset-package="02"] > :is(.quest-hub-paper, .reading-panel)::after {
+  inset-inline: var(--ivy-inline-inset);
+}
+
+/* Give the raised Frame 05 ends more height while tightening the reading area. */
+#velen-screen > [data-quest-asset-package="05"] > :is(.quest-hub-paper, .reading-panel) {
+  --ivy-crown-height: clamp(69px, 18vw, 108px);
+  --ivy-footer-height: clamp(72px, 19vw, 112px);
+  padding-block-start: calc(var(--ivy-crown-height) - 8px) !important;
+  padding-block-end: calc(var(--ivy-footer-height) - 9px) !important;
+}
+#velen-screen > [data-quest-asset-package="05"] .sw-selector .sw-wolf-wrap.scroll-wolf-cue {
+  margin-block-start: 38px;
+}
+
+/* Trim the inset to the metal silhouette and compress the frame bands by 15%. */
+#velen #velen-screen :is([data-quest-asset-package], [data-nilf-action-frame]) .home-action-tile:has(img) {
+  --quest-action-silhouette: polygon(8% 7%, 92% 7%, 97% 19%, 98% 39%, 99% 50%,
+    98% 61%, 97% 81%, 92% 93%, 8% 93%, 3% 81%, 2% 61%, 1% 50%, 2% 39%, 3% 19%);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding-inline: clamp(20px, 6vw, 32px) !important;
+}
+#velen #velen-screen :is([data-quest-asset-package], [data-nilf-action-frame]) .home-action-tile:has(img) > img,
+#velen #velen-screen :is([data-quest-asset-package], [data-nilf-action-frame]) .home-action-tile:has(img)::after {
+  clip-path: var(--quest-action-silhouette);
+}
+#velen #velen-screen :is([data-quest-asset-package], [data-nilf-action-frame]) .home-action-tile:has(img) > img {
+  filter: brightness(1.12);
+}
+#velen #velen-screen :is([data-quest-asset-package], [data-nilf-action-frame]) .home-action-tile:has(img)::after {
+  background: linear-gradient(0deg, rgb(8 20 22 / 32%), rgb(8 20 22 / 48%) 48%, rgb(8 20 22 / 20%));
+}
+#velen #velen-screen :is([data-quest-asset-package], [data-nilf-action-frame]) .home-action-tile:has(img)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid transparent;
+  border-image: var(--quest-illustrated-frame) 14% 30% / 11.9% 25.5% stretch;
+  background: none;
+  filter: drop-shadow(0 2px 2px #161a1866);
+  pointer-events: none;
+}
+
+/* Match the B05 inset to its openwork metal silhouette. */
+#velen #velen-screen [data-quest-asset-package="05"] .home-action-tile:has(img) {
+  --quest-action-silhouette: polygon(5% 42%, 10% 28%, 18% 10%, 47% 10%, 51% 15%,
+    55% 10%, 82% 10%, 90% 28%, 96% 46%, 90% 65%, 83% 81%,
+    55% 81%, 51% 73%, 47% 81%, 19% 81%, 10% 68%, 5% 53%);
+}
+#velen #velen-screen [data-nilf-action-frame] .home-action-tile:has(img) {
+  --quest-action-silhouette: polygon(10% 46%, 15% 30%, 23% 14%, 86% 14%,
+    91% 28%, 92% 40%, 90% 49%, 92% 59%, 91% 72%, 86% 84%,
+    21% 84%, 15% 71%, 10% 56%);
+}
+#velen #velen-screen [data-quest-asset-package="06"] .home-action-tile:has(img) {
+  --quest-action-silhouette: polygon(6% 49%, 9% 28%, 16% 13%, 45% 13%,
+    50% 18%, 55% 13%, 83% 13%, 91% 26%, 92% 39%, 90% 63%,
+    92% 73%, 84% 86%, 55% 86%, 50% 77%, 45% 86%, 12% 86%, 5% 71%);
+}
+#velen #velen-screen :is([data-quest-asset-package="05"], [data-quest-asset-package="06"], [data-nilf-action-frame]) .home-action-tile:has(img)::before {
+  border: 0;
+  border-image: none;
+  background: var(--quest-illustrated-frame) center / 100% 100% no-repeat;
+  filter: none;
+}
+
+
+/* Reserve clear parchment between the Resume action and the bottom curl. */
+#velen #velen-screen .console-continue:is([data-quest-asset-package], [data-nilf-action-frame]) {
+  padding-block-end: 18px !important;
+}

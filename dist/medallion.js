@@ -65,7 +65,7 @@ window.createPhoenixMedallion=function(opts={}){
  navToggle.onclick=()=>{if(fanOpen)closeFan();else openFan(true);};
  historyToggle.onclick=()=>historyBox.hidden?showHistory():closeHistory(true);
  (opts.navigationCards||[['Home','#home','white-orchard-scene.webp'],['Quests','#whiteorchard-tree','gwent-r15/ivo.webp'],['Regions','#regions','gwent-r15/cavalry.webp'],['Main Map','#whiteorchard-map','white-orchard-scene.webp']]).forEach(([label,hash,art],i)=>{const b=make('button',null,'medallion-card');b.type='button';b.setAttribute('aria-label',label);const image=make('img');image.src=art;image.alt='';b.append(image,make('small','0'+(i+1)),make('span',label));b.onclick=()=>{closeFan();opts.onNavigate?.(hash);};fan.append(b);});
- if(opts.decorateNavigation)navigationUI=opts.decorateNavigation({root,fan,open:()=>openFan(true),close:()=>closeFan(),showHistory,historyToggle,acknowledgeWarnings:acknowledgeWarning,navigate:opts.onNavigate});
+ if(opts.decorateNavigation)navigationUI=opts.decorateNavigation({root,fan,open:()=>openFan(true),close:()=>closeFan(),showHistory,historyToggle,getHistory:snapshot,acknowledgeWarnings:acknowledgeWarning,navigate:opts.onNavigate});
  const outside=e=>{if(!root.contains(e.target)){if(fanOpen)closeFan();closeHistory();}};
  const key=e=>{if(e.key==='Escape'){if(!historyBox.hidden)closeHistory(true);else if(fanOpen){closeFan();(navToggle.hidden?core:navToggle).focus();}}};
  document.addEventListener('click',outside);document.addEventListener('keydown',key);

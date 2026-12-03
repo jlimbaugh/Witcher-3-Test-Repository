@@ -200,6 +200,12 @@
    let selected=selectFor({stage,remembered:remembered(a.key),primary:a.lay.primary,ownerOf:a.lay.ownerOf});
    const sel=a.lay.primary.find(o=>o.id===selected);
    const mem=memory.get(a.key)||{};if(mem.objective!==selected)remember(a.key,selected);
+   if(a.region==='Velen'){
+    const variants=['01','02','03','04','05','06'];
+    const questId=a.sourceId;
+    const slot=Array.from(questId).reduce((hash,character)=>(hash*31+character.charCodeAt(0))>>>0,0)%variants.length;
+    a.section.dataset.standardTextFrame=questId==='nilf'?'02':variants[slot];
+   }
    const root_=make('section','sw-walkthrough');root_.dataset.swKey=a.key;root_.dataset.swSelected=selected;
    // selector
    const selector=make('section','sw-selector');selector.setAttribute('aria-label',a.readOnly?'Walkthrough stages':'Objectives');
@@ -255,7 +261,17 @@
    if(nu&&nu.id!==selected){const n=make('button','sw-next','Next unfinished →');n.type='button';n.setAttribute('aria-label','Go to next unfinished objective: '+nu.label);n.onclick=()=>choose(a,nu.id,true,true);line.append(n);}
    else line.append(make('span','sw-on-next',nu?'This is your next unfinished objective':'No unfinished required objective'));
    const pr=make('div','sw-progress');const bar=make('span','sw-bar');bar.setAttribute('aria-hidden','true');const fill=make('i');fill.style.width=(a.counts.total?100*a.counts.done/a.counts.total:0)+'%';bar.append(fill);
-   pr.append(make('span','',a.counts.done+' of '+a.counts.total+' required completed'),bar);line.append(pr);
+   if(a.sourceId==='nilf'){
+    pr.classList.add('nilf-ink-progress');
+    bar.classList.add('nilf-ink-progress-rule');
+    const heading=make('span','nilf-ink-progress-heading');
+    heading.append(make('span','','Quest Progress'),make('span','',a.counts.done+'/'+a.counts.total+' completed'));
+    pr.append(heading,bar);
+    if(nu)pr.append(make('span','nilf-ink-progress-next','Next: '+nu.label));
+   }else{
+    pr.append(make('span','',a.counts.done+' of '+a.counts.total+' required completed'),bar);
+   }
+   line.append(pr);
    const off=a.rows.filter(o=>!a.markObjective&&!o.required&&!o.optional&&o.stage),closed=off.filter(o=>a.objState(o).closed),cond=off.filter(o=>!a.objState(o).closed);
    if(cond.length)line.append(make('span','sw-route-note','Route-dependent, not counted yet: '+cond.map(o=>o.label).join(' ')));
    if(closed.length)line.append(make('span','sw-route-note','Not on your recorded route, not counted: '+closed.map(o=>o.label).join(' ')));

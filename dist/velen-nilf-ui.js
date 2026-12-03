@@ -286,15 +286,29 @@ window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionT
       status = engine.status(Q, p),
       deck = make('details', 'quest-progress velen-quest-progress');
     deck.dataset.velenProgress = Q;
-    const summary = make(
-      'summary',
-      '',
-      s.legacyComplete && status === 'complete'
-        ? 'Quest progress · Saved complete — objectives unconfirmed'
-        : s.confirmedComplete && status === 'complete' // QA4
-          ? 'Quest progress · Confirmed complete · ' + count.done + '/' + count.total + ' objectives recorded'
-          : 'Quest progress · ' + count.done + '/' + count.total + (status === 'complete' ? ' · Quest complete' : ''),
-    );
+    const summary = make('summary');
+    const readout = make('span', 'nilf-ink-progress');
+    const heading = make('span', 'nilf-ink-progress-heading');
+    const recorded = count.done + '/' + count.total;
+    const savedUnconfirmed = s.legacyComplete && status === 'complete';
+    const confirmed = s.confirmedComplete && status === 'complete';
+    heading.append(make('span', '', 'Quest Progress'), make('span', '', recorded + (savedUnconfirmed || confirmed ? ' recorded' : ' completed')));
+    const rule = make('span', 'nilf-ink-progress-rule');
+    rule.setAttribute('aria-hidden', 'true');
+    const inkFill = make('i');
+    inkFill.style.width = (count.total ? 100 * count.done / count.total : 0) + '%';
+    rule.append(inkFill);
+    readout.append(heading, rule);
+    if (savedUnconfirmed || confirmed || status === 'complete') {
+      const text = savedUnconfirmed ? 'Saved complete — objectives unconfirmed' : confirmed ? 'Confirmed complete' : 'Quest complete';
+      readout.append(make('span', 'nilf-progress-status', text));
+    } else if (status !== 'failed' && !s.complete) {
+      const next = objectives[nextIndex(p)];
+      if (next && p.objectives[next.id] !== 'done' && !engine.closed(next, p)) {
+        readout.append(make('span', 'nilf-ink-progress-next', 'Next: ' + next.label));
+      }
+    }
+    summary.append(readout);
     const frame = make('section', 'objective-scroll-frame');
     frame.setAttribute('aria-label', 'Quest objective progress');
     const banner = make('header', 'objective-banner');
@@ -580,18 +594,13 @@ window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionT
     tools.setAttribute('aria-label', q.name + ' hub tools');
     const cards = link('', '#velen', 'home-action-tile');
     cards.append(picture('navigation-art-v26/action-quest-hub.webp'), make('span', '', 'Quest cards'));
-    const map = link('', '#map/nilf/' + stage, 'home-action-tile');
-    map.append(picture('velen-route-map-art.svg'), make('span', '', 'Show on Map'));
+    const map = link('Show on Map', '#map/nilf/' + stage, 'home-action-tile nilf-hub-map');
     tools.append(resume, cards, map);
     const prepHost = make('div', 'quest-hub-preparation'),
       progressHost = make('div', 'quest-hub-progress'),
       prep = preparation(),
       parts = progressDeck(s);
     prepHost.append(prep);
-    if (!s.complete && engine.status(Q, s.progress) !== 'failed') {
-      const next = objectives[nextIndex(s.progress)];
-      parts.deck.querySelector('summary').append(make('small', 'nilf-next-objective', next.label));
-    }
     progressHost.append(parts.deck);
     paper.append(make('p', 'quest-hub-description', q.intro), risk, tools, progressHost, prepHost);
     const nearby = make('section', 'quest-hub-nearby');

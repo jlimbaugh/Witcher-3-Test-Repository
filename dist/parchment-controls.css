@@ -49,3 +49,41 @@
 #progress .home-hud>summary:before{display:block;margin-bottom:8px}
 /* Nested Progress foldouts stay on the same paper as their surrounding text. */
 #progress .home-hud details{background:transparent;color:#2a211b}
+
+/* Approved disclosure artwork on the Nilf QA surfaces. Labels remain selectable. */
+#velen-screen [data-velen-nilf="hub"] { --disclosure-closed: url(visual-art/disclosures/03-closed.webp); --disclosure-open: url(visual-art/disclosures/03-open.webp); }
+#velen-screen [data-velen-nilf="walk"] { --disclosure-closed: url(visual-art/disclosures/02-closed.webp); --disclosure-open: url(visual-art/disclosures/02-open.webp); }
+#velen-screen :is([data-velen-nilf], [data-velen-template]) :is(.reading-panel,.quest-hub-paper) details:not(.sources) > summary {
+ min-height: 48px !important;
+ padding: 8px 44px 8px 20px !important;
+ align-content: center;
+ isolation: isolate;
+ font-size: .875rem !important;
+ line-height: 1.2;
+ overflow-wrap: anywhere;
+ border: 0 !important;
+ border-image: none !important;
+ background: none !important;
+ border-radius: 0;
+ box-shadow: none;
+}
+#velen-screen :is([data-velen-nilf], [data-velen-template]) :is(.reading-panel,.quest-hub-paper) details:not(.sources) > summary::before {
+ content: "";
+ position: absolute;
+ inset-inline: 0;
+ top: 50%;
+ translate: 0 -50%;
+ height: 46px;
+ z-index: -1;
+ pointer-events: none;
+ border-inline: 42px solid transparent;
+ border-image: var(--disclosure-closed) 0 82 fill stretch;
+}
+#velen-screen :is([data-velen-nilf], [data-velen-template]) :is(.reading-panel,.quest-hub-paper) details[open]:not(.sources) > summary::before {
+ border-image-source: var(--disclosure-open);
+}
+#velen-screen :is([data-velen-nilf], [data-velen-template]) :is(.reading-panel,.quest-hub-paper) details:not(.sources) > summary::after { display: none !important; }
+@media (forced-colors: active) {
+ #velen-screen :is([data-velen-nilf], [data-velen-template]) :is(.reading-panel,.quest-hub-paper) details:not(.sources) > summary::before { content: none; }
+ #velen-screen :is([data-velen-nilf], [data-velen-template]) :is(.reading-panel,.quest-hub-paper) details:not(.sources) > summary::after { display: grid !important; }
+}
