@@ -184,6 +184,22 @@
       const order = objectives.map(x=>x.id);
       const optional = new Set(q.optionalObjectives || []);
       const current = new Set(tracker.record.marks);
+      if(!checked && current.has(o.id) && !optional.has(o.id)){
+        const affected=order.slice(order.indexOf(o.id)).filter(id=>current.has(id));
+        if(affected.length>1){
+          const dlg=make('dialog','progress-dialog');
+          dlg.setAttribute('aria-label','Review dependent reversal');
+          dlg.append(make('h2','','Review dependent reversal'),make('p','','Removing this required objective also removes the following dependent progress:'),make('ul'));
+          fillReviewList(dlg,affected);
+          const actions=make('div','dialog-actions'),cancel=make('button','','Cancel'),confirm=make('button','','Confirm reversal');
+          cancel.type=confirm.type='button';actions.append(cancel,confirm);dlg.append(actions);
+          const snapshot=JSON.stringify(tracker.record.marks);
+          cancel.onclick=()=>closeReview(dlg);
+          confirm.onclick=()=>{change(old=>JSON.stringify(old.marks)!==snapshot?null:{marks:old.marks.filter(id=>!affected.includes(id)),undo:old.marks});closeReview(dlg);};
+          dlg.addEventListener('cancel',event=>{event.preventDefault();closeReview(dlg);});
+          document.body.append(dlg);dlg.showModal();cancel.focus();return;
+        }
+      }
       if(checked){
         const idx = order.indexOf(o.id);
         const missing = order.slice(0,idx).filter(id=>!current.has(id) && !optional.has(id));
