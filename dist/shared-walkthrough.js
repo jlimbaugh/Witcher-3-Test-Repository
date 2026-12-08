@@ -167,6 +167,10 @@
     const tracker=root.createVelenQuestTracker(id,q.objectiveIds);
     const objectives=rows.map((row,i)=>({...row,id:tracker.objectiveIds[i],required:!q.optionalObjectives?.includes(tracker.objectiveIds[i])}));
     const required=objectives.filter(row=>row.required);
+    const objectiveLabel=id=>objectives.find(row=>row.id===id)?.label||id;
+    function fillReviewList(dlg,ids){const list=dlg.querySelector('ul');for(const id of ids)list.append(make('li','',objectiveLabel(id)));}
+    function closeReview(dlg){dlg.close();dlg.remove();render(adapter);}
+
     // WP01: package marks route through tracker; dependency-aware completion and consequential Undo remain with progression-engine plan for Nilf/shared paths. Preserve optional/exclusive and save schema.
     function change(update){tracker.change(update);render(adapter);}
     const adapter={key,region:'Velen',section:page,quest:q.name,sourceId:id,related,rows:objectives,
@@ -188,7 +192,10 @@
           const dlg = document.createElement('dialog');
           dlg.className = 'progress-dialog';
           dlg.setAttribute('aria-labelledby','pkg-catchup-title');
-          dlg.innerHTML = '<h2 id="pkg-catchup-title">Review catch-up</h2><p>Earlier required objectives are unfinished:</p><ul>' + missing.map(id=>'<li>'+id+'</li>').join('') + '</ul><p>Mark them together with the selected objective?</p><div class="dialog-actions"><button type="button" data-cancel>Cancel</button><button type="button" data-confirm>Confirm update</button></div>';
+          dlg.innerHTML = '<h2 id="pkg-catchup-title">Review catch-up</h2><p>Earlier required objectives are unfinished:</p><ul>' + '' + '</ul><p>Mark them together with the selected objective?</p><div class="dialog-actions"><button type="button" data-cancel>Cancel</button><button type="button" data-confirm>Confirm update</button></div>';
+          fillReviewList(dlg,[...missing,o.id]);
+          for(const id of [...missing,o.id]){const row=objectives.find(x=>x.id===id);const warning=row&&q.stages[Number(row.stage)-1]?.warning;if(warning)dlg.querySelector('.dialog-actions').before(make('p','risk-note',warning));}
+          dlg.addEventListener('cancel',event=>{event.preventDefault();closeReview(dlg);});
           document.body.append(dlg);
           const finish = (accept)=>{
             if(accept) change(old=>{
@@ -197,12 +204,12 @@
               set.add(o.id);
               return {marks:[...set], undo:old.marks};
             });
-            dlg.close(); dlg.remove();
+            closeReview(dlg);
           };
           dlg.querySelector('[data-cancel]').onclick = ()=>finish(false);
           dlg.querySelector('[data-confirm]').onclick = ()=>finish(true);
           dlg.showModal();
-          dlg.querySelector('[data-confirm]').focus();
+          dlg.querySelector('[data-cancel]').focus();
           return;
         }
       }
@@ -219,10 +226,13 @@
         if(lost.length>1){
           const dlg=document.createElement('dialog');
           dlg.className='progress-dialog';
-          dlg.innerHTML='<h2>Confirm reversal</h2><p>This will remove:</p><ul>'+lost.map(id=>'<li>'+id+'</li>').join('')+'</ul><div class="dialog-actions"><button type="button" data-cancel>Cancel</button><button type="button" data-confirm>Confirm reversal</button></div>';
+          dlg.innerHTML='<h2>Confirm reversal</h2><p>This will remove:</p><ul>'+''+'</ul><div class="dialog-actions"><button type="button" data-cancel>Cancel</button><button type="button" data-confirm>Confirm reversal</button></div>';
+          dlg.setAttribute('aria-label','Confirm reversal');
+          fillReviewList(dlg,lost);
+          dlg.addEventListener('cancel',event=>{event.preventDefault();closeReview(dlg);});
           document.body.append(dlg);
-          dlg.querySelector('[data-cancel]').onclick=()=>{dlg.close();dlg.remove();};
-          dlg.querySelector('[data-confirm]').onclick=()=>{change(old=>old.undo===null?null:{marks:old.undo,undo:null});dlg.close();dlg.remove();};
+          dlg.querySelector('[data-cancel]').onclick=()=>closeReview(dlg);
+          dlg.querySelector('[data-confirm]').onclick=()=>{change(old=>old.undo===null?null:{marks:old.undo,undo:null});closeReview(dlg);};
           dlg.showModal();
         } else change(old=>old.undo===null?null:{marks:old.undo,undo:null});
       };box.append(undo);return box;}
