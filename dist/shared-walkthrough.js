@@ -214,7 +214,10 @@
    const warn=sel?a.warning(sel):null,acked=warn?acknowledged(history_(),warn.id,warn.short):false,open=!!(warn&&mem.warnOpen===selected);
    const wrap=make('div','sw-wolf-wrap scroll-wolf-cue is-on-paper'),wolf=make('button','sw-wolf');wolf.type='button';const marker=make('span','wolf-pointer sw-marker'),wi=make('img','wolf-pointer-art');marker.setAttribute('aria-hidden','true');wi.src='visual-art/wolf-pointer.webp';wi.alt='';wi.draggable=false;marker.append(wi);wolf.append(marker);
    if(warn){wolf.append(make('span','sw-wolf-badge'+(acked?' acked':' unread'),acked?'✓':'!'));wolf.setAttribute('aria-expanded',String(open));wolf.setAttribute('aria-controls','sw-warning-panel');wolf.setAttribute('aria-label',(open?'Hide':'Show')+' warning for this objective'+(acked?' (acknowledged)':' (new)'));
-    wolf.onclick=()=>{memory.set(a.key,{...memory.get(a.key),warnOpen:open?null:selected});feedback=null;render(a);root_.isConnected;const w=a.section.querySelector('.sw-wolf');w?.focus({preventScroll:true});};}
+    wolf.onclick=()=>{memory.set(a.key,{...memory.get(a.key),warnOpen:open?null:selected});feedback=null;render(a);root_.isConnected;const w=a.section.querySelector('.sw-wolf');w?.focus({preventScroll:true});
+     // WP03: adaptive deliberate-open scroll — only when opening, bring panel into view if needed. No forced acknowledgment.
+     if(!open){const panel=a.section.querySelector('#sw-warning-panel');if(panel){const r=panel.getBoundingClientRect();if(r.bottom>window.innerHeight-8||r.top<8)panel.scrollIntoView({block:'nearest',behavior:'smooth'});}}
+    };}
    else{wolf.disabled=true;wolf.setAttribute('aria-label','No warning for this objective');}
    wrap.append(wolf);selector.append(wrap);
    const warningCaption=warn?make('p','sw-wolf-caption'+(acked?' acked':''),(acked?'Warning acknowledged':'Warning')+(open?' · tap wolf to close':' · tap wolf')):null;
