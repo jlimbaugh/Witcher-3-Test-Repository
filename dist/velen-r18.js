@@ -657,7 +657,12 @@ function readingPage(id,q,index,legacy){
   const art=picture(q.art||'velen-landscape-r18.webp','r15-page-art',q.position);
   const seal=el('span','r15-page-seal',q.kind||'Main quest');
   seal.setAttribute('aria-hidden','true');
-  heading.append(art,el('p','eyebrow','QUEST WALKTHROUGH / VELEN'),el('h1','',q.name),el('p','quest-page-facts',q.level?'Velen · Suggested level '+q.level:'Velen'),seal);
+  // WP04 Order 02: consistent header metadata — region, quest type, title, primary location, suggested level. Omit unavailable without gaps.
+  const metaParts = ['Velen'];
+  if(q.type) metaParts.push(q.type);
+  if(q.place || lead?.place) metaParts.push(q.place || lead.place);
+  if(q.level) metaParts.push('Suggested level '+q.level);
+  heading.append(art,el('p','eyebrow','QUEST WALKTHROUGH'),el('h1','',q.name),el('p','quest-page-facts',metaParts.join(' · ')),seal);
   if(q.dlc)heading.append(el('p','quest-page-facts',q.dlc));
   const panel=el('article','reading-panel');
   panel.append(showOnMap(id,index+1));

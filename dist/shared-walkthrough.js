@@ -243,7 +243,7 @@
    wrap.append(wolf);selector.append(wrap);
    const warningCaption=warn?make('p','sw-wolf-caption'+(acked?' acked':''),(acked?'Warning acknowledged':'Warning')+(open?' · tap wolf to close':' · tap wolf')):null;
    let warningPanel;
-   if(warn&&open){const panel=make('div','sw-warning-panel');panel.id='sw-warning-panel';panel.setAttribute('role','region');panel.setAttribute('aria-label','Warning');panel.append(make('h3','',warn.short));
+   if(warn&&open){const panel=make('div','sw-warning-panel');panel.id='sw-warning-panel';panel.setAttribute('role','region');panel.setAttribute('aria-label','Warning');panel.style.maxHeight='70vh';panel.style.overflowY='auto';panel.append(make('h3','',warn.short)); // WP03 Order 02: overflow cue and reachable actions
     const row=make('div','sw-ack-row');
     if(acked)row.append(make('span','sw-ack-done','✓ Acknowledged. The wolf will not mark this warning as new again unless its text changes.'));
     else{const g=make('button','sw-ack-btn','Got it');g.type='button';g.setAttribute('aria-label','Got it: acknowledge this warning');g.onclick=()=>{let result='unavailable';try{result=medallion()?.acknowledgeRecord?.({id:warn.id,text:warn.short,href:warn.href})||'unavailable';}catch{result='unavailable';}
