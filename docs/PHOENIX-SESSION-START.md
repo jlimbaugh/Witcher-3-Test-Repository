@@ -201,6 +201,10 @@ Verified in-game journal objectives are the guide-wide progression foundation. G
 
 Display essential actionable instructions and consequential warnings by default. Use existing expandable sections for detailed combat tactics, alternative routes, optional exploration, preparation and supporting explanations. Keep mandatory steps and time-sensitive or missable warnings visible before the relevant action; do not hide prerequisites in optional detail. Distinguish optional recommendations from requirements. Preserve approved mobile presentation, art, section hierarchy, interaction behavior and progression identifiers. This content standard does not authorize new UI, schema changes or immediate deployment; reconcile implementation with Order #76.
 
+### Phoenix Research Record (PRR v1) — owner approved 2026-12-08
+
+Use [PHOENIX-RESEARCH-REGISTER.md](PHOENIX-RESEARCH-REGISTER.md) as the single development-side research register. Apply stable record and claim IDs, source lineage, version, claim-level evidence, discrepancies, rights and implementation disposition. Distinguish model inspection from game verification; never promote reported or shared-source agreement to independent proof. No bulk acquisition without clearance. CP02 research resumes; runtime changes, journal migration and release remain separately gated. Reconcile #76 before implementation.
+
 ## 6. Work and review contract
 
 Each issue states the user problem, expected behavior, scope/exclusions, protected boundaries, acceptance checks, evidence, dependencies, and deployment implications. Prefer one coherent change per PR; separate refactors from content or storage changes when practical.
