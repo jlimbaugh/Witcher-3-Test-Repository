@@ -61,7 +61,8 @@
   if(ownerOf[stage]&&valid(ownerOf[stage]))return ownerOf[stage];
   return primary[0]?.id||null;
  }
- // History record identity for a selector warning. Reuses the existing crystal-skull identity of the warning history.
+ // WP03: Consequential warnings surface via wolf badge before instructions; adaptive open only on deliberate tap. No forced acknowledgment.
+// History record identity for a selector warning. Reuses the existing crystal-skull identity of the warning history.
  function warningRecordId(region,risk){return risk==='poi-4'?'crystal-skull-cutoff':'walkthrough-warning:'+region+':'+risk;}
  function acknowledged(history,id,text){return (history||[]).some(r=>r&&r.id===id&&r.text===text);}
  function nextUnfinished(primary,isOpen){return primary.find(o=>isOpen(o))||null;}
