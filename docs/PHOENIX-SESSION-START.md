@@ -197,6 +197,10 @@ Automatically present a concise, actionable warning before consequential decisio
 
 Verified in-game journal objectives are the guide-wide progression foundation. Group related journal objectives into practical walkthrough stages without conflating stage/checkpoint completion with journal completion. Model required, optional, conditional, mutually exclusive and bypassed objectives explicitly; skipped or unavailable objectives are not completed objectives. Reconcile repeated entries, route-specific journal states and source conflicts before defining objective sets. Preserve approved presentation and distinguish instructional actions from journal objectives. This is a target standard, not immediate migration authority: reconcile LT Order #76, existing objective IDs, save compatibility and migration/rollback tests before separately authorized implementation. No quest rollout, schema changes or deployment authorized by this decision.
 
+### Layered field guide — owner approved option A (2026-12-08)
+
+Display essential actionable instructions and consequential warnings by default. Use existing expandable sections for detailed combat tactics, alternative routes, optional exploration, preparation and supporting explanations. Keep mandatory steps and time-sensitive or missable warnings visible before the relevant action; do not hide prerequisites in optional detail. Distinguish optional recommendations from requirements. Preserve approved mobile presentation, art, section hierarchy, interaction behavior and progression identifiers. This content standard does not authorize new UI, schema changes or immediate deployment; reconcile implementation with Order #76.
+
 ## 6. Work and review contract
 
 Each issue states the user problem, expected behavior, scope/exclusions, protected boundaries, acceptance checks, evidence, dependencies, and deployment implications. Prefer one coherent change per PR; separate refactors from content or storage changes when practical.
