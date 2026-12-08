@@ -676,7 +676,9 @@ function readingPage(id,q,index,legacy){
   window.PhoenixVelenReadingPages.set(page,{id,q,index,story,goStage:n=>go('#quest/'+id+'/'+n,{hubReturn:history.state?.velen?.hubReturn,restoreY:Math.round(viewport().scrollY)})});
   screen.append(page);
 }
-function walkthrough(id,stage){if(id==='nilf'&&nilfOwned()){apply(state,{kind:'view',id,stage:stage||state.stage[id]});save();rememberReading(id);nilfUI.walkthrough(screen,state.stage[id]-1);return;}const q=quests[id];apply(state,{kind:'view',id,stage:stage||state.stage[id]});save();rememberReading(id);readingPage(id,q,state.stage[id]-1,true);}
+function walkthrough(id,stage){if(id==='nilf'&&nilfOwned()){apply(state,{kind:'view',id,stage:stage||state.stage[id]});save();rememberReading(id);nilfUI.walkthrough(screen,state.stage[id]-1);return;}const q=quests[id];apply(state,{kind:'view',id,stage:stage||state.stage[id]});save();rememberReading(id);readingPage(id,q,state.stage[id]-1,true);
+  // Order 03: restore reading position when same-stage Resume supplies readingY
+  try{const raw=localStorage.getItem('phoenix.guide.resume.v1');const r=raw?JSON.parse(raw):null;if(r&&r.href&&r.href.includes('/'+id+'/'+stage)&&Number.isFinite(r.readingY))requestAnimationFrame(()=>viewport().scrollTo(0,r.readingY));}catch{}}
 
 function questCard(id, stage){
   const card=questCards[id], lead=leads[id]||card;

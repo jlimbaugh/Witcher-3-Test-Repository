@@ -184,14 +184,25 @@
         const idx = order.indexOf(o.id);
         const missing = order.slice(0,idx).filter(id=>!current.has(id) && !optional.has(id));
         if(missing.length){
-          const msg = 'Earlier required objectives are unfinished:\n' + missing.map(id=>'- '+id).join('\n') + '\n\nMark them as well (catch-up)?';
-          if(!confirm(msg)) return; // cancellation leaves progress unchanged
-          change(old=>{
-            const set = new Set(old.marks);
-            missing.forEach(id=>set.add(id));
-            set.add(o.id);
-            return {marks:[...set], undo:old.marks};
-          });
+          // Order 03: accessible review dialog (not native confirm). Readable names, affected progress, cancel safe.
+          const dlg = document.createElement('dialog');
+          dlg.className = 'progress-dialog';
+          dlg.setAttribute('aria-labelledby','pkg-catchup-title');
+          dlg.innerHTML = '<h2 id="pkg-catchup-title">Review catch-up</h2><p>Earlier required objectives are unfinished:</p><ul>' + missing.map(id=>'<li>'+id+'</li>').join('') + '</ul><p>Mark them together with the selected objective?</p><div class="dialog-actions"><button type="button" data-cancel>Cancel</button><button type="button" data-confirm>Confirm update</button></div>';
+          document.body.append(dlg);
+          const finish = (accept)=>{
+            if(accept) change(old=>{
+              const set = new Set(old.marks);
+              missing.forEach(id=>set.add(id));
+              set.add(o.id);
+              return {marks:[...set], undo:old.marks};
+            });
+            dlg.close(); dlg.remove();
+          };
+          dlg.querySelector('[data-cancel]').onclick = ()=>finish(false);
+          dlg.querySelector('[data-confirm]').onclick = ()=>finish(true);
+          dlg.showModal();
+          dlg.querySelector('[data-confirm]').focus();
           return;
         }
       }
