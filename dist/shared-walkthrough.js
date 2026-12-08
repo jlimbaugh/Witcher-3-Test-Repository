@@ -167,6 +167,7 @@
     const tracker=root.createVelenQuestTracker(id,q.objectiveIds);
     const objectives=rows.map((row,i)=>({...row,id:tracker.objectiveIds[i],required:!q.optionalObjectives?.includes(tracker.objectiveIds[i])}));
     const required=objectives.filter(row=>row.required);
+    // WP01: package marks route through tracker; dependency-aware completion and consequential Undo remain with progression-engine plan for Nilf/shared paths. Preserve optional/exclusive and save schema.
     function change(update){tracker.change(update);render(adapter);}
     const adapter={key,region:'Velen',section:page,quest:q.name,sourceId:id,related,rows:objectives,
      lay:{...layout(rows,rows.map(row=>row.stage)),primary:objectives,ownerOf:Object.fromEntries(objectives.map(o=>[o.stage,o.id]))},reading,goStage,currentStage:()=>String(index+1),
