@@ -42,6 +42,47 @@ The user’s current instructions govern task scope. This file is not blanket au
 
 Read [Project Status](PROJECT-STATUS.md) for the current release, active review and open work. Read [session calibration](SESSION-CALIBRATION.md) at startup. It links the accepted template decisions and defines how to verify each item in a batch before QA handoff.
 
+## Standing doctrine — Work Mode Offline Protocol (owner approved 2026-12-07)
+
+**Guiding principle:** Work Mode availability determines our method of execution, not our ability to advance the mission. GitHub is the shared source of truth. Preserve locked decisions and existing release, review and command-authority gates. In this protocol, the repository's permanent role names apply: owner/Capt has final authority, Cmdr (ChatGPT) coordinates, LT (Grok) engineers and tests.
+
+### Activation and handoff
+
+- “Initiate offline operations”: read AGENTS.md, this file, Project Status, Session Calibration and applicable doctrine; verify branch, exact baseline/candidate, access, active issues, holds and locked decisions. Record unavailable checks honestly. Select an eligible mission and issue bounded orders in GitHub; do not assume LT is online or has access.
+- “Resume full operations”: reconcile GitHub mission reports, commits, unresolved findings, approvals, candidate identity and pending gates before implementation resumes.
+- At every transition record mode, exact source/candidate, active issue, completed work and evidence, blockers, pending decisions, next action and owner. Never substitute an inaccessible baseline silently or rely on conversation memory alone.
+
+### LT authority matrix
+
+| Class | Scope | Authority |
+|---|---|---|
+| Green | Read-only repository, asset, documentation, performance and architecture compliance audits; quest research and source verification; regression and adversarial testing in isolated environments | Execute independently within assigned scope; report evidence and limitations |
+| Amber | Confirmed bug fixes, approved template and locked asset application, new quest pages, mapping implementation, refactoring, cleanup and deployment preparation | Explicit bounded mission, protected files, acceptance checks and STOP gates; no release, destructive cleanup or merge without existing owner authorization |
+| Red | New art direction, new UI/UX concepts, architecture changes, changes to locked standards, new functionality and final visual acceptance | Hold for explicit owner decision |
+
+Cmdr uses regular chat for repository inspection, planning, mission orders, report review and documentation; reserve Work Mode for complex implementation, visual development and integration. Tool availability is not proof of permissions or execution. Authors cannot independently approve their own changes. Physical Safari remains a separate acceptance gate; emulation may support interim engineering but cannot satisfy it.
+
+### Standing mission queue
+
+These are approved categories for planning, not dispatched issues or permission to bypass current holds. Reconcile existing issues and evidence before assigning; avoid duplicate missions. Follow the current audit priority order unless the owner changes it.
+
+| ID | Mission | Deliverable |
+|---|---|---|
+| M01 | Visual presentation and latest-build adversarial testing | Evidence-backed pass/fail report |
+| M02 | Hub and walkthrough architecture | Standards compliance matrix |
+| M03 | Six-package asset implementation | Asset compliance matrix |
+| M04 | Navigation and interaction | Defect register |
+| M05 | Quest information accuracy | Source-backed findings and proposed corrections |
+| M06 | Progress and persistence | Isolated-save test report |
+| M07 | Mapping integration | Integration report |
+| M08 | Technical efficiency | Prioritized findings |
+
+### Mission order and acceptance
+
+Every order states mission ID and issue, objective, exact baseline/candidate, authority class, scope and exclusions, protected boundaries, acceptance checks, required evidence, dependencies, STOP conditions, and handoff destination. Report exact commits, environment, commands, pass/fail/skipped counts, baseline comparison, limitations and proposed disposition. Use existing issues and PRs where applicable; avoid redundant branches, bundles and duplicate assets. Batch related fixes and run adversarial verification rather than reopening accepted decisions without cause.
+
+STOP on missing access, conflicting standards, scope expansion, protected-boundary changes, failed checks, or a required owner decision. Continue unrelated authorized read-only work where possible. No undocumented changes, unsupported completion claims, silent baseline substitutions or unauthorized publication. Quest-batch and release holds remain in force. Independent review and owner acceptance remain required where applicable.
+
 ## 1. Start every session
 
 1. Identify your role and assigned task. Do not assume another officer is active or monitoring GitHub.
