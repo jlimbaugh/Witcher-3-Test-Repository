@@ -189,6 +189,10 @@ M05 (#77) establishes the following guide-wide content and audit process. A walk
 - Significant bosses require a practical strategy: verified enemy weaknesses, recommended equipment/Signs/consumables where useful, attack and defensive tactics, phase transitions, summons/healing mechanics and a concise repeatable combat cycle. Do not invent weaknesses or guarantee availability of supplies.
 - Record findings with stable IDs, exact source revision/path, evidence, player consequence and IMPLEMENT/VERIFY/DOCUMENT disposition; distinguish source inspection, external corroboration and target Xbox observation. Conflicting sources, patch-sensitive mechanics and unresolved journal states remain VERIFY until evidence resolves them. Do not silently alter saves or progression IDs. Batch content corrections after owner approval and reconcile concurrent engineering before edits.
 
+### Consequential choice disclosure — owner approved option A (2026-12-08)
+
+Automatically present a concise, actionable warning before consequential decisions, identifying the nature and scope of the risk without unnecessary narrative spoilers. Make verified detailed outcomes and affected later quests available through existing expandable warning controls. Repeat relevant warnings in decision dialogs where applicable; no forced acknowledgment or unsolicited scrolling. Explain sequence-dependent outcomes and label unresolved variants as unverified. Preserve existing warning behavior, artwork, progression identifiers and save boundaries; this content standard does not authorize new UI or architecture.
+
 ## 6. Work and review contract
 
 Each issue states the user problem, expected behavior, scope/exclusions, protected boundaries, acceptance checks, evidence, dependencies, and deployment implications. Prefer one coherent change per PR; separate refactors from content or storage changes when practical.
