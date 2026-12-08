@@ -5,7 +5,8 @@
  const native='.quest-hub-rail,.diagram-rail,.diagram-cluster-rail,.objective-rail,.reference-rail,.home-shortcuts,.stage-ribbon,.scroll-index';
  function nearestCard(cards,scrollLeft){if(!cards.length)return null;const first=cards[0].offsetLeft;return cards.reduce((best,card)=>Math.abs(card.offsetLeft-first-scrollLeft)<Math.abs(best.offsetLeft-first-scrollLeft)?card:best,cards[0]);}
  function outerHeight(cardHeight,paddingTop,paddingBottom,chrome){return Math.ceil(Math.max(0,cardHeight)+Math.max(0,paddingTop)+Math.max(0,paddingBottom)+Math.max(0,chrome));}
- function swipeDirection(dx,dy,boxed){return Math.abs(dx)>40&&(boxed||Math.abs(dx)>Math.abs(dy)*1.3)?(dx<0?1:-1):0;}
+ // WP02 N06-N09: one deliberate horizontal swipe (threshold 40px, dominant direction). >5 cards free-scroll exception retained via native/custom engines. No accidental marks.
+function swipeDirection(dx,dy,boxed){return Math.abs(dx)>40&&(boxed||Math.abs(dx)>Math.abs(dy)*1.3)?(dx<0?1:-1):0;}
  window.PhoenixSwipeBoxModel={nearestCard,outerHeight,swipeDirection};
  window.createPhoenixSwipeBoxes=function(){const bound=new WeakSet(),listeners=[],observers=[];let pending=0,alive=true;
   function fitObjective(rail){if(!rail.clientWidth)return;const card=nearestCard([...rail.querySelectorAll(':scope>.objective-card')],rail.scrollLeft);if(!card)return;const style=getComputedStyle(rail),height=outerHeight(card.offsetHeight,parseFloat(style.paddingTop)||0,parseFloat(style.paddingBottom)||0,rail.offsetHeight-rail.clientHeight);if(Math.abs(rail.offsetHeight-height)>1)rail.style.height=height+'px';}
