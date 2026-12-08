@@ -179,6 +179,16 @@ Every applicable quest must support:
 
 Quest completion, objective marks, and reading position are distinct. Imports must not invent objective marks. Content accuracy and software behavior require separate verification. Mark non-applicable contract items with a reason.
 
+## Quest information quality doctrine — owner approved 2026-12-08
+
+M05 (#77) establishes the following guide-wide content and audit process. A walkthrough must explain how to accomplish an objective efficiently, not merely restate it. Preserve accepted visual templates and existing progression identifiers; content standards do not authorize architecture, save schema, objective granularity or art changes.
+
+- Audit each quest against its actual candidate source and reliable game references: journal objectives, guide checkpoints, required/optional/conditional routes, instructions, choices, consequences, warnings, preparation, completion, handoffs and rewards where stated. Distinguish game journal entries from guide checkpoints; reconcile repeated and conditional entries before proposing changes. Never infer a required objective from a raw count.
+- Provide practical navigation landmarks, route alternatives, costs and free options, relevant missable content, and precise puzzle solutions with orientation and trap warnings. Explain consequences before the affected choice. Distinguish optional loot and encounters from required progression.
+- Major dungeons require pre-entry preparation appropriate to available recipes and equipment (repairs, healing, potions, oils, bombs and Signs as relevant), route alternatives, puzzle/trap guidance, encounter tactics, optional exploration, completion and handoff. Recommendations are not mandatory prerequisites unless the game requires them.
+- Significant bosses require a practical strategy: verified enemy weaknesses, recommended equipment/Signs/consumables where useful, attack and defensive tactics, phase transitions, summons/healing mechanics and a concise repeatable combat cycle. Do not invent weaknesses or guarantee availability of supplies.
+- Record findings with stable IDs, exact source revision/path, evidence, player consequence and IMPLEMENT/VERIFY/DOCUMENT disposition; distinguish source inspection, external corroboration and target Xbox observation. Conflicting sources, patch-sensitive mechanics and unresolved journal states remain VERIFY until evidence resolves them. Do not silently alter saves or progression IDs. Batch content corrections after owner approval and reconcile concurrent engineering before edits.
+
 ## 6. Work and review contract
 
 Each issue states the user problem, expected behavior, scope/exclusions, protected boundaries, acceptance checks, evidence, dependencies, and deployment implications. Prefer one coherent change per PR; separate refactors from content or storage changes when practical.
