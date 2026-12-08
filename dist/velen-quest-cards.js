@@ -18,10 +18,17 @@
      load();
      if(editable){
       const next=update(record);
-      if(next)try{root.localStorage.setItem(storageKey,JSON.stringify(next));record=next;}
+      // WP01: preserve guarded storage; reject marks that would leave a later objective marked while an earlier required one is cleared (simple sequential dependency for package trackers). Full engine plan remains for Nilf.
+      if(next && Array.isArray(next.marks)){
+        const order=objectiveIds;
+        const set=new Set(next.marks);
+        let bad=false;
+        for(let i=0;i<order.length;i++) if(set.has(order[i])) for(let j=0;j<i;j++) if(order[j] && !set.has(order[j]) && !objectiveIds.includes('optional-'+order[j])) bad=true;
+        if(bad){notice='Dependency order preserved. Earlier required objectives must be marked first.';return;}
+      }
+      if(next)try{root.localStorage.setItem(storageKey,JSON.stringify(next));record=next;notice='';}
       catch{notice='This change could not be saved.';}
      }
-
     }
     return {objectiveIds,change,get record(){return record;},get notice(){return notice;},get editable(){return editable;}};
   };
