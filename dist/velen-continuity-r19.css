@@ -37,3 +37,6 @@ footer{background:#1d292c url(r10-stone.svg);border-top:5px double #a2ab9e;max-w
 @media(max-width:400px){.brand{font-size:1.2rem;letter-spacing:.1em}.console-r16 .resume a{font-size:1.13rem;line-height:1.24}}
 @media(max-width:360px){.console-r16 #screen.cover{padding-inline:8px}.console-r16 .scene-banner{width:calc(100% + 16px);margin-inline:-8px}.console-r16 .scroll-r16{border-left-width:24px;border-right-width:24px}.console-r16 .tiles{gap:14px 11px}.console-r16 .console-tile,.console-r16 .shortcuts .console-tile{height:153px}}
 main#content.console-r16 .orbit-controls button,main#content.console-r16 .stage-controls button{min-height:48px}
+
+/* WP04: remove only redundant console deck outer border; preserve locked art frames */
+.console-r16 .activity-deck, .console-r16 .quest-deck, .console-r16 .deck { border: none !important; box-shadow: none; }
