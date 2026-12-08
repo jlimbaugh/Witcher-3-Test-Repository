@@ -211,7 +211,21 @@
      },
      story(){const box=make('div','progress-actions sw-story'),undo=make('button','','Undo last progress change');
       undo.type='button';undo.disabled=!tracker.editable||tracker.record.undo===null;
-      undo.onclick=()=>change(old=>old.undo===null?null:{marks:old.undo,undo:null});box.append(undo);return box;}
+      undo.onclick=()=>{
+        // Order 03: consequential reversal requires confirmation; routine remains immediate via same path when no dependents.
+        const prev = tracker.record.undo;
+        if(!prev) return;
+        const lost = tracker.record.marks.filter(m=>!prev.includes(m));
+        if(lost.length>1){
+          const dlg=document.createElement('dialog');
+          dlg.className='progress-dialog';
+          dlg.innerHTML='<h2>Confirm reversal</h2><p>This will remove:</p><ul>'+lost.map(id=>'<li>'+id+'</li>').join('')+'</ul><div class="dialog-actions"><button type="button" data-cancel>Cancel</button><button type="button" data-confirm>Confirm reversal</button></div>';
+          document.body.append(dlg);
+          dlg.querySelector('[data-cancel]').onclick=()=>{dlg.close();dlg.remove();};
+          dlg.querySelector('[data-confirm]').onclick=()=>{change(old=>old.undo===null?null:{marks:old.undo,undo:null});dlg.close();dlg.remove();};
+          dlg.showModal();
+        } else change(old=>old.undo===null?null:{marks:old.undo,undo:null});
+      };box.append(undo);return box;}
     };
     return adapter;
    }
