@@ -575,7 +575,7 @@ window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionT
       root = make('div', 'velen-nilf-hub quest-hub-panel');
     root.dataset.velenNilf = 'hub';
     const header = make('header', 'quest-hub-briefing');
-    header.append(picture(q.art, '', q.position), make('p', 'eyebrow', 'VELEN · SUGGESTED LEVEL ' + q.level), make('h1', '', q.name));
+    header.append(picture(q.art, '', q.position), make('p', 'eyebrow', ['Velen', q.kind, q.stages[0]?.place, q.level ? 'Suggested level ' + q.level : ''].filter(Boolean).join(' · ')), make('h1', '', q.name));
     const paper = make('article', 'quest-hub-paper'),
       risk = make('p', 'quest-hub-risk');
     risk.hidden = true;
@@ -627,7 +627,7 @@ window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionT
     const heading = make('div', 'page-heading r15-heading');
     const seal = make('span', 'r15-page-seal', q.kind);
     seal.setAttribute('aria-hidden', 'true');
-    heading.append(picture(q.art, 'r15-page-art', q.position), make('p', 'eyebrow', 'QUEST WALKTHROUGH / VELEN'), make('h1', '', q.name), make('p', 'lead', q.intro), make('p', 'quest-page-facts', 'Velen · Suggested level ' + q.level), seal);
+    heading.append(picture(q.art, 'r15-page-art', q.position), make('p', 'eyebrow', 'QUEST WALKTHROUGH / VELEN'), make('h1', '', q.name), make('p', 'lead', q.intro), make('p', 'quest-page-facts', ['Velen', q.kind, q.stages[0]?.place, q.level ? 'Suggested level ' + q.level : ''].filter(Boolean).join(' · ')), seal);
     const panel = make('article', 'reading-panel'),
       stagePanel = make('div', 'stage-panel'),
       section = make('section', 'walk-stage'),
