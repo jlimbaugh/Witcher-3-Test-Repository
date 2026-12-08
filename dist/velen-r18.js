@@ -597,6 +597,10 @@ function readingStage(id){
   }
   return Number.isInteger(stage)&&stage>=1&&stage<=questCards[id].stages.length?stage:1;
 }
+function resumeRecord(){try{return JSON.parse(localStorage.getItem('phoenix.guide.resume.v1'));}catch{return null;}}
+function readingPosition(hash){const record=resumeRecord();return record?.href===hash&&Number.isFinite(record.readingY)?Math.max(0,record.readingY):0;}
+function captureReading(){const hash=renderedHash;if(view.hidden||hash!==location.hash||!/^#velen\/quest\//.test(hash))return;const record=resumeRecord();if(record?.href!==hash)return;try{localStorage.setItem('phoenix.guide.resume.v1',JSON.stringify({...record,readingY:Math.max(0,Math.round(viewport().scrollY||0))}));}catch{}}
+function navigationContext(hash,extra={}){const current=route(),target=routeModel.parse(hash);let origin=history.state?.velen?.consoleReturn;if(current.type==='velen')origin={selected:deckSelected,activityTab,activitySelected,y:viewport().scrollY};if(origin&&target.type!=='velen')extra={...extra,consoleReturn:origin};if(origin&&target.type==='velen')extra={...extra,selected:origin.selected,activityTab:origin.activityTab,activitySelected:origin.activitySelected,restoreY:origin.y};return extra;}
 function rememberReading(id,stage=state.stage[id]){
   if(Object.hasOwn(questCards,id)){
     readingBookmarks.set(id,stage);
@@ -605,7 +609,7 @@ function rememberReading(id,stage=state.stage[id]){
   try{
     localStorage.setItem(readingKey,JSON.stringify({id,stage}));
     const resumeQuest=quests[id]||(questAssetPackages.has(id)?leads[id]||questCards[id]:null);
-    if(resumeQuest)localStorage.setItem('phoenix.guide.resume.v1',JSON.stringify({href:'#velen/quest/'+id+'/'+stage,name:resumeQuest.name,stageNumber:stage,readingY:Math.round(viewport().scrollY||0)})); // WP02: include reading position
+    if(resumeQuest)localStorage.setItem('phoenix.guide.resume.v1',JSON.stringify({href:'#velen/quest/'+id+'/'+stage,name:resumeQuest.name,stageNumber:stage,readingY:readingPosition('#velen/quest/'+id+'/'+stage)})); // WP02: include reading position
   }catch{}
 }
 function showOnMap(id,stage){
@@ -673,12 +677,11 @@ function readingPage(id,q,index,legacy){
   tools.append(back);
   page.append(heading,panel,tools,regionTools());
   const story=stage.choice?()=>{const section=el('div','sw-story');choice(stage.choice,section);return section;}:null;
-  window.PhoenixVelenReadingPages.set(page,{id,q,index,story,goStage:n=>go('#quest/'+id+'/'+n,{hubReturn:history.state?.velen?.hubReturn,restoreY:Math.round(viewport().scrollY)})});
+  window.PhoenixVelenReadingPages.set(page,{id,q,index,story,goStage:n=>go('#quest/'+id+'/'+n,{hubReturn:history.state?.velen?.hubReturn,restoreY:0})});
   screen.append(page);
 }
 function walkthrough(id,stage){if(id==='nilf'&&nilfOwned()){apply(state,{kind:'view',id,stage:stage||state.stage[id]});save();rememberReading(id);nilfUI.walkthrough(screen,state.stage[id]-1);return;}const q=quests[id];apply(state,{kind:'view',id,stage:stage||state.stage[id]});save();rememberReading(id);readingPage(id,q,state.stage[id]-1,true);
-  // Order 03: restore reading position when same-stage Resume supplies readingY
-  try{const raw=localStorage.getItem('phoenix.guide.resume.v1');const r=raw?JSON.parse(raw):null;if(r&&r.href&&r.href.includes('/'+id+'/'+stage)&&Number.isFinite(r.readingY))requestAnimationFrame(()=>viewport().scrollTo(0,r.readingY));}catch{}}
+}
 
 function questCard(id, stage){
   const card=questCards[id], lead=leads[id]||card;
@@ -745,6 +748,6 @@ document.addEventListener('click',e=>{const a=e.target.closest('#velen a[href^="
 // WP02 Corrective: regional console return restores hub origin (id + scroll + UI) matching browser Back.
 if(a.dataset.returnHub){const origin=history.state?.velen?.hubReturn;go('#hub/'+(origin?.id||r.id),{restoreY:origin?.y||0,restoreUI:origin?.ui});return;}if(a.dataset.nextObjective)extra.nextObjective=a.dataset.nextObjective;go(href,extra);},true);
 dialog.addEventListener('close',()=>{if(dialog.returnValue==='confirm'&&pending){apply(state,pending);save();render({focus:false,y:viewport().scrollY});status.textContent=legacyUnreadable?legacyGuardText:'Progress updated. Undo is available in the owner hub.';/* QA3 save guard */requestAnimationFrame(()=>screen.querySelector('.completion input')?.focus({preventScroll:true}));}pending=null;});
-addEventListener('phoenix:route-rendered',event=>{if(event.detail.root!=='velen')return;const focus=routeModel.shouldFocus(event.detail.mode,inputMode);if(renderedHash===routeModel.sharedHash(location.hash)){const current=route();if(current.type==='quest'&&quests[current.id])rememberReading(current.id);if(focus){const heading=screen.querySelector('h1');heading.tabIndex=-1;heading.focus({preventScroll:true});}return;}render({focus});});render({focus:false});return {view, mountRegionalTools, regionalProgress, nilfState: () => nilfUI?.state()};
+addEventListener('phoenix:route-rendered',event=>{if(event.detail.root!=='velen')return;const focus=routeModel.shouldFocus(event.detail.mode,inputMode);if(renderedHash===routeModel.sharedHash(location.hash)){const current=route();if(current.type==='quest'&&quests[current.id])rememberReading(current.id);if(focus){const heading=screen.querySelector('h1');heading.tabIndex=-1;heading.focus({preventScroll:true});}return;}render({focus});});render({focus:false});addEventListener('pagehide',captureReading);addEventListener('scroll',captureReading,{passive:true});return {view, mountRegionalTools, regionalProgress, captureReading, navigationContext, readingPosition, nilfState: () => nilfUI?.state()};
 };
 // WP04 note: Sources links are quiet single-text anchors to velen-sources.html. Verified consistent across hub/walkthrough renders.
