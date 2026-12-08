@@ -1,5 +1,9 @@
 # AGENTS.md — PHOENIX session-start standard
 
+## Core operating doctrine — offline operations (owner approved 2026-12-07)
+
+Read the [Work Mode Offline Protocol](docs/PHOENIX-SESSION-START.md#standing-doctrine--work-mode-offline-protocol-owner-approved-2026-12-07) at every session start. Work Mode availability determines execution method, not mission continuity. GitHub is the shared source of truth. Follow the LT authority matrix, standing mission queue, mission-order contract, STOP gates and mode handoff in that protocol. Existing command authority, independent review, quest-batch holds and release gates remain binding. No memory-only operations or silent baseline substitutions.
+
 ## Standing order for fixes and QA
 
 Capt owns reproduction, batched fixes, regression checks, and delivery of one runnable candidate to LT. LT owns independent testing and records results on GitHub. Carry forward accepted checks unless the affected behavior changes. Use isolated saves for progress-changing tests. When device coverage is unavailable, record the gap and keep working on the rest of the batch. Reserve the owner’s time for a material product decision, an explicit approval gate, or an action only the owner can perform. Routine testing and coordination stay with Capt and LT.
