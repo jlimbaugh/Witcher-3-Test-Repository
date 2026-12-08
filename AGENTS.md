@@ -8,6 +8,10 @@ Read the [Work Mode Offline Protocol](docs/PHOENIX-SESSION-START.md#standing-doc
 
 Mandatory: follow the Engineering execution doctrine in [session startup](docs/PHOENIX-SESSION-START.md#engineering-execution-doctrine--owner-approved-2026-12-08). Orders must distinguish IMPLEMENT, VERIFY and DOCUMENT, specify evidence and subsystem targets, prioritize functional dependencies, and measure resolved defects rather than commits. No compliance-only source commits. Ordinary in-scope test failures are diagnose/fix/retest, not STOP; protected boundaries and independent acceptance remain mandatory. Publish reviewable source and evidence through authorized GitHub paths. Consolidate documentation after functional work.
 
+## Quest information quality doctrine (owner approved 2026-12-08)
+
+For quest research, content authoring and review, follow the [quest information quality doctrine](docs/PHOENIX-SESSION-START.md#quest-information-quality-doctrine--owner-approved-2026-12-08). Require practical navigation, route/choice consequences, dungeon preparation, precise puzzles, boss tactics and source-backed completion guidance. Distinguish journal objectives from guide checkpoints; preserve progression IDs and save boundaries until separately authorized. Record evidence and unresolved target-version discrepancies.
+
 ## Standing order for fixes and QA
 
 Capt owns reproduction, batched fixes, regression checks, and delivery of one runnable candidate to LT. LT owns independent testing and records results on GitHub. Carry forward accepted checks unless the affected behavior changes. Use isolated saves for progress-changing tests. When device coverage is unavailable, record the gap and keep working on the rest of the batch. Reserve the owner’s time for a material product decision, an explicit approval gate, or an action only the owner can perform. Routine testing and coordination stay with Capt and LT.
