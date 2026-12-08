@@ -6,7 +6,7 @@
      handlers run the existing plan / review dialog / catch-up / Undo path;
    - Story & correction controls carry the existing data-story-update, data-undo-deck, data-quest-state,
      data-reconcile-legacy, data-edit-choice (WO) and data-velen-* (Velen) hooks;
-   - reading position uses the existing routes (#<quest view>/<stage>, #velen/quest/nilf/<n>).
+   - reading position uses the existing routes (#<quest view>/<stage>, #velen/quest/nilf/<n>). WP02: same-stage Resume and reload restore the last reading position; different stage starts at the beginning of that stage.
    Selecting or reading never records completion or a route choice. The objective that is selected inside a stage
    is kept in history.state and in memory for this page session only (no new storage). */
 (function(root){
