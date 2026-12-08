@@ -248,7 +248,8 @@
           dlg.addEventListener('cancel',event=>{event.preventDefault();closeReview(dlg);});
           document.body.append(dlg);
           dlg.querySelector('[data-cancel]').onclick=()=>closeReview(dlg);
-          dlg.querySelector('[data-confirm]').onclick=()=>{change(old=>old.undo===null?null:{marks:old.undo,undo:null});closeReview(dlg);};
+          const snapshot=JSON.stringify([tracker.record.marks,prev]);
+          dlg.querySelector('[data-confirm]').onclick=()=>{change(old=>old.undo===null||JSON.stringify([old.marks,old.undo])!==snapshot?null:{marks:old.undo,undo:null});closeReview(dlg);};
           dlg.showModal();
         } else change(old=>old.undo===null?null:{marks:old.undo,undo:null});
       };box.append(undo);return box;}
