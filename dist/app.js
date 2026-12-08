@@ -266,6 +266,8 @@
   }
   const contentRoot=hash=>{const root=hash.replace(/^#/,'').split('/')[0];return Object.values(tasks).some(t=>t.view===root)||root==='economy-merchants';};
   function navigate(hash,options={}) {
+    if(currentRoot==='velen')window.PhoenixVelen?.captureReading?.();
+    if(hash==='#velen'||hash.startsWith('#velen/'))options={...options,velen:window.PhoenixVelen?.navigationContext?.(hash,options.velen)||options.velen};
     stashTree();const entry=history.state||{},mapSnapshot=currentRoot==='whiteorchard-map'&&nativeMap?nativeMap.capture():null;clearTimeout(scrollTimer);persist();
     if(hash===location.hash){render({mode:'same'});return;}
     history.replaceState({...history.state,pageY:(window.PhoenixViewport||window).scrollY},'',location.href);
@@ -348,7 +350,7 @@
     document.title=target.querySelector('h1').innerText.replace(/\s+/g,' ').trim()+' · Witcher Field Guide';
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       if(currentRoot!==target.id||generation!==renderSerial)return;
-      if(currentRoot==='velen'){(window.PhoenixViewport||window).scrollTo(0,window.PhoenixVelenRouting.restoreY(mode,history.state||{}));return;}
+      if(currentRoot==='velen'){(window.PhoenixViewport||window).scrollTo(0,(mode!=='pop'&&history.state?.velen?.restoreY==null&&location.hash.startsWith('#velen/quest/')?window.PhoenixVelen?.readingPosition?.(location.hash)||0:window.PhoenixVelenRouting.restoreY(mode,history.state||{})));return;}
       if(currentRoot==='whiteorchard-tree'&&target.classList.contains('quest-hub-mode')){
         const h=target.querySelector('.hub-activities:not([hidden]) .quest-hub-briefing h1');if(mode==='pop'||restore)(window.PhoenixViewport||window).scrollTo(0,Number(restore?.scrollY||history.state?.pageY)||0);else{(window.PhoenixViewport||window).scrollTo(0,0);h?.setAttribute('tabindex','-1');h?.focus({preventScroll:true});}stashTree();persist();
       } else if(currentRoot==='whiteorchard-tree'){
