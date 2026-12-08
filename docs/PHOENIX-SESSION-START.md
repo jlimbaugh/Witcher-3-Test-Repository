@@ -193,6 +193,10 @@ M05 (#77) establishes the following guide-wide content and audit process. A walk
 
 Automatically present a concise, actionable warning before consequential decisions, identifying the nature and scope of the risk without unnecessary narrative spoilers. Make verified detailed outcomes and affected later quests available through existing expandable warning controls. Repeat relevant warnings in decision dialogs where applicable; no forced acknowledgment or unsolicited scrolling. Explain sequence-dependent outcomes and label unresolved variants as unverified. Preserve existing warning behavior, artwork, progression identifiers and save boundaries; this content standard does not authorize new UI or architecture.
 
+### Journal-driven progression — owner approved option A (2026-12-08)
+
+Verified in-game journal objectives are the guide-wide progression foundation. Group related journal objectives into practical walkthrough stages without conflating stage/checkpoint completion with journal completion. Model required, optional, conditional, mutually exclusive and bypassed objectives explicitly; skipped or unavailable objectives are not completed objectives. Reconcile repeated entries, route-specific journal states and source conflicts before defining objective sets. Preserve approved presentation and distinguish instructional actions from journal objectives. This is a target standard, not immediate migration authority: reconcile LT Order #76, existing objective IDs, save compatibility and migration/rollback tests before separately authorized implementation. No quest rollout, schema changes or deployment authorized by this decision.
+
 ## 6. Work and review contract
 
 Each issue states the user problem, expected behavior, scope/exclusions, protected boundaries, acceptance checks, evidence, dependencies, and deployment implications. Prefer one coherent change per PR; separate refactors from content or storage changes when practical.
