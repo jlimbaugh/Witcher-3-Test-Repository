@@ -1,0 +1,28 @@
+# Phoenix Research Register — PRR v1
+Owner approved 2026-12-08, M09 #78. Development-side only; not runtime data or player-facing attribution.
+
+## Locked record contract
+Each record: stable research ID, entity/type, region/expansion, target and evidence versions (unknown permitted), existing Phoenix IDs and exact candidate, individual claim IDs and original factual paraphrases, prerequisites/conditional routes where applicable, exact source URLs/evidence notes/date, source lineage, claim-level verification, discrepancies, rights and implementation disposition. Omit irrelevant fields explicitly. Never invent evidence.
+Statuses: Xbox verified (direct observation on target build); corroborated (independent sources); shared-source agreement (potential common origin); single-source; disputed; unverified. Source code inspection proves model behavior, not game behavior. Record actual evidence separately from reported findings; missing evidence remains unverified.
+Reference research and original paraphrase permitted within applicable terms; no bulk scraping, redistribution, purchase or extraction without clearance. Licensed coordinates require attribution, pinned revision and rights review. Preserve existing IDs and saves; journal migration requires separate approval. Research does not authorize implementation. Reconcile #76 before edits.
+
+## Source register
+- https://www.witcher.tools/ — quest/item/bestiary discovery; game-derived lineage reported; version/export/reuse not established.
+- https://witcherdb.com/ — quest facts and item identifiers; reference only, version and export unconfirmed.
+- https://witcher.fandom.com/wiki/The_Nilfgaardian_Connection — conditional route reference; exact Xbox state unresolved.
+- https://www.gamebanshee.com/thewitcher3/walkthrough/thenilfgaardianconnection.php — navigation reference; version unconfirmed.
+- https://witcher3.gameslantern.com/ — secondary objective reference; lineage/version unconfirmed.
+- https://www.cdprojektred.com/en/fan-content — rights review; not blanket clearance.
+- Mapping provenance: dist/MAP-SOURCES.md; no new import approved.
+- M09 evidence and limitations: https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/78
+
+## PRR-Q-VEL-NILF
+Quest; Velen/base; target Xbox 5.01 (project target, not observed here); evidence versions unknown. Candidate dd3fdf87a23a10525a8ca8481764140c292e2589, dist/velen-nilf-objectives.js.
+Existing IDs velen.nilf: travel, inn, ask, fight, finish, look, survivor, find, search. Source inspection confirms model: peace 8, fight 9, direct 5 required; inn unconfirmed on direct; look required on direct; survivor depends on look. Not actual game journal counts.
+- C01 inn hostility later consequences; C02 peaceful identity/drink escalation; C03 boots/key/trapdoor/candle; C04 notes lead to Baron/Witch: reported corroborated in M09.06/07, external evidence must be freshly checked before production.
+- C05 direct route inn/look exact journal states: disputed/unverified; preserve model pending evidence.
+- C06 internal quest facts: reported single-source; not proof of transitions.
+Sources: https://www.witcher.tools/quests/the-nilfgaardian-connection ; https://witcherdb.com/quests/the-nilfgaardian-connection ; Wiki and GameBanshee above. Pilot reports #78 comments 7522200051 and 7522216453. Rights reference only. Coordinates pending. No runtime implementation.
+
+## CP02 — navigation research resumed
+#77; research only, no runtime edits. First Nilf: verify landmarks, survivor encounter, boot key, trapdoor and candle sequence; exact bypass journal states separate. Then Baron, Witch, Wandering, Lamp, Ladies. For each record destination, route, landmarks, action and alternatives as relevant; preserve essential instructions visible, use existing expandable detail. Fresh external evidence required before production; earlier M05/M09 reported corroboration is not independently established by this adoption commit. Reconcile current engineering candidate before implementation.
