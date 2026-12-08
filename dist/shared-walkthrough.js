@@ -135,7 +135,7 @@
     note:s.legacyComplete&&status==='complete'?'Saved complete — objectives unconfirmed. Review it in Story & correction controls.':s.confirmedComplete&&status==='complete'?'Confirmed complete: you recorded that you read Hendrik’s notes on the direct route.':status==='complete'?'Quest complete.':'',
     objState,
     currentStage:()=>{const m=/^#velen\/quest\/nilf\/(\d+)/.exec(location.hash);const n=m?Number(m[1]):1;return String(Math.max(1,Math.min(n,q.stages.length)));},
-    goStage(n){if(n===this.currentStage())return;navigate('#velen/quest/nilf/'+n,{velen:{hubReturn:history.state?.velen?.hubReturn,restoreY:Math.round(viewport().scrollY)}});},
+    goStage(n){if(n===this.currentStage())return;navigate('#velen/quest/nilf/'+n,{velen:{hubReturn:history.state?.velen?.hubReturn,restoreY:0}});},
     reading:block,extraBlock:block,
     warning(o){for(const n of [o.stage,...(lay.extras[o.id]||[]).map(x=>x.stage)]){const st=stage(n);const short=vd.choiceWarning(n,q.stages)||st?.warning;if(short)return {id:warningRecordId('velen.nilf','stage-'+n),short,sections:[],href:'#velen/quest/nilf/'+n};}return null;},
     checkAttr:'data-velen-check',
