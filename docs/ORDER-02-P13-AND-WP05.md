@@ -1,38 +1,25 @@
-# Order 02 — P13 Investigation & WP05 Traceability
+# Order 02 — P13 investigation and WP05 traceability
 
-**Branch:** fix/m01-m02-wp01-wp05  
-**HEAD at handoff:** see tip  
-**Candidate baseline:** dd3fdf87a23a10525a8ca8481764140c292e2589
+Cmdr correction, 2026-12-08. Source review pinned to 731a326; not acceptance.
 
-## P13 — Activities persistence root cause (investigation only)
+## P13 — investigation only
+LT identified activity-menu UI key phoenix.velen.activity-menu.v1, separate from regional and objective records. Separate ownership is a hypothesis, not demonstrated root cause of completion loss. Reproduce exact failing activity, trace reads/writes and completion owner, compare reload and denied storage with synthetic records. No migration or repair authorized.
 
-**Finding:**  
-`dist/velen-r18.js` uses a separate key `phoenix.velen.activity-menu.v1` (`activityKey`) to remember activity-menu UI state.  
-It is written independently of the main progression schema (`phoenix.region.velen.v1` or per-quest objective keys).  
-There is no shared owner, no migration seal, and no coordination with `progression-engine` or `velen-nilf-progress` handover.  
-Result: activity-menu open/closed or selection state can be lost or diverge from quest progress on reload, storage denial, or schema evolution.  
+## Owner decisions (issue #73)
+| Decision | Approved requirement | Candidate disposition |
+|---|---|---|
+| 01 | Context-sensitive Undo | Direct snapshot Undo; consequential confirmation missing |
+| 02 | Deliberate adaptive warning scroll | Implemented; runtime pending |
+| 03 | Adaptive dialogs | Warning panel scroll is not dialog proof; verify |
+| 04 | Same-stage Resume/reload reading position | readingY written; restore and timing unproven |
+| 05 | Dynamic Start/Continue/Review | Present; reversal test pending |
+| 06 | Expandable hub progress, count and next | Verify across six |
+| 07 | Consequential warnings before instructions and in relevant dialogs | Flagged text present; package confirmation lacks warning |
+| 08 | Show Map beneath selected objective | Verify and reconcile template B |
+| 09 | Three hub primary actions | Present in framed hubs; verify |
+| 10 | Unified header metadata | Package walkthrough changed; hub and Nilf incomplete |
+| 11 | Walkthrough hierarchy | Reconcile template B and actual render |
+| 12 | Single quiet Sources link to master, attribution preserved | Link present; attribution verification pending |
+| 13 | Dependency-aware progression | Native catch-up confirm uses raw IDs; direct reversal and route model incomplete |
 
-**Recommended correction (not implemented):**  
-Integrate activity-menu state into the canonical regional record under an explicit owner, with the same guarded read/write and seal pattern used by Nilf handover. Preserve existing keys until a reviewed migration.  
-
-**No repair performed** (per order).
-
-## WP05 — Traceability for owner decisions 01–13
-
-| Decision | Implementation status on this branch |
-|----------|--------------------------------------|
-| 01 Dependency-aware progression | Package markObjective catch-up + sequential guard (with optionalObjectives) |
-| 02 Adaptive warning scroll | Deliberate-open scrollIntoView + overflow max-height |
-| 03 Consequential warnings before instructions | Existing risk-note + wolf panel placement preserved |
-| 04 Return/swipe parity | hubReturn restore + readingY in resume + swipe threshold |
-| 05 Dynamic labels | Existing Start/Continue/Review preserved |
-| 06 Expandable progress | Next-objective line in collapsed summary |
-| 07 Warning dialogs | Overflow and reachable Got-it preserved |
-| 08–11 Template/docs | Status record + this traceability |
-| 12 Redundant border | CSS removal of console deck outer border |
-| 13 Undo / catch-up | Routine immediate; catch-up confirm; cancel safe |
-
-Historical evidence and newer canonical docs preserved. No overwrite of canonical/phoenix.
-
-## Boundaries observed
-No schema migration, no art changes, no real save mutation, no Activities repair, no merge/deployment.
+M01 console return, swipe and redundant border are separate criteria, not owner decisions 04/12. Complete D01–D08 after functional corrections, preserve newer canonical doctrine and historical evidence. Full 56-criteria regression held. No art replacement, schema migration, real save mutation, merge or deployment.
