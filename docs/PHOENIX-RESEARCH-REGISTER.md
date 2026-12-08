@@ -63,3 +63,12 @@ Velen/base; target Xbox 5.01, source versions unconfirmed. Baseline dd3fdf87a23a
 - WAN-N05 S1/S2/S4: follow Keira inside moving shield, defeat hounds while she closes three rifts. Nithral shield/healing phase: kill summoned hounds rather than attack shield (S7); combat details CP03.
 - WAN-N06 S1/S2/S7: inspect laboratory/projection, obtain Eye of Nehaleni, dispel illusion, follow Keira; Ladies of the Wood lead, accept Magic Lamp and finish before leaving. Exact completion trigger/order and refusal recovery not verified. Eye retained. No fixed XP promise.
 - Preserve regroup-with-keira, trace-signs, survive-white-frost, clear-exit. No new IDs, coordinates, runtime edits or migration. Source versions and Xbox observation pending; rights reference only. Reconcile #76 before implementation.
+
+## CP02.05 — PRR-Q-VEL-LMP — Magic Lamp (2026-12-08)
+Baseline dd3fdf87; retain read-inscription, open-door, leave-with-keira. Research only.
+- LMP-N01: Accept Keira before exit; follow to sealed door, Witcher Senses inscription. Refusal recovery reported by Witcher.tools and Wiki but contradicted by GamingProMax; Xbox verification pending. Finish before leaving.
+- LMP-N02: Face door; left-to-right dog+instrument, instrument, neither, dog. Interact 3-2-4-1. Wrong sequence resets and summons wraiths; count disputed.
+- LMP-N03: Approach shrine, Keira claims lamp; optional Sage's Notes beside shrine.
+- LMP-N04: Optional climb ledges to Yrden Place of Power, continue to golem treasure, Aard weak wall. Do not guarantee loot recipes.
+- LMP-N05: Return to prior exit, Eye of Nehaleni dispels obstruction; surface handoff An Invitation from Keira Metz. Exact journal granularity and Xbox behavior pending.
+Fresh retrieved public references: https://www.gamebanshee.com/thewitcher3/walkthrough/magiclamp.php ; https://www.witcher.tools/quests/magic-lamp ; https://witcher.fandom.com/wiki/Magic_Lamp_(quest) ; https://www.neoseeker.com/the-witcher-3-wild-hunt/walkthrough/Act_1_Walkthrough ; https://gamerwalkthroughs.com/witcher-3-wild-hunt/velen/magic-lamp/ ; https://gamingpromax.com/witcher-3-magic-lamp-side-quest-walkthrough/ ; https://www.gamebanshee.com/thewitcher3/walkthrough/wanderinginthedark.php . Cross-source agreement, lineage independence not established. Original paraphrase only. Earlier CP02.01–04 external retrieval evidence is incomplete in available review record; revalidate before production. No runtime edits or migration.
