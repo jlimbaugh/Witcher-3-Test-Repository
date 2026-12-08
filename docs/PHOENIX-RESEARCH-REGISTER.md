@@ -26,3 +26,12 @@ Sources: https://www.witcher.tools/quests/the-nilfgaardian-connection ; https://
 
 ## CP02 — navigation research resumed
 #77; research only, no runtime edits. First Nilf: verify landmarks, survivor encounter, boot key, trapdoor and candle sequence; exact bypass journal states separate. Then Baron, Witch, Wandering, Lamp, Ladies. For each record destination, route, landmarks, action and alternatives as relevant; preserve essential instructions visible, use existing expandable detail. Fresh external evidence required before production; earlier M05/M09 reported corroboration is not independently established by this adoption commit. Reconcile current engineering candidate before implementation.
+
+### CP02.01 — Nilf navigation (2026-12-08)
+Fresh source excerpts checked: S1 https://www.gamebanshee.com/thewitcher3/walkthrough/thenilfgaardianconnection.php ; S2 https://witcher.fandom.com/wiki/The_Nilfgaardian_Connection ; S3 https://gamerwalkthroughs.com/witcher-3-wild-hunt/act-i-in-ciris-footsteps/the-nilfgaardian-connection/ ; S4 https://eip.gg/the-witcher-3/guides/the-nilfgaardian-connection/ ; S5 https://www.neoseeker.com/the-witcher-3-wild-hunt/The_Nilfgaardian_Connection ; S6 https://www.gamerguides.com/the-witcher-3-wild-hunt/guide/walkthrough/velen/the-niflgaardian-connection/guide . Version compatibility not established; editorial independence not audited. Multi-source agreement, not Xbox verification.
+- N01 travel/inn: exit Vizima, arrive Hanged Man's Tree, follow southwest road through Mulbrydale and cross river to inn (S2,S3,S6).
+- N02 ask/fight/finish: speak to innkeeper, resolve soldiers, finish conversation; if hostile, rear exit avoids additional soldiers (S1,S2,S3). Peaceful identity and later access consequences supported; CP01 retained.
+- N03 look/survivor: ride west to Heatherton, defeat dogs attacking survivor, speak to him (S1,S3,S4).
+- N04 find: inspect Hendrik's body, specifically boots for key (S1,S2,S5,S6).
+- N05 search: use senses in adjacent room, examine floor covering to reveal trapdoor, unlock and descend; covering described differently (rug/rubble/hay); Aard alternative S2 only. Activate wall candlestick, inspect revealed chest and read all ledger entries (S1,S2,S4,S5,S6). Both quest leads unlock.
+- Hold C05 exact direct-route journal statuses; no dependency edits. Coordinates and Xbox evidence pending. No fixed reward or enemy count promised. Proposed original copy for CP02 batch, reconcile exact current candidate before implementation; no new objectives. Rights reference only.
