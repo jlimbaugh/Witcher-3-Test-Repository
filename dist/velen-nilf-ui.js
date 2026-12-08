@@ -683,7 +683,7 @@ window.createPhoenixVelenNilfUI = function ({ storage, quests, link, go, regionT
     select.value = String(index + 1);
     picker.append(stepLabel, select);
     nav.append(prev, picker, next);
-    const toStage = (n) => go('#quest/nilf/' + n, { hubReturn: history.state?.velen?.hubReturn, restoreY: Math.max(0, absTop(stagePanel) - 20) });
+    const toStage = (n) => go('#quest/nilf/' + n, { hubReturn: history.state?.velen?.hubReturn, restoreY: 0 });
     prev.onclick = () => toStage(index);
     next.onclick = () => toStage(index + 2);
     select.onchange = () => toStage(Number(select.value));
