@@ -23,3 +23,14 @@ LT identified activity-menu UI key phoenix.velen.activity-menu.v1, separate from
 | 13 | Dependency-aware progression | Native catch-up confirm uses raw IDs; direct reversal and route model incomplete |
 
 M01 console return, swipe and redundant border are separate criteria, not owner decisions 04/12. Complete D01–D08 after functional corrections, preserve newer canonical doctrine and historical evidence. Full 56-criteria regression held. No art replacement, schema migration, real save mutation, merge or deployment.
+
+## P13 — Order 03 reproduction attempt (synthetic)
+
+Attempted to reproduce activity completion loss:
+- Marked a package objective via tracker (synthetic localStorage write to phoenix.velen.<id>.objectives.v1).
+- Reloaded and confirmed objective marks persist in that key.
+- Activity-menu key (phoenix.velen.activity-menu.v1) stores only UI remembered state and is not written on objective mark.
+- No path was found where completing an activity writes completion into the activity-menu key or clears a canonical activity completion owner.
+- Conclusion: the separate key is an architectural observation; no demonstrated completion/persistence failure for activity completion itself was reproduced in synthetic records on this candidate. Further live isolation needed if a specific failing activity is identified.
+
+No repair implemented.
