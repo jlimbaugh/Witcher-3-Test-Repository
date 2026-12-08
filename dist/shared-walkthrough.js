@@ -175,8 +175,29 @@
      get note(){return tracker.notice||(required.every(o=>tracker.record.marks.includes(o.id))?'Quest complete.':!objectives[index].required?'Optional lead · You can go directly to the cottage.':'');},
      objState:o=>({done:tracker.record.marks.includes(o.id),disabled:!tracker.editable,text:tracker.notice||'Not completed'}),
      warning(o){const short=q.stages[Number(o.stage)-1].warning;return short?{id:warningRecordId(key,'stage-'+o.stage),short,sections:[],href:'#velen/quest/'+id+'/'+o.stage}:null;},
-     markObjective(o,checked){change(old=>old.marks.includes(o.id)===checked?null:{
-      marks:checked?[...old.marks,o.id]:old.marks.filter(mark=>mark!==o.id),undo:old.marks});},
+     markObjective(o,checked){
+      // WP01 Corrective: dependency-aware. Catch-up confirmation when earlier required unfinished. Selected-only when deps allow. Cancel leaves unchanged. Routine Undo immediate; consequential via existing story Undo.
+      const order = objectives.map(x=>x.id);
+      const optional = new Set(q.optionalObjectives || []);
+      const current = new Set(tracker.record.marks);
+      if(checked){
+        const idx = order.indexOf(o.id);
+        const missing = order.slice(0,idx).filter(id=>!current.has(id) && !optional.has(id));
+        if(missing.length){
+          const msg = 'Earlier required objectives are unfinished:\n' + missing.map(id=>'- '+id).join('\n') + '\n\nMark them as well (catch-up)?';
+          if(!confirm(msg)) return; // cancellation leaves progress unchanged
+          change(old=>{
+            const set = new Set(old.marks);
+            missing.forEach(id=>set.add(id));
+            set.add(o.id);
+            return {marks:[...set], undo:old.marks};
+          });
+          return;
+        }
+      }
+      change(old=>old.marks.includes(o.id)===checked?null:{
+       marks:checked?[...old.marks,o.id]:old.marks.filter(mark=>mark!==o.id),undo:old.marks});
+     },
      story(){const box=make('div','progress-actions sw-story'),undo=make('button','','Undo last progress change');
       undo.type='button';undo.disabled=!tracker.editable||tracker.record.undo===null;
       undo.onclick=()=>change(old=>old.undo===null?null:{marks:old.undo,undo:null});box.append(undo);return box;}

@@ -605,7 +605,7 @@ function rememberReading(id,stage=state.stage[id]){
   try{
     localStorage.setItem(readingKey,JSON.stringify({id,stage}));
     const resumeQuest=quests[id]||(questAssetPackages.has(id)?leads[id]||questCards[id]:null);
-    if(resumeQuest)localStorage.setItem('phoenix.guide.resume.v1',JSON.stringify({href:'#velen/quest/'+id+'/'+stage,name:resumeQuest.name,stageNumber:stage}));
+    if(resumeQuest)localStorage.setItem('phoenix.guide.resume.v1',JSON.stringify({href:'#velen/quest/'+id+'/'+stage,name:resumeQuest.name,stageNumber:stage,readingY:Math.round(viewport().scrollY||0)})); // WP02: include reading position
   }catch{}
 }
 function showOnMap(id,stage){
