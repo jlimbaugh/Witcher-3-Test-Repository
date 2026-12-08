@@ -689,7 +689,7 @@ function questCard(id, stage){
     return;
   }
   const framed=questAssetPackages.has(id);
-  const banner=header(lead.name,(lead.kind||'Main quest')+(lead.level?' · Suggested level '+lead.level:''),card.art);
+  const banner=header(lead.name,['Velen',lead.kind||card.kind||'Main quest',lead.place||card.place,lead.level?'Suggested level '+lead.level:''].filter(Boolean).join(' · '),card.art);
   const panel=framed?el('article','quest-hub-paper'):scroll('At this stop');
   if(framed)banner.classList.add('quest-hub-briefing');
   else panel.append(link('← Velen console','#velen','back-link'));
