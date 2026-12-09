@@ -176,3 +176,19 @@ CP05 owner approved (#77 comment 7535944905). Actual returned web excerpts inspe
 - END-05 retain surface exit completion, add invitation handoff; invitation does not require Magic Lamp. https://www.gamebanshee.com/thewitcher3/walkthrough/magiclamp.php and https://witcher.fandom.com/wiki/Magic_Lamp_%28quest%29 and https://www.gamesradar.com/witcher-3-side-quests/2/ and https://www.gamerguides.com/the-witcher-3-wild-hunt/guide/secondary-quests/velen/an-invitation-from-keira-metz.
 - END-06 clarify ealdorman ear offering and automatic return, Ciri Fleeing the Bog flashback, final Crones conversation after returning to Geralt, then Family Matters resumes if active. https://www.gamebanshee.com/thewitcher3/walkthrough/ladiesofthewood.php and https://witcher.fandom.com/wiki/Ladies_of_the_Wood. No forced order for independent leads.
 No app changes, objective IDs, schema, art or maps. CP06 owner approval pending. All six packages require final candidate reconciliation and traceable evidence before implementation; earlier CP02–05 retrieval claims not independently established by this CP06 pass.
+
+
+### M05 evidence reconciliation ER-01/02 — 2026-12-08
+Supersedes unsupported external verification assertions for these claims only. Actual web search returned excerpts this turn. Published-source corroboration, independence and Xbox verification not established. Candidate comparison remains 4551d7a pending final reconciliation.
+ER-01 sources and evidence:
+- https://www.gamebanshee.com/thewitcher3/walkthrough/thenilfgaardianconnection.php — inn choices affect Baron access; boot key unlocks trapdoor; wall candle reveals notes.
+- https://witcher.fandom.com/wiki/The_Nilfgaardian_Connection — "by examining it" as alternative to Aard on rug; two leads any order; peaceful witcher option; fight complicates Pellar encounter but no story lock.
+- https://gamerwalkthroughs.com/witcher-3-wild-hunt/act-i-in-ciris-footsteps/the-nilfgaardian-connection/ — Mulbrydale river crossing, peaceful options, back door avoids additional thugs, dogs/survivor, boot key/rug/candlestick.
+- https://wiki.eso-ui.com/index.php/Witcher_3%3AThe_Nilfgaardian_Connection — corroborates key, trapdoor, notes and independent leads.
+Disposition: retain adequate existing text, clarify key unlocks trapdoor and peaceful route recommendation; Aard optional, no story lock. Direct inn bypass journal semantics held. No XP or new objective IDs.
+ER-02 sources and evidence:
+- https://www.gamebanshee.com/thewitcher3/walkthrough/bloodybaron.php — peaceful escort, optional villager 15 crowns, opposite shrine underwater passage, water hag, ledge/path/ladder; boarded opening wrong (single-source, hold).
+- https://witcher.fandom.com/wiki/Bloody_Baron_%28quest%29 — optional fee, opposite shrine, Cat, hag, well, peaceful escort.
+- https://www.gamepressure.com/thewitcher3/bloody-baron-walkthrough/zb77d9 — Cat or torch, lower ledge and ladder, Ciri sequence then Family Matters/Ciri's Room.
+- https://www.neoseeker.com/the-witcher-3-wild-hunt/Bloody_Baron — cliff opposite shrine, hag, climbable ledge opposite pool, path/ladder, conversation to Ciri.
+Disposition: add optional Cat and sequence shrine/submerged entrance/hag/ledge/path/ladder. Retain optional 15-crown directions and Ciri handoff. Hold exact completion notification timing and boarded opening. No guaranteed loot or XP. No app edits. Remaining ER-03–06 pending.
