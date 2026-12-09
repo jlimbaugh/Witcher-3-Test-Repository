@@ -178,7 +178,10 @@ deck.onpointerup=e=>{
   if(freeScroll&&start.axis==='horizontal'){
     const distance=start.x-e.clientX;
     const speed=distance/Math.max(16,e.timeStamp-start.time);
-    const steps=Math.round((distance+Math.max(-3*start.stride,Math.min(3*start.stride,speed*160)))/start.stride)||direction||0;
+    // CP04 N09: momentum is projected only for a deliberate swipe (past the 40px threshold); a short jitter settles on
+    // its own displacement, so a quick 30px flick no longer lands on the next card. Deliberate momentum and free scroll stay.
+    const projected=direction?Math.max(-3*start.stride,Math.min(3*start.stride,speed*160)):0;
+    const steps=Math.round((distance+projected)/start.stride)||direction||0;
     start=null;
     e.preventDefault();
     select(ids[((idx+steps)%ids.length+ids.length)%ids.length]);
