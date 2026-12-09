@@ -66,7 +66,10 @@
  function warningRecordId(region,risk){return risk==='poi-4'?'crystal-skull-cutoff':'walkthrough-warning:'+region+':'+risk;}
  function acknowledged(history,id,text){return (history||[]).some(r=>r&&r.id===id&&r.text===text);}
  function nextUnfinished(primary,isOpen){return primary.find(o=>isOpen(o))||null;}
- const model={WO_STAGE_MAP,VELEN_NEARBY,sentences,layout,selectFor,warningRecordId,acknowledged,nextUnfinished};
+ // CP04 N08/N12: objective-rail touch axis (locked once movement reaches 8px) and release decision (one step, or none).
+ function railAxis(dx,dy){return Math.max(Math.abs(dx),Math.abs(dy))<8?null:Math.abs(dx)>Math.abs(dy)*1.3?'horizontal':'vertical';}
+ function railStep(axis,dx,dy){return axis==='horizontal'&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3?(dx<0?1:-1):0;}
+ const model={WO_STAGE_MAP,VELEN_NEARBY,sentences,layout,selectFor,warningRecordId,acknowledged,nextUnfinished,railAxis,railStep};
  if(typeof module!=='undefined'&&module.exports){module.exports=model;return;}
  root.PhoenixSharedWalkthroughModel=model;
 
@@ -76,6 +79,8 @@
   const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
   const memory=new Map();// adapter key -> {objective, warnOpen}
   let feedback=null;// {key,text}: last warning acknowledgment outcome, for this view only
+  let swipeTapGuard=0;// CP04: swallow the click that ends a touch drag on an objective rail (it may land on a re-rendered box)
+  document.addEventListener('click',e=>{if(performance.now()<swipeTapGuard&&e.target.closest?.('.sw-rail')){e.preventDefault();e.stopPropagation();}},true);
   const medallion=()=>root.__phoenixMedallion||null;
   const history_=()=>{try{return medallion()?.getHistory?.()||[];}catch{return [];}};
 
@@ -318,6 +323,21 @@
     if(isSel&&!st.done&&st.text!=='Not completed')box.setAttribute('aria-description',st.text);
     box.addEventListener('click',()=>{if(!box.classList.contains('selected'))choose(a,o.id,true);});rail.append(box);}
    rail.addEventListener('keydown',e=>{const i=a.lay.primary.findIndex(o=>o.id===selected);const n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?a.lay.primary.length-1:-2;if(n<-1)return;e.preventDefault();const o=a.lay.primary[Math.max(0,Math.min(a.lay.primary.length-1,n))];if(o&&o.id!==selected)choose(a,o.id,true,true);});
+   // CP04 N08/N12: touch axis lock. Touch movement on the rail is handled here (the deck pattern used by the Velen console):
+   // a deliberate horizontal-dominant swipe (>40px and |dx|>1.3|dy| at release, axis locked at 8px) moves exactly one
+   // objective within bounds. Equal or vertical-dominant drags scroll the page and never change stage; a cancelled touch
+   // does nothing; the click that ends any drag is swallowed so no box, proxy or checkbox is activated by it.
+   rail.style.touchAction='none';
+   let touch=null;
+   rail.addEventListener('touchstart',e=>{const p=e.touches.length===1&&e.touches[0];touch=p?{x:p.clientX,y:p.clientY,axis:null,y0:viewport().scrollY}:null;},{passive:true});
+   rail.addEventListener('touchmove',e=>{const p=e.touches[0];if(!touch||!p)return;const dx=p.clientX-touch.x,dy=p.clientY-touch.y;
+    if(!touch.axis)touch.axis=railAxis(dx,dy);
+    if(touch.axis)swipeTapGuard=performance.now()+600;
+    if(touch.axis==='vertical')viewport().scrollTo(0,touch.y0-dy);},{passive:true});
+   rail.addEventListener('touchend',e=>{const p=e.changedTouches[0],t=touch;touch=null;if(!t||!p)return;
+    const dir=railStep(t.axis,p.clientX-t.x,p.clientY-t.y);if(!dir)return;
+    const i=a.lay.primary.findIndex(o=>o.id===selected),o=a.lay.primary[i+dir];swipeTapGuard=performance.now()+600;if(o&&i>=0)choose(a,o.id,true);},{passive:true});
+   rail.addEventListener('touchcancel',()=>{touch=null;},{passive:true});
    let settle=0;
    rail.addEventListener('scroll',()=>{
     clearTimeout(settle);
