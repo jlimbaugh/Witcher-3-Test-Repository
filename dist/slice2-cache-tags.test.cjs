@@ -170,25 +170,49 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  // Order 017: Progress layer rebuilt inside the Main Map filter panel.
  for(const f of ['map-ui.js'])assert.equal(tags[f],'o17-progress-1',f);
  for(const f of ['home-rebuild.css'])assert.equal(tags[f],'velen-console-resume-stack-1',f);
- for(const f of ['shared-walkthrough.js'])assert.equal(tags[f],'portrait-family-1',f);
+ // Issue #76 Supplemental Pass 04A (order 7568796467 item 1): CP04 changed shared-walkthrough.js, velen-r18.js, progression-ui.js and app.js
+ // without a new tag, so returning browsers could keep the c0bc370 copies. All four are re-tagged cp04a-returning-1.
+ for(const f of ['shared-walkthrough.js'])assert.equal(tags[f],'cp04a-returning-1',f);
  for(const f of ['shared-walkthrough.css'])assert.equal(tags[f],'velen-inn-walk-2',f);
  for(const f of ['home-ui.js'])assert.equal(tags[f],'velen-progress-1',f);
  assert.equal(tags['velen-activity-decks.css'],'region-tools-shared-center-1');
  assert.equal(tags['velen-activity-details.css'],'activity-deck-1');
  for(const f of ['nilf-forged.css'])assert.equal(tags[f],'nilf-walk-map-plate-1',f);
  assert.equal(tags['nilf-integrated.css'],'portrait-polish-1');
- assert.equal(tags['velen-r18.js'],'portrait-polish-1');
+ assert.equal(tags['velen-r18.js'],'cp04a-returning-1');
  assert.equal(tags['main-console.js'],'regional-quests-1');
  assert.equal(tags['search-ui.js'],'lead-titles-1');
  for(const f of ['velen-nilf-map.js'])assert.equal(tags[f],'velen-map-integration-1',f);
  for(const f of ['velen-nilf-map.css'])assert.equal(tags[f],'velen-map-peers-2',f);
  assert.equal(tags['visual-system.css'],'standard-text-rollout-2');
  assert.equal(tags['navigation-art.css'],'wolf-locked-art-1');
- assert.equal(tags['progression-ui.js'],'merchant-reference-links-1');
+ assert.equal(tags['progression-ui.js'],'cp04a-returning-1');
  for(const f of ['search-model.js'])assert.equal(tags[f],'lead-titles-1',f);
  for(const f of ['deck-jump.js'])assert.equal(tags[f],'velen-rail-tools-3',f);
  for(const f of ['velen-quest-cards.js'])assert.equal(tags[f],'lt-batch-1',f);
- for(const [file,tag] of Object.entries({'app.js':'velen-header-quests-1','velen-nilf-objectives.js':'choice-warning-2','velen-nilf-ui.js':'nearby-layout-1','swipe-boxes.js':'stable-progress-1','parchment-controls.css':'velen-package-manifest-1','velen-asset-packages.js':'17'}))assert.equal(tags[file],tag,file);
+ for(const [file,tag] of Object.entries({'app.js':'cp04a-returning-1','velen-nilf-objectives.js':'choice-warning-2','velen-nilf-ui.js':'nearby-layout-1','swipe-boxes.js':'stable-progress-1','parchment-controls.css':'velen-package-manifest-1','velen-asset-packages.js':'17'}))assert.equal(tags[file],tag,file);
+});
+// Issue #76 04A: every index.html script whose bytes differ from the reviewed c0bc370 candidate must leave its c0bc370 tag
+// (the CP04 returning-browser gap). file -> [c0bc370 ?v= tag, c0bc370 sha256].
+const C0BC370_REFS={
+  'app.js':['velen-header-quests-1','24e4accd61a63e9eb5c1591e9b7e4c46f1203607ae73dbcedf10aab367a95383'],
+  'progression-ui.js':['merchant-reference-links-1','bdacde10aa4496c9e55253792db66eced125ba75569071f6f6116a5d69618d39'],
+  'shared-walkthrough.js':['portrait-family-1','3a5fb4ac4a3fbe9ac510fdecbbe697e04ec8c81ffdec1eafab824cd51db34f0b'],
+  'velen-r18.js':['portrait-polish-1','91d1846adad29778bb915efd2a6089d17849179e8c32a11fdbdbab90ac5e2b4c'],
+  'velen-routing.js':['quest-route-maps-35','14b8cfa54373e47efcd9d2d30739e39014d3c2bc3f80a65d60c48b1ac6ac9e7a'],
+};
+function staleAgainstC0(refs,dir){const out=[];for(const {html,file,tag} of refs){const b=C0BC370_REFS[file];if(!b)continue;
+ if(sha(path.join(dir,file))===b[1])continue;if(!tag||tag===b[0])out.push(html+': '+file+(tag?'?v='+tag:' (untagged)'));}return out;}
+test('04A returning browsers: scripts changed since c0bc370 leave their c0bc370 tag; velen-routing.js keeps cp04-entry-1',()=>{
+ const refs=refsOf(here).filter(r=>r.html==='index.html'||r.html==='velen.html');
+ for(const f of Object.keys(C0BC370_REFS)){assert.ok(refs.some(r=>r.html==='index.html'&&r.file===f),f+' must be loaded by index.html');
+  assert.notEqual(sha(path.join(here,f)),C0BC370_REFS[f][1],f+' changed in CP04');}
+ assert.deepEqual(staleAgainstC0(refs,here),[]);
+ const tags=Object.fromEntries(refs.map(r=>[r.html+'|'+r.file,r.tag]));
+ for(const f of ['app.js','progression-ui.js','shared-walkthrough.js','velen-r18.js'])assert.equal(tags['index.html|'+f],'cp04a-returning-1',f);
+ assert.equal(tags['index.html|velen-routing.js'],'cp04-entry-1');assert.equal(tags['velen.html|velen-routing.js'],'cp04-entry-1');
+ const stale=refs.map(r=>r.html==='index.html'&&r.file==='app.js'?{...r,tag:'velen-header-quests-1'}:r);
+ assert.ok(staleAgainstC0(stale,here).some(x=>x.includes('app.js?v=velen-header-quests-1')),'a c0bc370 tag on changed bytes must be detected');
 });
 test('candidate stale-tag regression: deliberately stale tags are detected',()=>{
  const refs=refsOf(here).map(r=>({...r}));
