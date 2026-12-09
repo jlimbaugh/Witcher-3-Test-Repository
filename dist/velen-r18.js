@@ -600,7 +600,10 @@ function readingStage(id){
 function resumeRecord(){try{return JSON.parse(localStorage.getItem('phoenix.guide.resume.v1'));}catch{return null;}}
 function readingPosition(hash){const record=resumeRecord();return record?.href===hash&&Number.isFinite(record.readingY)?Math.max(0,record.readingY):0;}
 function captureReading(){const hash=renderedHash;if(view.hidden||hash!==location.hash||!/^#velen\/quest\//.test(hash))return;const record=resumeRecord();if(record?.href!==hash)return;try{localStorage.setItem('phoenix.guide.resume.v1',JSON.stringify({...record,readingY:Math.max(0,Math.round(viewport().scrollY||0))}));}catch{}}
-function navigationContext(hash,extra={}){const current=route(),target=routeModel.parse(hash);let origin=history.state?.velen?.consoleReturn;if(current.type==='velen')origin={selected:deckSelected,activityTab,activitySelected,y:viewport().scrollY};if(origin&&target.type!=='velen')extra={...extra,consoleReturn:origin};if(origin&&target.type==='velen')extra={...extra,selected:origin.selected,activityTab:origin.activityTab,activitySelected:origin.activitySelected,restoreY:origin.y};return extra;}
+// CP04 N11: only a rendered Velen console is a console origin. Other pages (Home, White Orchard) also parse as type 'velen'
+// because unknown hashes normalise to #velen, which used to record Home's scroll offset as a fabricated console origin.
+function onConsole(){return !view.hidden&&['#velen','','#'].includes(location.hash)&&route().type==='velen';}
+function navigationContext(hash,extra={}){const current=route(),target=routeModel.parse(hash);let origin=history.state?.velen?.consoleReturn;if(onConsole())origin={selected:deckSelected,activityTab,activitySelected,y:viewport().scrollY};if(origin&&target.type!=='velen')extra={...extra,consoleReturn:origin};if(origin&&target.type==='velen')extra={...extra,selected:origin.selected,activityTab:origin.activityTab,activitySelected:origin.activitySelected,restoreY:origin.y};return extra;}
 function rememberReading(id,stage=state.stage[id]){
   if(Object.hasOwn(questCards,id)){
     readingBookmarks.set(id,stage);
