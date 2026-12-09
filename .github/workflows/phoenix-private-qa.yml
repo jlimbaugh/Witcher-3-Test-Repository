@@ -1,0 +1,38 @@
+name: Phoenix private QA rehearsal
+on:
+  push:
+    branches: [canonical/phoenix]
+    paths: [.github/workflows/phoenix-private-qa.yml]
+permissions: {}
+jobs:
+  rehearse:
+    name: Stage and verify 700 files without upload
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: phoenix-private-qa
+    env:
+      CANDIDATE: c0bc37039c63937b9cbe04f426aea5c9ffec3cb2
+      DIST_TREE: 674a3d79628f229572f5423795d10c07ecb63cd1
+      MANIFEST_SHA256: 7d8314f37120c3c0d1e57001c7a82f87d8258bee1f16685548da0586260ac134
+    steps:
+      - name: Fetch pinned public source and stage static files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git fetch --no-tags --depth=1 https://github.com/jlimbaugh/Witcher-3-Test-Repository.git "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD:dist)" = "$DIST_TREE"
+          mkdir stage
+          git archive FETCH_HEAD:dist | tar -x -C stage
+      - name: Check every staged file against independent manifest digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd stage
+          test -z "$(find . -type l -print -quit)"
+          find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > ../manifest
+          test "$(wc -l < ../manifest)" -eq 700
+          echo "$MANIFEST_SHA256  ../manifest" | sha256sum --check
+          sha256sum --check --quiet ../manifest
+          echo "Rehearsal passed for $CANDIDATE. Verified 700 files from $DIST_TREE. No upload." >> "$GITHUB_STEP_SUMMARY"
