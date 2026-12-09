@@ -38,7 +38,10 @@ window.createPhoenixProgressUI=function({state,tasks,hubs,engine,persist,reflect
    if(!select){const wrapper=document.createElement('div');wrapper.innerHTML='<label for="review-choice-'+key+'">'+esc(data.choices[key].label)+'</label><select id="review-choice-'+key+'" data-choice="'+key+'"><option value="">Choose what happened…</option>'+data.choices[key].options.map(([value,label])=>'<option value="'+value+'">'+esc(label)+'</option>').join('')+'</select><details><summary>Consequences · Spoilers</summary><p>'+esc(data.choices[key].outcome)+'</p></details>';dialog.querySelector('[data-review-choices]').append(wrapper);select=wrapper.querySelector('select');select.addEventListener('change',()=>{options.choices[key]=select.value;preview();});}
    select.value=Object.hasOwn(options.choices,key)?options.choices[key]:(state.progress.choices[key]||'');
   }
-  dialog.querySelector('[data-departure-row]').hidden=!plan.departureSuggestion;dialog.querySelector('[data-confirm-departure]').checked=options.confirmDeparture===true;
+  // CP04 P13/PE1: label:has(>input) in parchment-controls.css (display:flex!important) displays the row over [hidden], so an ineligible review showed an
+  // inert departure checkbox. Ineligible reviews now remove the row from layout and the accessibility tree, disable it and
+  // drop any earlier tick; eligible reviews show it as before and persist departure only on a valid confirmation.
+  {const row=dialog.querySelector('[data-departure-row]'),box=dialog.querySelector('[data-confirm-departure]'),show=!!plan.departureSuggestion;row.hidden=!show;if(show)row.style.removeProperty('display');else row.style.setProperty('display','none','important');box.disabled=!show;if(!show)options.confirmDeparture=false;box.checked=options.confirmDeparture===true;}
   const list=ids=>'<ul>'+ids.map(id=>'<li>'+esc(tasks[id].name)+'</li>').join('')+'</ul>';
   dialog.querySelector('[data-review-impact]').innerHTML=
    (plan.catchup.length?'<details><summary>'+plan.catchup.length+' earlier required objectives</summary><ul>'+plan.catchup.map(id=>'<li>'+esc(tasks[data.objectiveIndex[id].quest].name+' — '+data.objectiveIndex[id].label)+'</li>').join('')+'</ul></details>':'')+
