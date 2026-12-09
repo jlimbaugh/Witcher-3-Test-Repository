@@ -1,0 +1,158 @@
+name: Phoenix G3 private QA verification
+on:
+  push:
+    branches: [canonical/phoenix]
+    paths: [.github/workflows/phoenix-g3.yml]
+permissions: {}
+jobs:
+  verify:
+    name: Verify pinned candidate and protected QA site
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: phoenix-private-qa
+    env:
+      CANDIDATE: c0bc37039c63937b9cbe04f426aea5c9ffec3cb2
+      DIST_TREE: 674a3d79628f229572f5423795d10c07ecb63cd1
+      MANIFEST_SHA256: 7d8314f37120c3c0d1e57001c7a82f87d8258bee1f16685548da0586260ac134
+    steps:
+      - name: Fetch pinned public source and stage static files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git fetch --no-tags --depth=1 https://github.com/jlimbaugh/Witcher-3-Test-Repository.git "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD:dist)" = "$DIST_TREE"
+          mkdir stage
+          git archive FETCH_HEAD:dist | tar -x -C stage
+      - name: Check every staged file against independent manifest digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd stage
+          test -z "$(find . -type l -print -quit)"
+          find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > ../manifest
+          test "$(wc -l < ../manifest)" -eq 700
+          echo "$MANIFEST_SHA256  ../manifest" | sha256sum --check
+          sha256sum --check --quiet ../manifest
+      - name: Verify protected production hostname without redirects or writes
+        shell: python
+        env:
+          CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: |
+          import hashlib, http.client, os, sys
+          from urllib.parse import quote, urlsplit
+          from concurrent.futures import ThreadPoolExecutor
+
+          base = "phoenix-private-qa.pages.dev"
+          good = {"CF-Access-Client-Id": os.environ.pop("CLIENT_ID"),
+                  "CF-Access-Client-Secret": os.environ.pop("CLIENT_SECRET")}
+          if not all(good.values()):
+              sys.exit("Missing Access credentials")
+          files = {}
+          with open("manifest") as f:
+              for line in f:
+                  digest, name = line.rstrip("\n").split("  ./", 1)
+                  path = "/" + quote(name)
+                  if path.endswith(".html"):
+                      path = path[:-5]
+                      if path.endswith("/index"):
+                          path = path[:-5]
+                  if path in files:
+                      sys.exit("Ambiguous route")
+                  files[path] = digest
+
+          def fetch(path, headers=None, prefix=""):
+              conn = http.client.HTTPSConnection(prefix + base, timeout=25)
+              try:
+                  conn.request("GET", path, headers=headers or {})
+                  res = conn.getresponse()
+                  dest = urlsplit(res.getheader("Location", ""))
+                  login = (res.status == 302 and dest.scheme == "https" and
+                           dest.hostname == "late-pond-d93e.cloudflareaccess.com" and
+                           dest.path.startswith("/cdn-cgi/access/login/"))
+                  return res.status, login, hashlib.sha256(res.read()).hexdigest()
+              except Exception as e:
+                  sys.exit("Request failed: " + type(e).__name__)
+              finally:
+                  conn.close()
+
+          def anonymous():
+              probes = [("", "/"), ("deadbeef.", "/"), ("canonical-phoenix.", "/"),
+                        ("main.", "/"), ("fix-m01-m02-wp01-wp05.", "/"),
+                        ("", "/index.html"), ("", "/BUILD-REVISION.txt"),
+                        ("deadbeef.", "/index.html"), ("", "/velen"), ("", "/app.js")]
+              for prefix, path in probes:
+                  if not fetch(path, prefix=prefix)[1]:
+                      sys.exit("Anonymous denial failed at " + prefix + base + path)
+              print("10/10 Access login redirects", flush=True)
+
+          def compare(item):
+              path, expected = item
+              status, _, digest = fetch(path, good)
+              if status != 200 or digest != expected:
+                  sys.exit(f"Mismatch at {path}: HTTP {status} digest {digest}")
+
+          anonymous()
+          try:
+              status, login, _ = fetch("/", {**good, "CF-Access-Client-Secret": "invalid"})
+              if not login and status not in (401, 403):
+                  sys.exit("Invalid credential accepted")
+              status, _, digest = fetch("/", good)
+              if status == 200 and digest == "aa3a22ba0ade668174d481f3694d1ec7c13c1468051da7f933f2f59b17db870b":
+                  sys.exit("G3 PENDING: protected placeholder still live. Re-run after upload.")
+              compare(("/", files["/"]))
+              with ThreadPoolExecutor(max_workers=4) as pool:
+                  for n, _ in enumerate(pool.map(compare, files.items()), 1):
+                      if n % 100 == 0:
+                          print(f"Verified {n}/700", flush=True)
+          finally:
+              anonymous()
+          print("G3 verified 700/700 at QA base")
+  smoke:
+    name: Staged Chrome smoke without secrets
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CANDIDATE: c0bc37039c63937b9cbe04f426aea5c9ffec3cb2
+      DIST_TREE: 674a3d79628f229572f5423795d10c07ecb63cd1
+      MANIFEST_SHA256: 7d8314f37120c3c0d1e57001c7a82f87d8258bee1f16685548da0586260ac134
+    steps:
+      - name: Fetch pinned public source and stage static files
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q
+          git fetch --no-tags --depth=1 https://github.com/jlimbaugh/Witcher-3-Test-Repository.git "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD)" = "$CANDIDATE"
+          test "$(git rev-parse FETCH_HEAD:dist)" = "$DIST_TREE"
+          mkdir stage
+          git archive FETCH_HEAD:dist | tar -x -C stage
+      - name: Check every staged file against independent manifest digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd stage
+          test -z "$(find . -type l -print -quit)"
+          find . -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > ../manifest
+          test "$(wc -l < ../manifest)" -eq 700
+          echo "$MANIFEST_SHA256  ../manifest" | sha256sum --check
+          sha256sum --check --quiet ../manifest
+      - name: Smoke test staged files in runner Chrome without credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8173 --directory stage --bind 127.0.0.1 >/dev/null 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8173/ -o /dev/null
+          for width in 375 390 430 844; do
+            height=844
+            if [ "$width" = 844 ]; then height=390; fi
+            for route in '/velen.html#velen/hub/nilf' '/velen.html#velen/quest/nilf/1'; do
+              timeout 35 google-chrome --headless --disable-gpu --no-sandbox --user-data-dir="$(mktemp -d)" --window-size="$width,$height" --virtual-time-budget=4000 --dump-dom "http://127.0.0.1:8173$route" > rendered.html 2>chrome.log
+              grep -qi 'Nilfgaardian Connection' rendered.html
+              echo "Rendered $route at $width x $height"
+            done
+          done
