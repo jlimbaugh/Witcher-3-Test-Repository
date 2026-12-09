@@ -1,0 +1,77 @@
+name: Phoenix G2 placeholder verification
+on:
+  push:
+    branches: [canonical/phoenix]
+    paths: [.github/workflows/phoenix-g2.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    environment: phoenix-private-qa
+    timeout-minutes: 6
+    steps:
+      - name: Check Cloudflare Access without following redirects
+        shell: python
+        env:
+          CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: |
+          import hashlib, http.client, os, sys
+          from urllib.parse import urlsplit
+
+          base = "phoenix-private-qa.pages.dev"
+          preview = "c937c418"
+          urls = [("", "/"), ("deadbeef", "/"), ("canonical-phoenix", "/"),
+                  ("main", "/"), ("fix-m01-m02-wp01-wp05", "/"),
+                  ("", "/index.html"), ("", "/BUILD-REVISION.txt"),
+                  ("deadbeef", "/index.html"), (preview, "/")]
+          good = {"CF-Access-Client-Id": os.environ.pop("CLIENT_ID"),
+                  "CF-Access-Client-Secret": os.environ.pop("CLIENT_SECRET")}
+          if not all(good.values()):
+              sys.exit("Missing Access credentials")
+
+          def get(label, path, headers=None):
+              host = (label + "." if label else "") + base
+              conn = http.client.HTTPSConnection(host, timeout=12)
+              try:
+                  conn.request("GET", path, headers=headers or {})
+                  r = conn.getresponse()
+                  print(host + path, r.status, flush=True)
+                  dest = urlsplit(r.getheader("Location", ""))
+                  login = (r.status == 302 and dest.scheme == "https" and
+                           dest.hostname == "late-pond-d93e.cloudflareaccess.com" and
+                           dest.path.startswith("/cdn-cgi/access/login/"))
+                  return r.status, login, r.read(4096)
+              except Exception as err:
+                  sys.exit("Request failed: " + type(err).__name__)
+              finally:
+                  conn.close()
+
+          def anonymous():
+              for label, path in urls:
+                  if not get(label, path)[1]:
+                      sys.exit("Unexpected anonymous response")
+
+          print("Anonymous before")
+          anonymous()
+          try:
+              bodies = []
+              for label in ("", preview):
+                  print("Invalid credential")
+                  status, login, _ = get(label, "/", {**good, "CF-Access-Client-Secret": "invalid"})
+                  if not login and status not in (401, 403):
+                      sys.exit("Invalid credential did not receive expected denial")
+                  print("Authenticated placeholder")
+                  status, _, body = get(label, "/", good)
+                  if status != 200:
+                      sys.exit("Authentication failed")
+                  print("Bytes", len(body), "SHA256", hashlib.sha256(body).hexdigest())
+                  if len(body) != 81 or b"7286" not in body:
+                      sys.exit("Unexpected placeholder")
+                  bodies.append(body)
+              if bodies[0] != bodies[1]:
+                  sys.exit("Placeholder mismatch")
+          finally:
+              print("Anonymous after")
+              anonymous()
+          print("G2 PASS")
