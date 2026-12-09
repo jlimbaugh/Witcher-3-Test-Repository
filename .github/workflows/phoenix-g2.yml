@@ -66,9 +66,13 @@ jobs:
                   if status != 200:
                       sys.exit("Authentication failed")
                   print("Bytes", len(body), "SHA256", hashlib.sha256(body).hexdigest())
-                  if len(body) != 81 or b"7286" not in body:
-                      sys.exit("Unexpected placeholder")
-                  bodies.append(body)
+                  status, _, check = get(label, "/check.txt", good)
+                  print("Check bytes", len(check), "SHA256", hashlib.sha256(check).hexdigest())
+                  if status != 200 or len(body) + len(check) != 81 or b"7286" not in body + check:
+                      sys.exit("Unexpected two-file placeholder")
+                  if hashlib.sha256(body).hexdigest() != "aa3a22ba0ade668174d481f3694d1ec7c13c1468051da7f933f2f59b17db870b":
+                      sys.exit("Index changed since first authenticated check")
+                  bodies.append((body, check))
               if bodies[0] != bodies[1]:
                   sys.exit("Placeholder mismatch")
           finally:
