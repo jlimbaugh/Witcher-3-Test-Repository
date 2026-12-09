@@ -185,7 +185,10 @@
       const optional = new Set(q.optionalObjectives || []);
       const current = new Set(tracker.record.marks);
       if(!checked && current.has(o.id) && !optional.has(o.id)){
-        const affected=order.slice(order.indexOf(o.id)).filter(id=>current.has(id));
+        // Dependents: later REQUIRED objectives, plus a later optional objective only if the card declares it depends on this one
+        // (card.optionalDependsOn = {optionalId:[prerequisiteIds]}; none declared today). Independent optional marks are kept.
+        const declared=q.optionalDependsOn||{};
+        const affected=order.slice(order.indexOf(o.id)).filter(id=>current.has(id)&&(id===o.id||!optional.has(id)||(declared[id]||[]).includes(o.id)));
         if(affected.length>1){
           const dlg=make('dialog','progress-dialog');
           dlg.setAttribute('aria-label','Review dependent reversal');

@@ -24,7 +24,7 @@
         const optional=new Set(root.PhoenixVelenQuestCards[id]?.optionalObjectives || []);
         const set=new Set(next.marks);
         let bad=false;
-        for(let i=0;i<order.length;i++) if(set.has(order[i])) for(let j=0;j<i;j++) if(order[j] && !set.has(order[j]) && !optional.has(order[j])) bad=true;
+        for(let i=0;i<order.length;i++) if(set.has(order[i])&&!optional.has(order[i])) for(let j=0;j<i;j++) if(order[j] && !set.has(order[j]) && !optional.has(order[j])) bad=true;
         if(bad){notice='Dependency order preserved. Earlier required objectives must be marked first.';return;}
       }
       if(next)try{root.localStorage.setItem(storageKey,JSON.stringify(next));record=next;notice='';}
