@@ -14,3 +14,14 @@ test('CP04 N08/N12: objective rail locks the axis at 8px and changes stage only 
  assert.equal(walk.railStep('horizontal',-100,-100),0);// started horizontal, ended as a tie: no stage change
  assert.equal(walk.railStep('vertical',-140,0),0);
 });
+const routing=require('./velen-routing.js');
+test('CP04 N03/N04: stage entry starts at the top once; reload restores that stage; Back keeps the history offset',()=>{
+ const st={pageY:420,velen:{restoreY:0}},read=h=>h==='#velen/quest/nilf/2'?600:0;
+ assert.equal(routing.entryY('push',st,'#velen/quest/nilf/2',read),0);// new stage via stage change: top
+ assert.equal(routing.entryY('initial',st,'#velen/quest/nilf/2',read),600);// reload of that stage: saved reading position
+ assert.equal(routing.entryY('pop',st,'#velen/quest/nilf/2',read),420);// Back/Forward: history offset
+ assert.equal(routing.entryY('push',{},'#velen/quest/nilf/2',read),600);// Resume / plain visit
+ assert.equal(routing.entryY('push',{velen:{restoreY:98}},'#velen/hub/nilf',read),98);// hub return keeps its explicit offset
+ assert.equal(routing.entryY('initial',{velen:{restoreY:98}},'#velen/hub/nilf',read),98);
+ assert.equal(routing.entryY('initial',{},'#velen/quest/nilf/2',()=>-5),0);assert.equal(routing.entryY('initial',{},'#velen/quest/nilf/2',()=>NaN),0);
+});

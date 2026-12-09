@@ -163,7 +163,9 @@ test('combined release: every script/stylesheet changed or new since QA6 carries
  assert.equal(tags['navigation-art.js'],'asset-alignment-1');
  for(const f of ['quest-hubs.js'])assert.equal(tags[f],'illustrated-actions-34',f);
 
- for(const f of ['velen-routing.js'])assert.equal(tags[f],'quest-route-maps-35',f);
+ // Issue #76 CP04 (order 7561305669 item 2): velen-routing.js changes in CP04 (entryY for N03/N04; Resume validation for N02/N11),
+ // so it is re-tagged from quest-route-maps-35 for returning browsers.
+ for(const f of ['velen-routing.js'])assert.equal(tags[f],'cp04-entry-1',f);
  for(const f of ['character-ui.js', 'departure.js', 'diagrams-ui.js', 'exploration-ui.js'])assert.equal(tags[f],'v49-phone-fixes-1',f);
  // Order 017: Progress layer rebuilt inside the Main Map filter panel.
  for(const f of ['map-ui.js'])assert.equal(tags[f],'o17-progress-1',f);

@@ -350,7 +350,8 @@
     document.title=target.querySelector('h1').innerText.replace(/\s+/g,' ').trim()+' · Witcher Field Guide';
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       if(currentRoot!==target.id||generation!==renderSerial)return;
-      if(currentRoot==='velen'){(window.PhoenixViewport||window).scrollTo(0,(mode!=='pop'&&history.state?.velen?.restoreY==null&&location.hash.startsWith('#velen/quest/')?window.PhoenixVelen?.readingPosition?.(location.hash)||0:window.PhoenixVelenRouting.restoreY(mode,history.state||{})));return;}
+      if(currentRoot==='velen'){// CP04 N03/N04: an explicit restoreY (0 on stage change) applies once, on entry; a reload ('initial') of a stage restores that stage's saved reading position.
+        const routing=window.PhoenixVelenRouting;(window.PhoenixViewport||window).scrollTo(0,routing.entryY?routing.entryY(mode,history.state||{},location.hash,hash=>window.PhoenixVelen?.readingPosition?.(hash)||0):routing.restoreY(mode,history.state||{}));return;}
       if(currentRoot==='whiteorchard-tree'&&target.classList.contains('quest-hub-mode')){
         const h=target.querySelector('.hub-activities:not([hidden]) .quest-hub-briefing h1');if(mode==='pop'||restore)(window.PhoenixViewport||window).scrollTo(0,Number(restore?.scrollY||history.state?.pageY)||0);else{(window.PhoenixViewport||window).scrollTo(0,0);h?.setAttribute('tabindex','-1');h?.focus({preventScroll:true});}stashTree();persist();
       } else if(currentRoot==='whiteorchard-tree'){
