@@ -241,6 +241,25 @@ Code rollback and progress recovery are separate. Reverting code does not revers
 
 ## 9. Deployment and release gates
 
+### Private QA handoff — 2026-12-09
+
+[Private guide](https://phoenix-private-qa.pages.dev/) · [M10 receipt](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/79#issuecomment-7555162390) · [Owner Safari pass](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/79#issuecomment-7557784649) · [Active #76 verification order](https://github.com/jlimbaugh/Witcher-3-Test-Repository/issues/76#issuecomment-7557825863)
+
+The accepted private deployment is `02a12d78-68bf-4fb8-b440-e8daced4025a` on Cloudflare Pages project `phoenix-private-qa`. Its production branch label `main` belongs to this private direct-upload project. Never push to GitHub main for this procedure. Canonical holds verification tooling. The accepted source on `fix/m01-m02-wp01-wp05` is `c0bc37039c63937b9cbe04f426aea5c9ffec3cb2`, dist tree `674a3d79628f229572f5423795d10c07ecb63cd1`. The Safari pass covers this preview only. WP01 gaps and WP02 baseline checks are open. Keep the Velen seam pin until WP02/WP04 review.
+
+**Repeat a private verification**
+
+1. Reconcile the current deployment ID, source and rollback target against #79. Confirm anonymous requests to the base and deployment host, including assets, redirect to the expected Access login. Stop on exposure or drift.
+2. For an authorized upload, stage only the pinned dist tree in a clean directory using the git archive and manifest steps in `.github/workflows/phoenix-private-qa.yml`. Verify 700 regular files, no symlinks and sorted ./ manifest SHA-256 `7d8314f37120c3c0d1e57001c7a82f87d8258bee1f16685548da0586260ac134`. A different build requires independently reviewed pins and authorization.
+3. Only the assigned deployer uses the scoped Pages token and official Wrangler from a writable directory outside staging. Use the exact project, Cloudflare branch, commit hash and clean-state flags in the receipt. Check the dashboard deployment ID and commit mapping before retrying any client error. Repeat anonymous checks against both hosts.
+4. For this candidate rerun [G3 verification](https://github.com/jlimbaugh/Witcher-3-Test-Repository/actions/runs/48326118021) on its pinned workflow revision. GitHub supplies the two Access secrets from the restricted environment. Never copy values to issues, files in Git or logs. Check both denial sweeps, invalid credentials, 700/700 authenticated base-host hashes and staged Chrome results separately. Record the exact run and physical Safari result. G2 targets the placeholder only.
+
+**Rollback and restore — documented, exercise deferred**
+
+During an approved window, confirm both production deployments remain available and record the live ID before changing anything. In Workers & Pages open the private project, then Deployments. Use [Rollback to this deployment](https://developers.cloudflare.com/pages/configuration/rollbacks/) on the intended successful production entry. The former placeholder is `c937c418-31f8-4630-b89a-f20c28939e7c`. Selecting it temporarily removes the guide from the base URL. Verify Access denial and the two-file placeholder using [G2](https://github.com/jlimbaugh/Witcher-3-Test-Repository/actions/runs/48244426730). Restore the accepted production entry above using the same control. Verify its ID, repeat G3 and record both transitions in #79. Stop and report any mismatch. Never relax Access or touch public hosting to recover private QA.
+
+### General release guidance
+
 Cmdr owns the deployment record and coordination. Identify the actual Sites project/account, configured source repository/branch, and deployment mechanism before release. Do not invent project IDs or provenance.
 
 Recover original v44/v45 history if available. Otherwise import hash-verified snapshots with honest provenance; preserve existing Git history and do not fabricate ancestry. Work on a recovery branch, not the publishing branch.
