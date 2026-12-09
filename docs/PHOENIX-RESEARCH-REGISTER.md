@@ -146,3 +146,17 @@ Candidate comparison 4551d7a (existing stage text inspected in CP02). Fresh web 
 - COM-05 Lamp: retain wrong-order enemy warning; no new wraith mechanic verified this pass. Puzzle recovery CP04.
 - COM-06 Ladies stage 2: name drowners along approach and escort; water hag may appear, evade follow-up attacks. Evidence https://www.witcher.tools/quests/ladies-of-the-wood and https://www.gamesradar.com/witcher-3-ladies-of-the-wood/. Hillock combat held separately pending source verification.
 Draft only; no app edits, no new UI, no schema/art/map changes. Reconcile final engineering candidate and owner approval before implementation. Source-level guidance, not Xbox tested.
+
+
+### CP04 — Dungeon and puzzle correction draft (2026-12-08)
+CP03 owner approval recorded #77 comment 7535875985. Candidate baseline 4551d7a; source text comparison from CP02. Fresh actual web excerpts retrieved for CP04:
+- GameBanshee https://www.gamebanshee.com/thewitcher3/walkthrough/wanderinginthedark.php : first portal optional; dog triggers explosion, sea creature summons doubles; first horse on central pool wall, second on return; both open door; adjacent swallow activates portal; Eye interaction dispels illusion.
+- GamesRadar https://www.gamesradar.com/witcher-3-wandering-in-the-dark/ : central octagonal pool, first horse, submerged tunnel, surface and second horse, return to Keira; smaller swallow activates portal. Witcher Wiki https://witcher.fandom.com/wiki/Wandering_in_the_Dark and https://guides4gamers.com/witcher-3-wild-hunt/quests/wandering-in-the-dark/ corroborate submerged route and symbols.
+- GameBanshee https://www.gamebanshee.com/thewitcher3/walkthrough/magiclamp.php : left-to-right dog+instrument, instrument, neither, dog; 3-2-4-1; wrong order wraith; Sage notes. Neoseeker https://www.neoseeker.com/the-witcher-3-wild-hunt/The_Magic_Lamp : interact with statues, facing door positions, optional Yrden place of power, golem, Aard wall, exit illusion. https://gamerwalkthroughs.com/witcher-3-wild-hunt/velen/magic-lamp/ : facing sealed door 3-2-4-1, failed sequence extinguishes braziers and spawns enemies; reports four wraiths versus GameBanshee singular, count held. https://wiki.eso-ui.com/index.php/Witcher_3%3AMagic_Lamp corroborates retry and optional exploration.
+- PUZ-01 Nilf cellar: NAV-01 owns correction; no duplicate edit.
+- PUZ-02 Baron cave: NAV-02 owns route; no duplicate edit.
+- PUZ-03 Witch skull: NAV-03 owns route; exact placement held pending evidence.
+- PUZ-04 Wandering stage 2: central pool horse, submerged passage, second horse, return to Keira, adjacent swallow; avoid dog/sea creature traps. Stage 4 clarify Eye interaction, not a Sign. First portal optional, no objective change. Consolidate overlapping NAV-04 and COM-04 rather than duplicate instructions.
+- PUZ-05 Lamp stages 1–2: facing sealed door, statue attributes and interaction order 3-2-4-1; defeat summoned enemies and retry; no exact count. Stage 3 retain Sage notes, clarify exit illusion; optional Yrden/golem/Aard route deferred to CP05.
+- PUZ-06 Ladies: no new puzzle mechanic established; Hillock route/ritual separate from CP04 and held where unverified.
+Conceptual diagrams shown in chat are explanatory only, not map geometry or approved assets. No new UI, art, maps, objective IDs, progression or application changes. Source independence and Xbox verification not established. Owner approval pending. Final candidate reconciliation and claim traceability before implementation.
