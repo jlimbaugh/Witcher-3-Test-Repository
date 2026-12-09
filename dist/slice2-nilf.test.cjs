@@ -152,7 +152,8 @@ const PROTECTED={
 //                 issue #4  dd5bdbe6fa30ddf5dba895e3083e1285ed3af51a5c415cbc767e07d852687722 (passes navigationOnly; guards
 //                           warningHistory.v1 / pendingWarnings.v1: unreadable or denied saves are never written)
 // Nilf hub uses a stable objective rail; header navigation and Velen hubs use the reviewed six-quest layout.
-const CANDIDATE_PINS={'swipe-boxes.js':'7f04477c210694dcc791ad31f639fbbbc6bfc790c0776c3c95f8cfa0e78731e2','medallion.js':'3a0f36984c1037e89e8d456820c2c6eb8e9244bf9989df812a6ec949c630db69','home-ui.js':'5d4e40b99096f9172ce0c66acd526d43489ae9382096b76a97dc95b14998bee8'};
+// Issue #76 O2: swipe-boxes.js re-pinned from 7f04477c210694dcc791ad31f639fbbbc6bfc790c0776c3c95f8cfa0e78731e2 (f65ad9b). Only change is 9ad75e3 (WP02, order 7507236131): one comment line plus whitespace; executable code is identical.
+const CANDIDATE_PINS={'swipe-boxes.js':'8842437a362b950f4c24d0620cea0364d1315ca29eeaac4b5759fd24555a8cb4','medallion.js':'3a0f36984c1037e89e8d456820c2c6eb8e9244bf9989df812a6ec949c630db69','home-ui.js':'5d4e40b99096f9172ce0c66acd526d43489ae9382096b76a97dc95b14998bee8'};
 test('issue #4 candidate pins: medallion.js and home-ui.js match the reviewed candidate bytes',()=>{
  for(const [f,sum] of Object.entries(CANDIDATE_PINS))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),sum,f+' changed since the reviewed issue #4 candidate; update CANDIDATE_PINS deliberately');
  for(const f of Object.keys(CANDIDATE_PINS))assert.ok(!Object.hasOwn(PROTECTED,f),f+' is pinned once');
@@ -172,7 +173,8 @@ test('issue #4 candidate pins: medallion.js and home-ui.js match the reviewed ca
 // v49 LT fixes: 3 RT-02/RT-03 Search and Route maps tiles use original code-drawn art (velen-r18.js).
 // v49 phone candidate updates Undo labels, source footers and save status.
 // Order 017 (Capt-authorized development): standalone Progress builder removed and console shortcut now opens the Main Map. Previous main-console.js pin: 5864f3691f3d3ab87255f57ad60375b050f432fcb0c1209a0aff656bf60d0d0a.
-const SEAM_PINS={'progression-ui.js': '2407812b18160a3f569953620bdfae2de73b1a85acddf0d62ec8ba5dee57fb08', 'velen-r18.js': '78ad6069154e3716ea74a2f2cc1fd3b72f743a22e334da1b567aedf7a7fab2d9', 'main-console.js': '9eaa5ec3eb94eb20a81537397b961043e1dd30a2202ea6c379ee8b784749874e', 'home-rebuild.css': 'affae67e4a515a1aa69303aa5442c0a12a0b5648b49eb3e348be3d5cf10cbea2', 'quest-hubs.js': 'c1f9d6de6e0fc714c907a1e5c3545cf2c8e67ef520bd2f01d31e4c0b89c682f7', 'velen-routing.js': '14b8cfa54373e47efcd9d2d30739e39014d3c2bc3f80a65d60c48b1ac6ac9e7a'};
+// Issue #76 O2: progression-ui.js re-pinned from 2407812b18160a3f569953620bdfae2de73b1a85acddf0d62ec8ba5dee57fb08 (df87c56). Only change is 2d814ea (WP04 next-objective line in the hub progress summary; orders 7507236131 and 7520496149 item 5), checked in a browser at issue #76 O2. velen-r18.js is deliberately NOT re-pinned: WP02/WP04 hunks since dd3fdf8 lack behavioral evidence.
+const SEAM_PINS={'progression-ui.js': 'bdacde10aa4496c9e55253792db66eced125ba75569071f6f6116a5d69618d39', 'velen-r18.js': '78ad6069154e3716ea74a2f2cc1fd3b72f743a22e334da1b567aedf7a7fab2d9', 'main-console.js': '9eaa5ec3eb94eb20a81537397b961043e1dd30a2202ea6c379ee8b784749874e', 'home-rebuild.css': 'affae67e4a515a1aa69303aa5442c0a12a0b5648b49eb3e348be3d5cf10cbea2', 'quest-hubs.js': 'c1f9d6de6e0fc714c907a1e5c3545cf2c8e67ef520bd2f01d31e4c0b89c682f7', 'velen-routing.js': '14b8cfa54373e47efcd9d2d30739e39014d3c2bc3f80a65d60c48b1ac6ac9e7a'};
 test('Slice 2 seam pin: Velen and shared console match the reviewed layout',()=>{
  for(const [f,sum] of Object.entries(SEAM_PINS))assert.equal(crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'),sum,f+' changed since the declared Velen card seam; review before updating');
 });
